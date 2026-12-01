@@ -191,11 +191,11 @@ export default function CVPage() {
                   <li>
                     <a
                       className="underline underline-offset-4"
-                      href="https://developer.lakeviewvillatangalle.com"
+                      href="https://lakeviewtangalle.com/developer"
                       target="_blank"
                       rel="noreferrer"
                     >
-                      developer.lakeviewvillatangalle.com
+                      lakeviewtangalle.com/developer
                     </a>
                   </li>
                 </ul>

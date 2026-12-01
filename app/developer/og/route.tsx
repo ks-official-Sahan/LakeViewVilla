@@ -29,7 +29,7 @@ export async function GET() {
           Hyper-Luxury Full-Stack Engineer
         </div>
         <div style={{ marginTop: "auto", fontSize: 24, opacity: 0.9 }}>
-          lakeviewvillatangalle.com/developer
+          lakeviewtangalle.com/developer
         </div>
       </div>
     ),

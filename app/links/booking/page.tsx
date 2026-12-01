@@ -4,7 +4,7 @@ export const metadata = {
   title: "Lake View Villa — Booking.com",
   description:
     "Find Lake View Villa on Booking.com — availability, policies and reviews.",
-  alternates: { canonical: "https://lakeviewvillatangalle.com/links/booking" },
+  alternates: { canonical: "https://lakeviewtangalle.com/links/booking" },
 };
 
 export default function BookingLinkPage() {
@@ -38,7 +38,7 @@ export default function BookingLinkPage() {
         {JSON.stringify({
           "@context": "https://schema.org",
           "@type": "WebPage",
-          url: "https://lakeviewvillatangalle.com/links/booking",
+          url: "https://lakeviewtangalle.com/links/booking",
           name: "Lake View Villa — Booking.com",
           mainEntity: { "@type": "Thing", sameAs: url },
         })}

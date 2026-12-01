@@ -220,8 +220,6 @@ export default function RootLayout({
       className={`${montserrat.variable} ${inter.variable}`}
     >
       <head>
-        <link rel="canonical" href={SITE_CONFIG.primaryDomain} />
-
         <link
           rel="preload"
           href="/villa/optimized/villa_img_02.webp"

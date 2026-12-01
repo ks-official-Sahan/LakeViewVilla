@@ -7,10 +7,10 @@ export const metadata = {
   title: "Lake View Villa — Hero Video",
   description:
     "Watch the Lake View Villa Tangalle hero video. Aerial and on-site footage of the villa and lagoon.",
-  alternates: { canonical: "https://lakeviewvillatangalle.com/watch/hero" },
+  alternates: { canonical: "https://lakeviewtangalle.com/watch/hero" },
 };
 
-const SITE = "https://lakeviewvillatangalle.com";
+const SITE = "https://lakeviewtangalle.com";
 
 export default function WatchHeroPage() {
   const videoUrl = `${SITE}/hero/hero.webm`;

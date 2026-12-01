@@ -3,8 +3,8 @@ import type { BookingFacts } from "@/lib/types";
 /** ===== Site-level config (kept stable for existing imports) ===== */
 export const SITE_CONFIG = {
   name: "Lake View Villa Tangalle",
-  primaryDomain: "https://lakeviewvillatangalle.com",
-  secondaryDomain: "https://lakeviewtangalle.com",
+  primaryDomain: "https://lakeviewtangalle.com",
+  secondaryDomain: "https://www.lakeviewtangalle.com",
   coordinates: { lat: 6.0172272, lng: 80.7812215 },
   googleMapsUrl: "https://maps.app.goo.gl/wRLkZBxMSvfhd2jZA",
   bookingDeepLink: "https://www.booking.com/Share-bP3aRsK",

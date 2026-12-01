@@ -5,7 +5,7 @@ export const metadata = {
   description:
     "Our Instagram profile: photos and short videos from Lake View Villa.",
   alternates: {
-    canonical: "https://lakeviewvillatangalle.com/links/instagram",
+    canonical: "https://lakeviewtangalle.com/links/instagram",
   },
 };
 
@@ -40,7 +40,7 @@ export default function InstagramLinkPage() {
         {JSON.stringify({
           "@context": "https://schema.org",
           "@type": "WebPage",
-          url: "https://lakeviewvillatangalle.com/links/instagram",
+          url: "https://lakeviewtangalle.com/links/instagram",
           name: "Lake View Villa — Instagram",
           mainEntity: { "@type": "Thing", sameAs: url },
         })}

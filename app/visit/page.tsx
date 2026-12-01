@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Things to Do in Tangalle — Visit & Location | Lake View Villa",
     description: "Discover things to do in Tangalle. Find easy directions to Lake View Villa Tangalle, explore Sri Lanka's south coast, and contact us for your stay.",
-    url: "https://lakeviewvillatangalle.com/visit",
+    url: "https://lakeviewtangalle.com/visit",
     type: "website",
     images: [
       {
@@ -33,8 +33,8 @@ export default function Page() {
     <>
       <SeoJsonLd
         breadcrumb={[
-          { name: "Home", url: "https://lakeviewvillatangalle.com/" },
-          { name: "Visit", url: "https://lakeviewvillatangalle.com/visit" },
+          { name: "Home", url: "https://lakeviewtangalle.com/" },
+          { name: "Visit", url: "https://lakeviewtangalle.com/visit" },
         ]}
       />
       <VisitPage />

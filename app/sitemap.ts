@@ -1,6 +1,6 @@
 import { MetadataRoute } from 'next';
 
-const BASE = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://lakeviewvillatangalle.com';
+const BASE = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://lakeviewtangalle.com';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();

@@ -4,7 +4,7 @@ export const metadata = {
   title: "Lake View Villa — Airbnb listing",
   description:
     "Official Airbnb listing for Lake View Villa Tangalle. Click through to view booking availability and photos on Airbnb.",
-  alternates: { canonical: "https://lakeviewvillatangalle.com/links/airbnb" },
+  alternates: { canonical: "https://lakeviewtangalle.com/links/airbnb" },
 };
 
 export default function AirbnbLinkPage() {
@@ -46,7 +46,7 @@ export default function AirbnbLinkPage() {
         {JSON.stringify({
           "@context": "https://schema.org",
           "@type": "WebPage",
-          url: "https://lakeviewvillatangalle.com/links/airbnb",
+          url: "https://lakeviewtangalle.com/links/airbnb",
           name: "Lake View Villa — Airbnb listing",
           mainEntity: {
             "@type": "Thing",

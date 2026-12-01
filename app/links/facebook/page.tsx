@@ -4,7 +4,7 @@ export const metadata = {
   title: "Lake View Villa — Facebook",
   description:
     "Lake View Villa on Facebook — posts, reviews and community updates.",
-  alternates: { canonical: "https://lakeviewvillatangalle.com/links/facebook" },
+  alternates: { canonical: "https://lakeviewtangalle.com/links/facebook" },
 };
 
 export default function FacebookLinkPage() {
@@ -38,7 +38,7 @@ export default function FacebookLinkPage() {
         {JSON.stringify({
           "@context": "https://schema.org",
           "@type": "WebPage",
-          url: "https://lakeviewvillatangalle.com/links/facebook",
+          url: "https://lakeviewtangalle.com/links/facebook",
           name: "Lake View Villa — Facebook",
           mainEntity: { "@type": "Thing", sameAs: url },
         })}

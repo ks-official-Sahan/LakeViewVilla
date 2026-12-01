@@ -6,7 +6,7 @@ import { serializeJsonLd } from "@/lib/utils";
 type Breadcrumb = { name: string; url: string };
 type Faq = { q: string; a: string };
 
-const BASE = "https://lakeviewvillatangalle.com";
+const BASE = "https://lakeviewtangalle.com";
 
 const SAME_AS = [
   `${BASE}`,

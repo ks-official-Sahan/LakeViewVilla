@@ -13,7 +13,7 @@ export default function HomePage() {
     <main>
       <SeoJsonLd
         breadcrumb={[
-          { name: "Home", url: "https://lakeviewvillatangalle.com" },
+          { name: "Home", url: "https://lakeviewtangalle.com" },
         ]}
         faq={homepageFaq}
       />
@@ -69,7 +69,7 @@ export default function HomePage() {
 //     <main>
 //       <SeoJsonLd
 //         breadcrumb={[
-//           { name: "Home", url: "https://lakeviewvillatangalle.com" },
+//           { name: "Home", url: "https://lakeviewtangalle.com" },
 //         ]}
 //       />
 //       <PinnedHero nextSectionId="highlights" />

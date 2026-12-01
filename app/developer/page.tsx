@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     title: "Developer – Sahan | Hyper-Luxury Full-Stack Engineer",
     description:
       "World-class UI/UX, realtime GitHub, live status, and print-perfect CV.",
-    url: "https://lakeviewvillatangalle.com/developer",
+    url: "https://lakeviewtangalle.com/developer",
     siteName: "Lake View Villa – Developer",
     images: [
       { url: "/og", width: 1200, height: 630, alt: "Sahan – Developer" },
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
 };
 
 export default function DeveloperPage() {
-  const base = "https://lakeviewvillatangalle.com";
+  const base = "https://lakeviewtangalle.com";
   const person = {
     "@context": "https://schema.org",
     "@type": "Person",
@@ -39,8 +39,6 @@ export default function DeveloperPage() {
     sameAs: [
       "https://github.com/ks-official-sahan",
       "https://www.linkedin.com/in/sahan-sachintha",
-      "https://developer.lakeviewvillatangalle.com",
-      "https://dev.lakeviewvillatangalle.com",
       "https://sahansachintha.com",
       "https://www.sahansachintha.com",
     ],

@@ -16,8 +16,6 @@ declare global {
 
 const DEV_HOSTS = new Set([
   "sahansachintha.com",
-  "dev.lakeviewvillatangalle.com",
-  "developer.lakeviewvillatangalle.com",
   "sahan-ruddy.vercel.app",
 ]);
 

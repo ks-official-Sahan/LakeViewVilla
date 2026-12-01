@@ -71,7 +71,7 @@ export async function GET(req) {
             services
           </div>
           <div style={{ fontSize: 24, marginTop: 22, opacity: 0.9 }}>
-            lakeviewvillatangalle.com
+            lakeviewtangalle.com
           </div>
         </div>
       </div>

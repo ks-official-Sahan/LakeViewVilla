@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Tangalle Villa Photos — Gallery | Lake View Villa Tangalle",
     description: "View Tangalle villa photos of Lake View Villa Tangalle. Explore images of our serene lagoon views, comfortable A/C rooms, and beautiful natural surroundings.",
-    url: "https://lakeviewvillatangalle.com/gallery",
+    url: "https://lakeviewtangalle.com/gallery",
     type: "website",
     images: [
       {
@@ -87,10 +87,10 @@ export default function Page() {
         dangerouslySetInnerHTML={{
           __html: serializeJsonLd(
             breadcrumbSchema([
-              { name: "Home", url: "https://lakeviewvillatangalle.com/" },
+              { name: "Home", url: "https://lakeviewtangalle.com/" },
               {
                 name: "Gallery",
-                url: "https://lakeviewvillatangalle.com/gallery",
+                url: "https://lakeviewtangalle.com/gallery",
               },
             ])
           ),

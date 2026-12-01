@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Tangalle Villa FAQ — Bookings & Directions | Lake View Villa",
     description: "Read our Tangalle villa FAQ. Find direct answers about booking Tangalle stays, Lake View Villa directions, A/C rooms, and local Sri Lankan attractions.",
-    url: "https://lakeviewvillatangalle.com/faq",
+    url: "https://lakeviewtangalle.com/faq",
     type: "website",
     images: [
       {
@@ -33,8 +33,8 @@ export default function Page() {
     <>
       <SeoJsonLd
         breadcrumb={[
-          { name: "Home", url: "https://lakeviewvillatangalle.com/" },
-          { name: "FAQ", url: "https://lakeviewvillatangalle.com/faq" },
+          { name: "Home", url: "https://lakeviewtangalle.com/" },
+          { name: "FAQ", url: "https://lakeviewtangalle.com/faq" },
         ]}
       />
       <FAQClient />

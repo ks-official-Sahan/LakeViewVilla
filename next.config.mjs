@@ -66,8 +66,8 @@ const SCRIPT_SRC = [
 const CONNECT_SRC = [
   "connect-src",
   "'self'",
-  "https://lakeviewvillatangalle.com",
-  "https://www.lakeviewvillatangalle.com",
+  "https://lakeviewtangalle.com",
+  "https://www.lakeviewtangalle.com",
   "https://lakeviewvilla.vercel.app",
   "https://www.googletagmanager.com",
   "https://www.google-analytics.com",
@@ -175,7 +175,6 @@ const nextConfig = {
       },
       { protocol: "https", hostname: "**" },
       { protocol: "https", hostname: "*.booking.com" },
-      { protocol: "https", hostname: "lakeviewvillatangalle.com" },
       { protocol: "https", hostname: "lakeviewtangalle.com" },
       { protocol: "https", hostname: "cf.bstatic.com" },
       { protocol: "https", hostname: "r-xx.bstatic.com" },
@@ -223,32 +222,6 @@ const nextConfig = {
   //     },
   //   ];
   // },
-
-  async redirects() {
-    return [
-      // secondary → primary (apex)
-      {
-        source: "/:path*",
-        has: [{ type: "host", value: "lakeviewtangalle.com" }],
-        destination: "https://lakeviewvillatangalle.com/:path*",
-        permanent: true,
-      },
-      // www → apex (primary)
-      {
-        source: "/:path*",
-        has: [{ type: "host", value: "www.lakeviewvillatangalle.com" }],
-        destination: "https://lakeviewvillatangalle.com/:path*",
-        permanent: true,
-      },
-      // www.secondary → apex (primary)
-      {
-        source: "/:path*",
-        has: [{ type: "host", value: "www.lakeviewtangalle.com" }],
-        destination: "https://lakeviewvillatangalle.com/:path*",
-        permanent: true,
-      },
-    ];
-  },
 
   modularizeImports: {
     "lucide-react": {

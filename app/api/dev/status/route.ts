@@ -2,11 +2,6 @@ import { NextResponse } from "next/server";
 const TARGETS = [
   { label: "Primary", url: "https://sahansachintha.com" },
   { label: "Alt", url: "https://sahan-ruddy.vercel.app" },
-  { label: "Dev (villa)", url: "https://dev.lakeviewvillatangalle.com" },
-  {
-    label: "Developer (villa)",
-    url: "https://developer.lakeviewvillatangalle.com",
-  },
 ];
 
 async function probe(url: string, timeoutMs = 2500) {

@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Tangalle Accommodation — Stays & Rates | Lake View Villa",
     description: "Book Tangalle accommodation at Lake View Villa. Check rates and reserve your private room in Tangalle. Perfect for a serene lagoon getaway in Sri Lanka.",
-    url: "https://lakeviewvillatangalle.com/stays",
+    url: "https://lakeviewtangalle.com/stays",
     type: "website",
     images: [
       {
@@ -45,8 +45,8 @@ export default function Page() {
     <>
       <SeoJsonLd
         breadcrumb={[
-          { name: "Home", url: "https://lakeviewvillatangalle.com/" },
-          { name: "Stays", url: "https://lakeviewvillatangalle.com/stays" },
+          { name: "Home", url: "https://lakeviewtangalle.com/" },
+          { name: "Stays", url: "https://lakeviewtangalle.com/stays" },
         ]}
       />
       <StaysPage />

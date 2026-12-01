@@ -154,7 +154,7 @@ export default function VisitPage() {
       setTimeout(() => window.open(wa, "_blank", "noopener"), 120);
 
       setTimeout(() => {
-        const mailto = `mailto:info@lakeviewvillatangalle.com?subject=${encodeURIComponent(
+        const mailto = `mailto:${PROPERTY.email}?subject=${encodeURIComponent(
           `Villa Enquiry from ${data.name}`
         )}&body=${encodeURIComponent(message)}`;
         window.location.href = mailto;

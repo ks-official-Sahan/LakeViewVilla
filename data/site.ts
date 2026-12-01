@@ -1,8 +1,8 @@
 // data/site.ts
 export const SITE_CONFIG = {
   name: "Lake View Villa Tangalle",
-  primaryDomain: "https://lakeviewvillatangalle.com",
-  secondaryDomain: "https://www.lakeviewvillatangalle.com",
+  primaryDomain: "https://lakeviewtangalle.com",
+  secondaryDomain: "https://www.lakeviewtangalle.com",
   // secondaryDomain: "https://lakeviewtangalle.com",
   coordinates: { lat: 6.0173643, lng: 80.7811559 },
   // googleMapsUrl: "https://maps.app.goo.gl/wRLkZBxMSvfhd2jZA",
@@ -18,9 +18,6 @@ export const SITE_CONFIG = {
   postalCode: "82200",
   // NEW: sameAs graph for Organization/LodgingBusiness
   sameAs: [
-    "https://lakeviewvillatangalle.com",
-    "https://www.lakeviewvillatangalle.com",
-    "https://lakeviewvilla.vercel.app",
     "https://www.booking.com/hotel/lk/lake-view-tangalle123.html",
     "https://www.booking.com/Pulse-81UlHU",
     "https://www.airbnb.com/l/CfK96vPd",
