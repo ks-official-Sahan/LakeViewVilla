@@ -151,7 +151,7 @@ export function Highlights() {
     <section
       id="highlights"
       ref={sectionRef}
-      className="relative py-28 md:py-32"
+      className="relative py-28 md:py-32 bg-background z-30"
       aria-labelledby="highlights-heading"
     >
       {/* Decorative background */}
@@ -250,17 +250,6 @@ export function Highlights() {
           ))}
         </div>
       </div>
-
-      <style jsx>{`
-        @keyframes cardShine {
-          0% {
-            transform: translateX(-20%);
-          }
-          100% {
-            transform: translateX(120%);
-          }
-        }
-      `}</style>
     </section>
   );
 }

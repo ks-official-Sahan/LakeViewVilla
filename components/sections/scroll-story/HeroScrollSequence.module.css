@@ -1,0 +1,49 @@
+.logoStroke {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  filter: drop-shadow(0px 0px 8px rgba(255, 255, 255, 0.75))
+          drop-shadow(0px 0px 25px rgba(255, 255, 255, 0.35))
+          drop-shadow(0px 12px 30px rgba(0, 0, 0, 0.9));
+}
+
+.logoMain {
+  font-family: var(--font-display);
+  font-size: 14vw;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  color: transparent;
+  -webkit-text-stroke: 4px rgba(255, 255, 255, 0.9);
+  line-height: 0.9;
+}
+
+.logoSub {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 5vw;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.9);
+  margin-top: 0.5rem;
+}
+
+.logoClip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0px 0px 10px rgba(255, 255, 255, 0.3))
+          drop-shadow(0px 12px 30px rgba(0, 0, 0, 0.95));
+}
+
+.logoClip .logoMain,
+.logoClip .logoSub {
+  -webkit-text-stroke: 0;
+  color: transparent;
+}
