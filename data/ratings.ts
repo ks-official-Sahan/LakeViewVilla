@@ -3,6 +3,7 @@
 // hand; update them and RATINGS_AS_OF together. Google is refreshed live by
 // lib/google-reviews.ts when GOOGLE_PLACES_API_KEY is set; the figure here is
 // its fallback.
+import { LISTINGS } from "./listings";
 import { PROPERTY } from "./property";
 
 export type ListingRating = {
@@ -25,7 +26,7 @@ export const LISTING_RATINGS: ListingRating[] = [
     score: PROPERTY.scores_reviews.overall_score,
     scale: 10,
     reviews: PROPERTY.scores_reviews.reviews_count,
-    url: "https://www.booking.com/hotel/lk/lake-view-tangalle123.html",
+    url: LISTINGS.booking.url,
   },
   {
     platform: "Google",
@@ -39,7 +40,7 @@ export const LISTING_RATINGS: ListingRating[] = [
     score: 5,
     scale: 5,
     reviews: 4,
-    url: "https://www.airbnb.com/rooms/1515200538448179024",
+    url: LISTINGS.airbnb.url,
   },
 ];
 

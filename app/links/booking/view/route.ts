@@ -1,6 +1,4 @@
 import { NextResponse } from "next/server";
+import { LISTINGS } from "@/data/listings";
 
-export async function GET() {
-  const target = "https://www.booking.com/Pulse-81UlHU";
-  return NextResponse.redirect(target, 301);
-}
+export const GET = () => NextResponse.redirect(LISTINGS.booking.share, 301);

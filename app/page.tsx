@@ -30,7 +30,7 @@ const km = (slug: string) => GUIDES.find((g) => g.slug === slug)?.distanceKm;
 export default async function HomePage() {
   const listing = await getListingData();
   const booking = listing.ratings[0];
-  const beachMetres = Math.round((PROPERTY.location.nearest_beach_distance_ft * 0.3048) / 50) * 50;
+  const beachMetres = PROPERTY.location.nearest_beach_m;
   const words = STATEMENT.split(" ");
 
   const DAY = [

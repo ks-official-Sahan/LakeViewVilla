@@ -157,7 +157,7 @@ const nextConfig = {
   reactCompiler: true,
 
   // eslint: { ignoreDuringBuilds: true },
-  typescript: { ignoreBuildErrors: true },
+  typescript: { ignoreBuildErrors: false },
 
   // A stray lockfile in the parent folder otherwise makes Next resolve
   // packages (tailwindcss) from there.
@@ -177,7 +177,6 @@ const nextConfig = {
         // port: "",
         // pathname: "/dbme0nn1m/**",
       },
-      { protocol: "https", hostname: "**" },
       { protocol: "https", hostname: "*.booking.com" },
       { protocol: "https", hostname: "lakeviewtangalle.com" },
       { protocol: "https", hostname: "cf.bstatic.com" },
@@ -264,11 +263,8 @@ const nextConfig = {
   experimental: {
     optimizePackageImports: [
       "framer-motion",
-      "gsap",
       "@vercel/analytics",
       "lenis",
-      "three",
-      "@mantine/core",
       // "@mantine/hooks",
       // "@mantine/notifications",
       // "@mantine/dates",
@@ -277,7 +273,6 @@ const nextConfig = {
       // "lucide-react",
       "clsx",
       "tailwind-merge",
-      "date-fns",
     ],
 
     // Use Lightning CSS for faster minification

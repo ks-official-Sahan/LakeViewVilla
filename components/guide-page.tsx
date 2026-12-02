@@ -4,7 +4,8 @@ import Link from "next/link";
 import SeoJsonLd from "@/components/SeoJsonLd";
 import { GUIDES } from "@/data/guides";
 import { SITE_URL } from "@/data/site";
-import { buildWhatsAppUrl, serializeJsonLd } from "@/lib/utils";
+import { serializeJsonLd } from "@/lib/utils";
+import { enquiryLink } from "@/lib/enquiry";
 
 // Each guide is its own static route (app/guides/<slug>/page.tsx) rather than
 // a [slug] segment: with cacheComponents a dynamic segment answers unknown
@@ -41,9 +42,7 @@ export function GuidePage({ slug }: { slug: string }) {
   const g = find(slug);
 
   const url = `${SITE_URL}/guides/${g.slug}`;
-  const whatsapp = buildWhatsAppUrl(
-    `Hello, I would like to stay at Lake View Villa Tangalle and visit ${g.place}.`
-  );
+  const whatsapp = enquiryLink({ about: "place", place: g.place });
 
   return (
     <>

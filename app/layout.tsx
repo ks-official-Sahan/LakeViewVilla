@@ -21,13 +21,6 @@ import { Clarity } from "@/components/analytics/Clarity";
 import { WebMcp } from "@/components/web-mcp";
 import MarketingPixels from "@/components/analytics/marketing-pixels";
 
-if (
-  !process.env.NEXT_PUBLIC_WHATSAPP &&
-  process.env.NODE_ENV === "production"
-) {
-  throw new Error("NEXT_PUBLIC_WHATSAPP is required for production builds");
-}
-
 const display = Montserrat({
   subsets: ["latin"],
   weight: ["700", "800"],

@@ -2,7 +2,7 @@ import { SITE_URL } from "@/data/site";
 import type { Metadata } from "next";
 import SeoJsonLd from "@/components/SeoJsonLd";
 import { FAQ_ITEMS } from "@/data/content";
-import { buildWhatsAppUrl } from "@/lib/utils";
+import { enquiryLink } from "@/lib/enquiry";
 import { FaqList } from "@/components/site/faq-list";
 
 const TITLE = "Tangalle Villa FAQ — Bookings & Directions";
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
   },
 };
 
-const ASK = buildWhatsAppUrl("Hello, I have a question about Lake View Villa Tangalle.");
+const ASK = enquiryLink({ about: "question" });
 
 export default function Page() {
   return (

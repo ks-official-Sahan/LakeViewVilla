@@ -1,6 +1,8 @@
 import Link from "next/link";
+import { PHONE, PHONE_TEXT } from "@/lib/enquiry";
 import { PROPERTY, SITE_CONFIG } from "@/data/content";
 import { LISTING_RATINGS } from "@/data/ratings";
+import { LISTINGS } from "@/data/listings";
 
 const PAGES = [
   ["/stays", "Stay"],
@@ -45,7 +47,7 @@ export function Footer() {
           <li>
             <a
               className="link"
-              href="https://www.instagram.com/lakeviewvillatangalle/"
+              href={LISTINGS.instagram.url}
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -55,8 +57,8 @@ export function Footer() {
         </ul>
         <ul className="col-span-12 space-y-2 md:col-span-3">
           <li>
-            <a className="link numeral text-xl" href={`tel:${SITE_CONFIG.whatsappNumber}`}>
-              {SITE_CONFIG.whatsappNumberText}
+            <a className="link numeral text-xl" href={`tel:${PHONE}`}>
+              {PHONE_TEXT}
             </a>
           </li>
           <li>

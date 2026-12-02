@@ -1,13 +1,6 @@
+import { PROPERTY } from "./property";
 import { LISTING_RATINGS, RATINGS_AS_OF, formatScore } from "./ratings";
 // UI copy blocks (unchanged export names for backwards compatibility)
-
-export const HERO_CONTENT = {
-  title: "Lake View Villa \n Where Dream Stays Come True.",
-  titleParts: ["Lake View Villa", "Where Dream Stays Come True."],
-  tagline:
-    "Embrace the beauty of Tangalle’s landscapes in a villa that blends elegance, comfort, and serenity. Whether you long for peaceful relaxation or a luxurious space to celebrate life’s moments, Lake View Villa welcomes you with warmth, style, and unforgettable experiences.",
-  ctas: ["Book on Booking.com", "Message on WhatsApp"],
-} as const;
 
 export const HIGHLIGHTS = [
   "Panoramic lake view",
@@ -16,33 +9,6 @@ export const HIGHLIGHTS = [
   "Chef on request",
   "Airport pickups",
   "Free parking",
-] as const;
-
-export const EXPERIENCES = [
-  "Rekawa turtle beach",
-  "Mulkirigala rock temple",
-  "Yala safari day trip",
-  "Hummanaya blowhole",
-] as const;
-
-export const STAYS_INTRO =
-  "Message on WhatsApp for the best available rate and instant confirmation.";
-
-export const RATES = [
-  {
-    season: "Regular Season",
-    period: "Jan–Dec",
-    nightly: "Contact for rates",
-    minNights: 1,
-    notes: "Rates vary by dates and length of stay.",
-  },
-] as const;
-
-export const OFFERS = [
-  {
-    title: "Direct WhatsApp Enquiry",
-    description: "Lowest direct rate with flexible conversation.",
-  },
 ] as const;
 
 export const FAQ_ITEMS = [
@@ -94,7 +60,7 @@ export const FAQ_ITEMS = [
   {
     question: "How far is the beach from Lake View Villa Tangalle?",
     answer:
-      "The nearest beach is about 650 metres from Lake View Villa Tangalle, roughly a 10-minute walk. The villa itself sits on the lagoon, not on the beachfront. Goyambokka Beach and Silent Beach are a short drive away.",
+      `The nearest beach is about ${PROPERTY.location.nearest_beach_m} metres from Lake View Villa Tangalle, roughly a 10-minute walk. The villa itself sits on the lagoon, not on the beachfront. Goyambokka Beach and Silent Beach are a short drive away.`,
   },
   {
     question: "What are the check-in and check-out times at Lake View Villa Tangalle?",

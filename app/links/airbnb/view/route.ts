@@ -1,6 +1,4 @@
 import { NextResponse } from "next/server";
+import { LISTINGS } from "@/data/listings";
 
-export async function GET() {
-  const target = "https://www.airbnb.com/l/CfK96vPd";
-  return NextResponse.redirect(target, 301);
-}
+export const GET = () => NextResponse.redirect(LISTINGS.airbnb.share, 301);

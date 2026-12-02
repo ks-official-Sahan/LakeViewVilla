@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import SeoJsonLd from "@/components/SeoJsonLd";
 import { DIRECTIONS, PROPERTY } from "@/data/content";
 import { GOOGLE_LISTING_URL } from "@/data/ratings";
-import { buildWhatsAppUrl } from "@/lib/utils";
+import { PHONE, PHONE_TEXT, enquiryLink } from "@/lib/enquiry";
 import { Photo } from "@/components/site/photo";
 import { Nearby } from "@/components/site/nearby";
 
@@ -32,9 +32,7 @@ export const metadata: Metadata = {
   },
 };
 
-const PIN = buildWhatsAppUrl(
-  "Hello, I need directions to Lake View Villa Tangalle. Could you share the exact pin?"
-);
+const PIN = enquiryLink({ about: "directions" });
 
 export default function Page() {
   return (
@@ -84,8 +82,8 @@ export default function Page() {
             </div>
             <ul className="mt-10 space-y-2">
               <li>
-                <a className="link numeral text-2xl" href={`tel:${SITE_CONFIG.whatsappNumber}`}>
-                  {SITE_CONFIG.whatsappNumberText}
+                <a className="link numeral text-2xl" href={`tel:${PHONE}`}>
+                  {PHONE_TEXT}
                 </a>
               </li>
               <li>

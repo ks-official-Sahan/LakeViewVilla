@@ -23,3 +23,11 @@ _Avoid_: Profile, channel, OTA page
 **Listing rating**:
 A guest review score published by a listing's platform, always quoted with its platform, scale, review count and the date it was read.
 _Avoid_: Our rating, site rating, score
+
+**Enquiry**:
+A guest's first message to the hosts, sent over WhatsApp from a link the site builds. The site takes no bookings itself; every booking starts as an enquiry.
+_Avoid_: Booking request, lead, contact form
+
+**Villa facts**:
+The things that are true of the villa and are stated to guests: name, address, rooms, distances, check-in times. Each is written once in `data/` and read everywhere else.
+_Avoid_: Content, copy, property data

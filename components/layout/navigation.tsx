@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { buildWhatsAppUrl } from "@/lib/utils";
+import { enquiryLink } from "@/lib/enquiry";
 
 const NAV = [
   { href: "/stays", label: "Stay" },
@@ -12,9 +12,7 @@ const NAV = [
   { href: "/faq", label: "Questions" },
 ];
 
-const WHATSAPP = buildWhatsAppUrl(
-  "Hello, I would like to check availability at Lake View Villa Tangalle."
-);
+const WHATSAPP = enquiryLink({ about: "availability" });
 
 export function Navigation() {
   const path = usePathname();
