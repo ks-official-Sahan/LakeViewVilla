@@ -18,7 +18,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...GUIDES.map((g) => ({
       url: `${SITE_URL}/guides/${g.slug}`,
       priority: 0.7,
-      images: [`${SITE_URL}${g.image}`],
+      ...(g.image && { images: [`${SITE_URL}${g.image}`] }),
     })),
     { url: `${SITE_URL}/developer`, priority: 0.3 },
   ];

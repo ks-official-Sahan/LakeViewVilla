@@ -26,13 +26,13 @@ export function guideMetadata(slug: string): Metadata {
       title: g.title,
       description: g.description,
       url: `/guides/${g.slug}`,
-      images: [{ url: g.image, alt: g.imageAlt }],
+      ...(g.image && { images: [{ url: g.image, alt: g.imageAlt }] }),
     },
     twitter: {
       card: "summary_large_image",
       title: g.title,
       description: g.description,
-      images: [g.image],
+      ...(g.image && { images: [g.image] }),
     },
   };
 }
@@ -64,7 +64,7 @@ export function GuidePage({ slug }: { slug: string }) {
             "@type": "Article",
             headline: g.title,
             description: g.description,
-            image: `${SITE_URL}${g.image}`,
+            ...(g.image && { image: `${SITE_URL}${g.image}` }),
             mainEntityOfPage: url,
             about: { "@type": "TouristAttraction", name: g.place },
             author: { "@id": `${SITE_URL}/#organization` },
@@ -88,16 +88,18 @@ export function GuidePage({ slug }: { slug: string }) {
           {g.distanceKm} km from Lake View Villa Tangalle · {g.drive}
         </p>
 
-        <div className="relative mt-8 aspect-[3/2] overflow-hidden rounded-2xl">
-          <Image
-            src={g.image}
-            alt={g.imageAlt}
-            fill
-            priority
-            sizes="(min-width: 768px) 768px, 100vw"
-            className="object-cover"
-          />
-        </div>
+        {g.image && (
+          <div className="relative mt-8 aspect-[3/2] overflow-hidden rounded-2xl">
+            <Image
+              src={g.image}
+              alt={g.imageAlt ?? ""}
+              fill
+              priority
+              sizes="(min-width: 768px) 768px, 100vw"
+              className="object-cover"
+            />
+          </div>
+        )}
 
         <p className="mt-8 text-lg leading-relaxed text-slate-200">{g.intro}</p>
 

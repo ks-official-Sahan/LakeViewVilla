@@ -8,14 +8,13 @@ import { SITE_URL } from "@/data/site";
 export const metadata: Metadata = {
   title: "Things to Do near Tangalle — Local Guides",
   description:
-    "Guides to the best places near Tangalle, with distances from Lake View Villa Tangalle: Goyambokka Beach, Rekawa turtles, Hummanaya Blowhole, Mulkirigala, Hiriketiya and Yala.",
+    "Guides to the best places near Tangalle, with distances from Lake View Villa Tangalle: beaches, lagoon kayaking, turtles, temples, bird watching and safaris.",
   alternates: { canonical: "/guides" },
   openGraph: {
     title: "Things to Do near Tangalle — Local Guides | Lake View Villa Tangalle",
     description:
       "Beaches, turtles, temples and safaris near Tangalle, with distances and travel times from Lake View Villa Tangalle.",
     url: "/guides",
-    images: [{ url: GUIDES[0].image, alt: GUIDES[0].imageAlt }],
   },
 };
 
@@ -34,7 +33,7 @@ export default function GuidesPage() {
             Things to do near Tangalle
           </h1>
           <p className="mt-4 text-lg text-slate-300 md:text-xl">
-            Six places worth the trip from Lake View Villa Tangalle, with the
+            Twelve places worth the trip from Lake View Villa Tangalle, with the
             distance and drive time from our door.
           </p>
         </header>
@@ -46,15 +45,17 @@ export default function GuidesPage() {
                 href={`/guides/${g.slug}`}
                 className="group block h-full overflow-hidden rounded-2xl border border-white/20 bg-white/10 transition-colors hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300"
               >
-                <div className="relative aspect-[3/2]">
-                  <Image
-                    src={g.image}
-                    alt={g.imageAlt}
-                    fill
-                    sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
-                    className="object-cover"
-                  />
-                </div>
+                {g.image && (
+                  <div className="relative aspect-[3/2]">
+                    <Image
+                      src={g.image}
+                      alt={g.imageAlt ?? ""}
+                      fill
+                      sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+                      className="object-cover"
+                    />
+                  </div>
+                )}
                 <div className="p-6">
                   <h2 className="text-xl font-semibold">{g.place}</h2>
                   <p className="mt-1 text-sm text-cyan-300">
