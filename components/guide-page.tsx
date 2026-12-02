@@ -8,7 +8,7 @@ import { serializeJsonLd } from "@/lib/utils";
 import { enquiryLink } from "@/lib/enquiry";
 import PHOTOS from "@/data/guide-photos.json";
 
-// Photographs of the places from Wikimedia Commons, each under a licence that asks for its credit.
+// Photographs of the places from Wikimedia Commons and Flickr, each under a licence that asks for its credit.
 type Credit = { file: string; alt: string; author: string; license: string; licenseUrl: string; source: string };
 const photosOf = (slug: string): Credit[] => (PHOTOS as Record<string, Credit[]>)[slug] ?? [];
 
@@ -138,7 +138,7 @@ export function GuidePage({ slug }: { slug: string }) {
                   )
                 </span>
               ))}
-              , via Wikimedia Commons.
+              .
             </p>
           )}
         </header>

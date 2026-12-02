@@ -174,5 +174,25 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
       "source": "https://commons.wikimedia.org/wiki/File:Asian_Elephant_in_Udawalawe_National_Park,_Sri_Lanka.jpg"
     }
+  ],
+  "hiriketiya-beach": [
+    {
+      "file": "/images/guides/hiriketiya-beach-1.webp",
+      "alt": "Calm turquoise water and palms at the edge of Hiriketiya bay",
+      "author": "erdbeernaut",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "source": "https://www.flickr.com/photos/136783266@N04/46232039034"
+    }
+  ],
+  "rekawa-turtle-watching": [
+    {
+      "file": "/images/guides/rekawa-turtle-watching-1.webp",
+      "alt": "A fisherman's canoe on Rekawa Lagoon, behind the turtle beach",
+      "author": "Banja-Frans Mulder",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Rekawa_Logoon_-_panoramio.jpg"
+    }
   ]
 }
