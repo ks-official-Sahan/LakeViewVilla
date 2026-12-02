@@ -68,7 +68,7 @@ export function Footer() {
           </li>
         </ul>
         <p className="soft col-span-12 mt-8 text-sm">
-          Photographs are our own, taken at the villa and nearby.{" "}
+          Photographs of the villa are our own. Other photographs are credited on their pages.{" "}
           <Link className="link" href="/developer">
             Site by Sahan
           </Link>

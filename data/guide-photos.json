@@ -1,1 +1,178 @@
-{}
+{
+  "goyambokka-beach": [
+    {
+      "file": "/images/guides/goyambokka-beach-1.webp",
+      "alt": "Goyambokka Beach bay with rocky shore and palm-lined sand at Tangalle",
+      "author": "Satdeep Gill",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Goyambokka_Beach,_Tangalle,_Sri_Lanka.jpg"
+    },
+    {
+      "file": "/images/guides/goyambokka-beach-2.webp",
+      "alt": "Sand, rocks and palm trees along Goyambokka Beach on a sunny day",
+      "author": "Luděk Chmurovský",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Goyambokka_beach_-_panoramio.jpg"
+    }
+  ],
+  "hummanaya-blowhole": [
+    {
+      "file": "/images/guides/hummanaya-blowhole-1.webp",
+      "alt": "Sea water spraying up through the rocks at Hummanaya Blowhole",
+      "author": "Thilanka Kasunjith",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Hummanaya.jpg"
+    },
+    {
+      "file": "/images/guides/hummanaya-blowhole-2.webp",
+      "alt": "Hummanaya Blowhole jet of water rising between dark coastal rocks",
+      "author": "Prasangika19",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Hummanaya_srilanka.jpg"
+    },
+    {
+      "file": "/images/guides/hummanaya-blowhole-3.webp",
+      "alt": "Tall plume of spray from Hummanaya Blowhole beside the viewing platform",
+      "author": "Moonpuddles",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Hummanaya(Blow_hole),_Kudawella,_Sri_Lanka.jpg"
+    }
+  ],
+  "mulkirigala-rock-temple": [
+    {
+      "file": "/images/guides/mulkirigala-rock-temple-1.webp",
+      "alt": "White stupa beneath the overhanging rock at Mulkirigala temple",
+      "author": "L Manju",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Mulkirigala_temple_3.jpg"
+    },
+    {
+      "file": "/images/guides/mulkirigala-rock-temple-2.webp",
+      "alt": "Painted murals on a cave wall at Mulkirigala rock temple",
+      "author": "L Manju",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Mulkirigala_temple_5.jpg"
+    },
+    {
+      "file": "/images/guides/mulkirigala-rock-temple-3.webp",
+      "alt": "View over forest and a lotus pond from Mulkirigala rock",
+      "author": "Gobbler",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Mulkirigala_Rock_Temple_15.JPG"
+    }
+  ],
+  "yala-safari-day-trip": [
+    {
+      "file": "/images/guides/yala-safari-day-trip-1.webp",
+      "alt": "Sri Lankan leopard crossing a dirt track in Yala National Park",
+      "author": "Sachin Kaveesha Fernando",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:A_watchful_leopard.jpg"
+    },
+    {
+      "file": "/images/guides/yala-safari-day-trip-2.webp",
+      "alt": "Two young elephants playing with raised trunks in Yala National Park",
+      "author": "Manelka Jayasundara",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Elephants_playing_in_the_Yala_National_Park.jpg"
+    },
+    {
+      "file": "/images/guides/yala-safari-day-trip-3.webp",
+      "alt": "Safari jeeps on a red dirt road through scrub forest in Yala",
+      "author": "Dan arndt",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Safari_-_Yala_NP.jpg"
+    }
+  ],
+  "tangalle-lagoon-kayaking": [
+    {
+      "file": "/images/guides/tangalle-lagoon-kayaking-1.webp",
+      "alt": "Sunset clouds reflected in the lagoon near Marakolliya Beach, Tangalle, with a boat",
+      "author": "Adam Jones",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Sunset_over_Lagoon_-_Near_Marakolliya_Beach_-_Tangalla_-_Sri_Lanka_-_01_(14081544205).jpg"
+    }
+  ],
+  "blue-beach-island": [
+    {
+      "file": "/images/guides/blue-beach-island-1.webp",
+      "alt": "Rocky shore, pandanus trees and turquoise surf at Blue Beach Island",
+      "author": "Weranga Rajapaksha",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Blue_beach_island_land_area.jpg"
+    },
+    {
+      "file": "/images/guides/blue-beach-island-2.webp",
+      "alt": "Aerial view of Blue Beach Island and its sandbar near Dikwella",
+      "author": "KingAlawaka",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Blueislanddikwalla.jpg"
+    }
+  ],
+  "kalametiya-bird-sanctuary": [
+    {
+      "file": "/images/guides/kalametiya-bird-sanctuary-1.webp",
+      "alt": "Mangrove trees reflected in still water at Kalametiya Bird Sanctuary",
+      "author": "Peter Addor",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Kalametiya_Bird_Sanctuary_Reflections.jpg"
+    },
+    {
+      "file": "/images/guides/kalametiya-bird-sanctuary-2.webp",
+      "alt": "Small raft with visitors on the lagoon at Kalametiya Bird Sanctuary",
+      "author": "Peter Addor",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Guided_rafting_Tours.jpg"
+    },
+    {
+      "file": "/images/guides/kalametiya-bird-sanctuary-3.webp",
+      "alt": "Indian darters perched on a dead tree at Kalametiya Bird Sanctuary",
+      "author": "Peter Addor",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Indian_Darter_the_Kalametiya_Bird_Sanctuary.jpg"
+    }
+  ],
+  "udawalawe-safari-day-trip": [
+    {
+      "file": "/images/guides/udawalawe-safari-day-trip-1.webp",
+      "alt": "Elephant mother and calf beside a waterhole in Udawalawe National Park",
+      "author": "M.S Dulan De Silva",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Sri_Lankan_elephant_with_young,_Udawalawe_NP.jpg"
+    },
+    {
+      "file": "/images/guides/udawalawe-safari-day-trip-2.webp",
+      "alt": "Water buffalo and bathing elephants in a lake at Udawalawe National Park",
+      "author": "Ji-Elle",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Buffles_d%27eau-Uda_Walawe_National_Park_(1).jpg"
+    },
+    {
+      "file": "/images/guides/udawalawe-safari-day-trip-3.webp",
+      "alt": "Young elephant raising its trunk among bushes in Udawalawe National Park",
+      "author": "Prasadtharanga",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Asian_Elephant_in_Udawalawe_National_Park,_Sri_Lanka.jpg"
+    }
+  ]
+}
