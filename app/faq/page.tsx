@@ -1,15 +1,16 @@
+import { SITE_URL } from "@/data/site";
 import type { Metadata } from "next";
 import SeoJsonLd from "@/components/SeoJsonLd";
 import FAQClient from "./client";
 
 export const metadata: Metadata = {
-  title: "Tangalle Villa FAQ — Bookings & Directions | Lake View Villa",
+  title: "Tangalle Villa FAQ — Bookings & Directions",
   description: "Read our Tangalle villa FAQ. Find direct answers about booking Tangalle stays, Lake View Villa directions, A/C rooms, and local Sri Lankan attractions.",
   alternates: { canonical: "/faq" },
   openGraph: {
     title: "Tangalle Villa FAQ — Bookings & Directions | Lake View Villa",
     description: "Read our Tangalle villa FAQ. Find direct answers about booking Tangalle stays, Lake View Villa directions, A/C rooms, and local Sri Lankan attractions.",
-    url: "https://lakeviewtangalle.com/faq",
+    url: `${SITE_URL}/faq`,
     type: "website",
     images: [
       {
@@ -33,8 +34,8 @@ export default function Page() {
     <>
       <SeoJsonLd
         breadcrumb={[
-          { name: "Home", url: "https://lakeviewtangalle.com/" },
-          { name: "FAQ", url: "https://lakeviewtangalle.com/faq" },
+          { name: "Home", url: `${SITE_URL}/` },
+          { name: "FAQ", url: `${SITE_URL}/faq` },
         ]}
       />
       <FAQClient />

@@ -1,6 +1,7 @@
+import { SITE_URL } from "@/data/site";
 import { MetadataRoute } from "next";
 
-const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? "https://lakeviewtangalle.com";
+const SITE = SITE_URL;
 
 export default function robots(): MetadataRoute.Robots {
   return {

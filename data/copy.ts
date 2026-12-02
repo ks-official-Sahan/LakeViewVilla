@@ -1,3 +1,4 @@
+import { LISTING_RATINGS, RATINGS_AS_OF, formatScore } from "./ratings";
 // UI copy blocks (unchanged export names for backwards compatibility)
 
 export const HERO_CONTENT = {
@@ -94,6 +95,12 @@ export const FAQ_ITEMS = [
     question: "How far is the beach from Lake View Villa Tangalle?",
     answer:
       "Lake View Villa Tangalle is just minutes away from pristine sandy beaches, offering guests the perfect balance of a tranquil lagoon retreat and easy beach access.",
+  },
+  {
+    question: "How do guests rate Lake View Villa Tangalle?",
+    answer: `As of ${RATINGS_AS_OF}, guests rate Lake View Villa Tangalle ${LISTING_RATINGS.map(
+      (r) => `${formatScore(r)} on ${r.platform} (${r.reviews} reviews)`
+    ).join(", ")}.`,
   },
 ] as const;
 

@@ -1,4 +1,5 @@
 "use client";
+import { SITE_URL } from "@/data/site";
 
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
@@ -191,7 +192,7 @@ export default function CVPage() {
                   <li>
                     <a
                       className="underline underline-offset-4"
-                      href="https://lakeviewtangalle.com/developer"
+                      href={`${SITE_URL}/developer`}
                       target="_blank"
                       rel="noreferrer"
                     >

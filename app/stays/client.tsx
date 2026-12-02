@@ -14,6 +14,9 @@ import { buildWhatsAppUrl, cn } from "@/lib/utils";
 import { Controller } from "react-hook-form";
 import { GuestsSelect } from "@/components/ui2/guests-select";
 import { trackContact } from "@/lib/analytics";
+import { useToday } from "@/hooks/use-today";
+import { ListingRatings, GoogleReviews } from "@/components/sections/listing-ratings";
+import type { ListingData } from "@/lib/google-reviews";
 
 /* ---------- schema ---------- */
 const enquirySchema = z.object({
@@ -32,11 +35,6 @@ const enquirySchema = z.object({
 type EnquiryForm = z.infer<typeof enquirySchema>;
 
 /* ---------- helpers ---------- */
-function todayISO() {
-  const d = new Date();
-  d.setHours(0, 0, 0, 0);
-  return d.toISOString().slice(0, 10);
-}
 const WhatsappIcon = (props: React.SVGProps<SVGSVGElement>) => (
   <svg viewBox="0 0 32 32" aria-hidden="true" {...props}>
     <path
@@ -100,7 +98,7 @@ function SelectField(
   );
 }
 
-export default function StaysPage() {
+export default function StaysPage({ listing }: { listing: ListingData }) {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<
     "idle" | "success" | "error"
@@ -133,12 +131,13 @@ export default function StaysPage() {
 
   const { name, checkIn, checkOut, guests } = watch();
 
+  const today = useToday();
   const minCheckout = useMemo(() => {
-    if (!checkIn) return todayISO();
+    if (!checkIn) return today;
     const d = new Date(checkIn);
     d.setDate(d.getDate() + 1);
     return d.toISOString().slice(0, 10);
-  }, [checkIn]);
+  }, [checkIn, today]);
 
   const onSubmit = async (data: EnquiryForm) => {
     setIsSubmitting(true);
@@ -174,9 +173,6 @@ export default function StaysPage() {
     }
   };
 
-  const rating = BOOKING_FACTS?.reviewMetrics?.average ?? null;
-  const ratingCount = BOOKING_FACTS?.reviewMetrics?.count ?? null;
-
   return (
     <div className="min-h-screen relative overflow-hidden text-white">
       {/* Ambient background */}
@@ -210,15 +206,7 @@ export default function StaysPage() {
                 Experience tranquility on a serene lagoon—best rates via direct
                 WhatsApp.
               </p>
-              {(rating || ratingCount) && (
-                <div className="mt-4 inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1.5 ring-1 ring-white/15 backdrop-blur-md">
-                  <Star className="h-4 w-4 text-yellow-300" />
-                  <span className="text-sm font-medium">
-                    {rating ? `${rating.toFixed(1)}/10` : ""} ·{" "}
-                    {ratingCount ?? 0} reviews
-                  </span>
-                </div>
-              )}
+              <ListingRatings listing={listing} className="mt-6" />
             </div>
           </SectionReveal>
         </div>
@@ -392,7 +380,7 @@ export default function StaysPage() {
                       id="s-in"
                       {...register("checkIn")}
                       type="date"
-                      min={todayISO()}
+                      min={today || undefined}
                       className="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/20 text-white focus:outline-none focus:ring-2 focus:ring-cyan-300 focus:border-transparent [color-scheme:dark]"
                       aria-invalid={!!errors.checkIn}
                     />
@@ -507,6 +495,9 @@ export default function StaysPage() {
             </div>
           </SectionReveal>
         </div>
+      </div>
+      <div className="relative z-10 container mx-auto px-4 pb-24 empty:hidden">
+        <GoogleReviews listing={listing} />
       </div>
     </div>
   );

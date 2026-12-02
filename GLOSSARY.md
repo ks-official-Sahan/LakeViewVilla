@@ -1,0 +1,25 @@
+# Lake View Villa Tangalle
+
+The marketing website for a private lagoon-side villa rental in Tangalle, Sri Lanka. It exists to turn search and AI-assistant traffic into direct booking enquiries.
+
+## Language
+
+**Lake View Villa Tangalle**:
+The business name of the villa, used wherever the property is named.
+_Avoid_: Lake View Tangalle, Lake View Homestay
+
+**Primary domain**:
+The one web address the site is published at: `lakeviewtangalle.com`, without `www`.
+_Avoid_: New domain, secondary domain, main site
+
+**Legacy domain**:
+The former web address, `lakeviewvillatangalle.com`, whose registration has lapsed and which no longer serves the site.
+_Avoid_: Old site, secondary domain
+
+**Listing**:
+The villa's page on a third-party booking or review platform such as Booking.com, Airbnb or Google.
+_Avoid_: Profile, channel, OTA page
+
+**Listing rating**:
+A guest review score published by a listing's platform, always quoted with its platform, scale, review count and the date it was read.
+_Avoid_: Our rating, site rating, score

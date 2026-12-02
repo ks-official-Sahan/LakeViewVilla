@@ -205,13 +205,7 @@ export const viewport: Viewport = {
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
-  const graph = siteGraph({
-    address: {
-      streetAddress: SITE_CONFIG.addressStreet,
-      addressRegion: SITE_CONFIG.addressRegion,
-      postalCode: SITE_CONFIG.postalCode,
-    },
-  });
+  const graph = siteGraph();
 
   return (
     <html

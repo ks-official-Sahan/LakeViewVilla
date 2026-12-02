@@ -1,16 +1,18 @@
+import { SITE_URL } from "@/data/site";
 // app/watch/hero/page.tsx
 import React from "react";
 import Script from "next/script";
 import Link from "next/link";
 
 export const metadata = {
+  robots: { index: false, follow: true },
   title: "Lake View Villa — Hero Video",
   description:
     "Watch the Lake View Villa Tangalle hero video. Aerial and on-site footage of the villa and lagoon.",
-  alternates: { canonical: "https://lakeviewtangalle.com/watch/hero" },
+  alternates: { canonical: `${SITE_URL}/watch/hero` },
 };
 
-const SITE = "https://lakeviewtangalle.com";
+const SITE = `${SITE_URL}`;
 
 export default function WatchHeroPage() {
   const videoUrl = `${SITE}/hero/hero.webm`;

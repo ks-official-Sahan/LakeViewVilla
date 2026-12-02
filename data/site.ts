@@ -1,10 +1,15 @@
 // data/site.ts
+// The one place the site URL is defined. Override per environment with NEXT_PUBLIC_SITE_URL.
+export const SITE_URL = (
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://lakeviewtangalle.com"
+).replace(/\/$/, "");
+
 export const SITE_CONFIG = {
   name: "Lake View Villa Tangalle",
-  primaryDomain: "https://lakeviewtangalle.com",
+  primaryDomain: SITE_URL,
   secondaryDomain: "https://www.lakeviewtangalle.com",
-  // secondaryDomain: "https://lakeviewtangalle.com",
-  coordinates: { lat: 6.0173643, lng: 80.7811559 },
+  // The pin on the Google Maps listing.
+  coordinates: { lat: 6.0172641, lng: 80.7811815 },
   // googleMapsUrl: "https://maps.app.goo.gl/wRLkZBxMSvfhd2jZA",
   googleMapsUrl: `https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d495.97938788755994!2d80.7811559!3d6.0173643!3m2!1i1024!2i768
   ${"!4f120"}

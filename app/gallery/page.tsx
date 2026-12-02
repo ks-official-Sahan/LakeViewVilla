@@ -1,3 +1,4 @@
+import { SITE_URL } from "@/data/site";
 import type { Metadata } from "next";
 import { SectionReveal } from "@/components/motion/section-reveal";
 import { PROPERTY } from "@/data/content";
@@ -7,13 +8,13 @@ import { serializeJsonLd } from "@/lib/utils";
 import GalleryClient from "./gallery-client";
 
 export const metadata: Metadata = {
-  title: "Tangalle Villa Photos — Gallery | Lake View Villa Tangalle",
+  title: "Tangalle Villa Photos — Gallery",
   description: "View Tangalle villa photos of Lake View Villa Tangalle. Explore images of our serene lagoon views, comfortable A/C rooms, and beautiful natural surroundings.",
   alternates: { canonical: "/gallery" },
   openGraph: {
     title: "Tangalle Villa Photos — Gallery | Lake View Villa Tangalle",
     description: "View Tangalle villa photos of Lake View Villa Tangalle. Explore images of our serene lagoon views, comfortable A/C rooms, and beautiful natural surroundings.",
-    url: "https://lakeviewtangalle.com/gallery",
+    url: `${SITE_URL}/gallery`,
     type: "website",
     images: [
       {
@@ -87,10 +88,10 @@ export default function Page() {
         dangerouslySetInnerHTML={{
           __html: serializeJsonLd(
             breadcrumbSchema([
-              { name: "Home", url: "https://lakeviewtangalle.com/" },
+              { name: "Home", url: `${SITE_URL}/` },
               {
                 name: "Gallery",
-                url: "https://lakeviewtangalle.com/gallery",
+                url: `${SITE_URL}/gallery`,
               },
             ])
           ),

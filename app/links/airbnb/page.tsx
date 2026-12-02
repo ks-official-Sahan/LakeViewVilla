@@ -1,10 +1,12 @@
+import { SITE_URL } from "@/data/site";
 import Link from "next/link";
 import Script from "next/script";
 export const metadata = {
+  robots: { index: false, follow: true },
   title: "Lake View Villa — Airbnb listing",
   description:
     "Official Airbnb listing for Lake View Villa Tangalle. Click through to view booking availability and photos on Airbnb.",
-  alternates: { canonical: "https://lakeviewtangalle.com/links/airbnb" },
+  alternates: { canonical: `${SITE_URL}/links/airbnb` },
 };
 
 export default function AirbnbLinkPage() {
@@ -46,7 +48,7 @@ export default function AirbnbLinkPage() {
         {JSON.stringify({
           "@context": "https://schema.org",
           "@type": "WebPage",
-          url: "https://lakeviewtangalle.com/links/airbnb",
+          url: `${SITE_URL}/links/airbnb`,
           name: "Lake View Villa — Airbnb listing",
           mainEntity: {
             "@type": "Thing",

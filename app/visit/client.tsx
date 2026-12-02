@@ -14,6 +14,7 @@ import { buildWhatsAppUrl, cn } from "@/lib/utils";
 import { Controller } from "react-hook-form";
 import { GuestsSelect } from "@/components/ui2/guests-select";
 import { trackContact } from "@/lib/analytics";
+import { useToday } from "@/hooks/use-today";
 
 /* ---------- schema ---------- */
 const contactSchema = z.object({
@@ -33,11 +34,6 @@ const contactSchema = z.object({
 type ContactForm = z.infer<typeof contactSchema>;
 
 /* ---------- helpers ---------- */
-function todayISO() {
-  const d = new Date();
-  d.setHours(0, 0, 0, 0);
-  return d.toISOString().slice(0, 10);
-}
 
 /** Glass select that keeps native popover; solves dark dropdown/datepicker */
 function SelectField(
@@ -121,12 +117,13 @@ export default function VisitPage() {
   });
 
   const checkIn = watch("checkIn");
+  const today = useToday();
   const minCheckout = useMemo(() => {
-    if (!checkIn) return todayISO();
+    if (!checkIn) return today;
     const d = new Date(checkIn);
     d.setDate(d.getDate() + 1);
     return d.toISOString().slice(0, 10);
-  }, [checkIn]);
+  }, [checkIn, today]);
 
   const onSubmit = async (data: ContactForm) => {
     setIsSubmitting(true);
@@ -448,7 +445,7 @@ export default function VisitPage() {
                       id="v-in"
                       {...register("checkIn")}
                       type="date"
-                      min={todayISO()}
+                      min={today || undefined}
                       className="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/20 text-white focus:outline-none focus:ring-2 focus:ring-cyan-400 focus:border-transparent [color-scheme:dark]"
                       aria-invalid={!!errors.checkIn}
                     />

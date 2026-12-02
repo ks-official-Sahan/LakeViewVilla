@@ -3,7 +3,6 @@ import type {
   WithContext,
   WebSite,
   Organization,
-  LodgingBusiness,
   BreadcrumbList,
   FAQPage,
   HowTo,
@@ -14,6 +13,7 @@ import type {
 } from "schema-dts";
 import { SITE_CONFIG, siteConfig } from "@/data/site";
 import { PROPERTY } from "@/data/property";
+import { GOOGLE_LISTING_URL } from "@/data/ratings";
 
 // Prefer env at runtime; fall back to canonical constant.
 const PHONE = process.env.NEXT_PUBLIC_WHATSAPP ?? SITE_CONFIG.whatsappNumber;
@@ -28,14 +28,6 @@ export function webSiteSchema() {
     url: siteConfig.url,
     name: siteConfig.name,
     description: siteConfig.description,
-    potentialAction: {
-      "@type": "SearchAction",
-      target: {
-        "@type": "EntryPoint",
-        urlTemplate: `${siteConfig.url}/search?q={search_term_string}`,
-      },
-      "query-input": "required name=search_term_string",
-    },
   };
 }
 
@@ -46,7 +38,7 @@ export function organizationSchema(): WithContext<Organization> {
     "@id": `${siteConfig.url}/#organization`,
     name: siteConfig.name,
     url: siteConfig.url,
-    logo: `${siteConfig.url}/logo.png`,
+    logo: `${siteConfig.url}/apple-icon.png`,
     sameAs: SITE_CONFIG.sameAs, // NEW
     contactPoint: {
       "@type": "ContactPoint",
@@ -56,100 +48,6 @@ export function organizationSchema(): WithContext<Organization> {
       areaServed: "LK",
     },
   };
-}
-
-export function lodgingBusinessSchema(opts?: {
-  starRating?: { ratingValue: number; bestRating?: number };
-  address?: {
-    streetAddress?: string;
-    addressRegion?: string;
-    postalCode?: string;
-  };
-  // }): WithContext<LodgingBusiness> {
-}) {
-  // const base: WithContext<LodgingBusiness> = {
-  const base = {
-    "@context": "https://schema.org",
-    "@type": "LodgingBusiness",
-    "@id": `${siteConfig.url}/#lodging`,
-    name: siteConfig.name,
-    description: siteConfig.description,
-    url: siteConfig.url,
-    telephone: process.env.NEXT_PUBLIC_WHATSAPP ?? SITE_CONFIG.whatsappNumber,
-    geo: {
-      "@type": "GeoCoordinates",
-      latitude: SITE_CONFIG.coordinates.lat,
-      longitude: SITE_CONFIG.coordinates.lng,
-    },
-    hasMap: SITE_CONFIG.googleMapsUrl,
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: opts?.address?.streetAddress ?? SITE_CONFIG.addressStreet,
-      addressLocality: "Tangalle",
-      addressRegion: opts?.address?.addressRegion ?? SITE_CONFIG.addressRegion,
-      postalCode: opts?.address?.postalCode ?? SITE_CONFIG.postalCode,
-      addressCountry: "LK",
-    },
-    amenityFeature: [
-      {
-        "@type": "LocationFeatureSpecification",
-        name: "Air conditioning",
-        value: true,
-      },
-      {
-        "@type": "LocationFeatureSpecification",
-        name: "Free WiFi",
-        value: true,
-      },
-      {
-        "@type": "LocationFeatureSpecification",
-        name: "Chef service (on request)",
-        value: true,
-      },
-      {
-        "@type": "LocationFeatureSpecification",
-        name: "Free private parking on site",
-        value: true,
-      },
-      {
-        "@type": "LocationFeatureSpecification",
-        name: "Beach access (≈650 m)",
-        value: true,
-      },
-      {
-        "@type": "LocationFeatureSpecification",
-        name: "Laundry (on request)",
-        value: true,
-      },
-      {
-        "@type": "LocationFeatureSpecification",
-        name: "Airport pickups",
-        value: true,
-      },
-      {
-        "@type": "LocationFeatureSpecification",
-        name: "Fast Wi-Fi (~50+ Mbps)",
-        value: true,
-      },
-      {
-        "@type": "LocationFeatureSpecification",
-        name: "Chef on request",
-        value: true,
-      },
-    ],
-    sameAs: SITE_CONFIG.sameAs,
-  } as const;
-
-  if (opts?.starRating) {
-    (base as any).starRating = {
-      "@type": "Rating",
-      ratingValue: opts.starRating.ratingValue,
-      ...(opts.starRating.bestRating && {
-        bestRating: opts.starRating.bestRating,
-      }),
-    };
-  }
-  return base;
 }
 
 export function vacationRentalSchema() {
@@ -200,7 +98,8 @@ export function vacationRentalSchema() {
       latitude: SITE_CONFIG.coordinates.lat,
       longitude: SITE_CONFIG.coordinates.lng,
     },
-    telephone: SITE_CONFIG.whatsappNumber,
+    telephone: PHONE,
+    hasMap: GOOGLE_LISTING_URL,
     priceRange: "$$",
     checkinTime: "14:00:00+05:30",
     checkoutTime: "11:00:00+05:30",
@@ -355,13 +254,6 @@ export function vacationRentalSchema() {
     numberOfRooms: bedrooms,
     maximumAttendeeCapacity: maxGuests,
     sameAs: SITE_CONFIG.sameAs,
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: PROPERTY.scores_reviews.overall_score,
-      reviewCount: PROPERTY.scores_reviews.reviews_count,
-      bestRating: 10,
-      worstRating: 1,
-    },
   } as const;
 }
 
@@ -457,15 +349,9 @@ export function videoObjectSchema(
 }
 
 // ---------- Optional: one Graph to rule them all ----------
-export function siteGraph(opts?: Parameters<typeof lodgingBusinessSchema>[0]) {
-  const graph = [
-    webSiteSchema(),
-    organizationSchema(),
-    lodgingBusinessSchema(opts),
-    vacationRentalSchema(),
-  ];
+export function siteGraph() {
   return {
     "@context": "https://schema.org",
-    "@graph": graph,
+    "@graph": [webSiteSchema(), organizationSchema(), vacationRentalSchema()],
   } as const;
 }

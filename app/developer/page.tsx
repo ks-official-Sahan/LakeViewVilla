@@ -1,3 +1,4 @@
+import { SITE_URL } from "@/data/site";
 import type { Metadata } from "next";
 import Script from "next/script";
 import SeoJsonLd from "@/components/SeoJsonLd";
@@ -13,7 +14,7 @@ export const metadata: Metadata = {
     title: "Developer – Sahan | Hyper-Luxury Full-Stack Engineer",
     description:
       "World-class UI/UX, realtime GitHub, live status, and print-perfect CV.",
-    url: "https://lakeviewtangalle.com/developer",
+    url: `${SITE_URL}/developer`,
     siteName: "Lake View Villa – Developer",
     images: [
       { url: "/og", width: 1200, height: 630, alt: "Sahan – Developer" },
@@ -29,7 +30,7 @@ export const metadata: Metadata = {
 };
 
 export default function DeveloperPage() {
-  const base = "https://lakeviewtangalle.com";
+  const base = `${SITE_URL}`;
   const person = {
     "@context": "https://schema.org",
     "@type": "Person",

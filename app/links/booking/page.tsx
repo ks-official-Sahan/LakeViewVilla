@@ -1,10 +1,12 @@
+import { SITE_URL } from "@/data/site";
 import Link from "next/link";
 import Script from "next/script";
 export const metadata = {
+  robots: { index: false, follow: true },
   title: "Lake View Villa — Booking.com",
   description:
     "Find Lake View Villa on Booking.com — availability, policies and reviews.",
-  alternates: { canonical: "https://lakeviewtangalle.com/links/booking" },
+  alternates: { canonical: `${SITE_URL}/links/booking` },
 };
 
 export default function BookingLinkPage() {
@@ -38,7 +40,7 @@ export default function BookingLinkPage() {
         {JSON.stringify({
           "@context": "https://schema.org",
           "@type": "WebPage",
-          url: "https://lakeviewtangalle.com/links/booking",
+          url: `${SITE_URL}/links/booking`,
           name: "Lake View Villa — Booking.com",
           mainEntity: { "@type": "Thing", sameAs: url },
         })}

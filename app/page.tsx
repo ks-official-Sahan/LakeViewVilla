@@ -1,3 +1,4 @@
+import { SITE_URL } from "@/data/site";
 import SeoJsonLd from "@/components/SeoJsonLd";
 import { Highlights } from "@/components/sections/highlights";
 import { Footer } from "@/components/layout/footer";
@@ -5,15 +6,17 @@ import { BelowFold } from "@/components/layout/below-fold";
 import { ScrollStory } from "@/components/sections/scroll-story";
 
 import { FAQ_ITEMS } from "@/data/content";
+import { getListingData } from "@/lib/google-reviews";
 
-export default function HomePage() {
+export default async function HomePage() {
+  const listing = await getListingData();
   const homepageFaq = FAQ_ITEMS.map((item) => ({ q: item.question, a: item.answer }));
 
   return (
     <main>
       <SeoJsonLd
         breadcrumb={[
-          { name: "Home", url: "https://lakeviewtangalle.com" },
+          { name: "Home", url: `${SITE_URL}` },
         ]}
         faq={homepageFaq}
       />
@@ -22,8 +25,7 @@ export default function HomePage() {
         <Highlights />
       </section>
 
-      {/* Everything below is deferred until near viewport and then client-rendered */}
-      <BelowFold />
+      <BelowFold listing={listing} />
       <Footer />
     </main>
   );
@@ -69,7 +71,7 @@ export default function HomePage() {
 //     <main>
 //       <SeoJsonLd
 //         breadcrumb={[
-//           { name: "Home", url: "https://lakeviewtangalle.com" },
+//           { name: "Home", url: `${SITE_URL}` },
 //         ]}
 //       />
 //       <PinnedHero nextSectionId="highlights" />

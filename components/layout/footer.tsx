@@ -5,10 +5,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { PROPERTY, SITE_CONFIG } from "@/data/content";
 import { buildWhatsAppUrl } from "@/lib/utils";
+import { useToday } from "@/hooks/use-today";
 import { MapPin, Phone, Mail, ArrowUpRight } from "lucide-react";
 
 export function Footer() {
-  const year = new Date().getFullYear();
+  const year = useToday().slice(0, 4);
   const whatsappUrl = buildWhatsAppUrl(
     SITE_CONFIG.whatsappNumber,
     "Hi! I'd like to check availability and rates at Lake View Villa Tangalle."

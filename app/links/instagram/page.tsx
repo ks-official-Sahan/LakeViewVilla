@@ -1,11 +1,13 @@
+import { SITE_URL } from "@/data/site";
 import Link from "next/link";
 import Script from "next/script";
 export const metadata = {
+  robots: { index: false, follow: true },
   title: "Lake View Villa — Instagram",
   description:
     "Our Instagram profile: photos and short videos from Lake View Villa.",
   alternates: {
-    canonical: "https://lakeviewtangalle.com/links/instagram",
+    canonical: `${SITE_URL}/links/instagram`,
   },
 };
 
@@ -40,7 +42,7 @@ export default function InstagramLinkPage() {
         {JSON.stringify({
           "@context": "https://schema.org",
           "@type": "WebPage",
-          url: "https://lakeviewtangalle.com/links/instagram",
+          url: `${SITE_URL}/links/instagram`,
           name: "Lake View Villa — Instagram",
           mainEntity: { "@type": "Thing", sameAs: url },
         })}

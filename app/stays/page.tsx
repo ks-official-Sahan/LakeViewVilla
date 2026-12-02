@@ -1,10 +1,12 @@
+import { SITE_URL } from "@/data/site";
 // app/stays/page.tsx (server component)
 import type { Metadata } from "next";
+import { getListingData } from "@/lib/google-reviews";
 import SeoJsonLd from "@/components/SeoJsonLd";
 import StaysPage from "./client";
 
 export const metadata: Metadata = {
-  title: "Tangalle Accommodation — Stays & Rates | Lake View Villa",
+  title: "Tangalle Accommodation — Stays & Rates",
   description: "Book Tangalle accommodation at Lake View Villa. Check rates and reserve your private room in Tangalle. Perfect for a serene lagoon getaway in Sri Lanka.",
   keywords: [
     "Tangalle accommodation",
@@ -21,7 +23,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Tangalle Accommodation — Stays & Rates | Lake View Villa",
     description: "Book Tangalle accommodation at Lake View Villa. Check rates and reserve your private room in Tangalle. Perfect for a serene lagoon getaway in Sri Lanka.",
-    url: "https://lakeviewtangalle.com/stays",
+    url: `${SITE_URL}/stays`,
     type: "website",
     images: [
       {
@@ -40,16 +42,17 @@ export const metadata: Metadata = {
   },
 };
 
-export default function Page() {
+export default async function Page() {
+  const listing = await getListingData();
   return (
     <>
       <SeoJsonLd
         breadcrumb={[
-          { name: "Home", url: "https://lakeviewtangalle.com/" },
-          { name: "Stays", url: "https://lakeviewtangalle.com/stays" },
+          { name: "Home", url: `${SITE_URL}/` },
+          { name: "Stays", url: `${SITE_URL}/stays` },
         ]}
       />
-      <StaysPage />
+      <StaysPage listing={listing} />
     </>
   );
 }

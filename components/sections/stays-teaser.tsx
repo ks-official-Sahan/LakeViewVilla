@@ -8,6 +8,8 @@ import { RATES, STAYS_INTRO, BOOKING_FACTS, SITE_CONFIG } from "@/data/content";
 import { buildWhatsAppUrl } from "@/lib/utils";
 import { SectionReveal } from "@/components/motion/section-reveal";
 import { trackContact } from "@/lib/analytics";
+import { ListingRatings } from "@/components/sections/listing-ratings";
+import type { ListingData } from "@/lib/google-reviews";
 import {
   IconBrandAirbnb,
   IconBrandBooking,
@@ -16,7 +18,7 @@ import {
   IconBrandWhatsapp,
 } from "@tabler/icons-react";
 
-export function StaysTeaser() {
+export function StaysTeaser({ listing }: { listing: ListingData }) {
   const [selectedRoom, setSelectedRoom] = useState(0);
 
   const handleWhatsAppEnquiry = () => {
@@ -49,18 +51,7 @@ export function StaysTeaser() {
               {STAYS_INTRO}
             </p>
 
-            <div className="flex items-center justify-center gap-2 text-lg">
-              <div className="flex items-center">
-                <Star className="w-5 h-5 text-yellow-400 fill-current" />
-                <span className="ml-1 font-semibold">
-                  {BOOKING_FACTS?.reviewMetrics?.average}
-                </span>
-              </div>
-              <span className="text-gray-400">•</span>
-              <span className="text-gray-600">
-                {BOOKING_FACTS?.reviewMetrics?.count} reviews
-              </span>
-            </div>
+            <ListingRatings listing={listing} />
           </motion.div>
 
           <div className="max-w-4xl mx-auto">

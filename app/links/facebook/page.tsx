@@ -1,10 +1,12 @@
+import { SITE_URL } from "@/data/site";
 import Link from "next/link";
 import Script from "next/script";
 export const metadata = {
+  robots: { index: false, follow: true },
   title: "Lake View Villa — Facebook",
   description:
     "Lake View Villa on Facebook — posts, reviews and community updates.",
-  alternates: { canonical: "https://lakeviewtangalle.com/links/facebook" },
+  alternates: { canonical: `${SITE_URL}/links/facebook` },
 };
 
 export default function FacebookLinkPage() {
@@ -38,7 +40,7 @@ export default function FacebookLinkPage() {
         {JSON.stringify({
           "@context": "https://schema.org",
           "@type": "WebPage",
-          url: "https://lakeviewtangalle.com/links/facebook",
+          url: `${SITE_URL}/links/facebook`,
           name: "Lake View Villa — Facebook",
           mainEntity: { "@type": "Thing", sameAs: url },
         })}

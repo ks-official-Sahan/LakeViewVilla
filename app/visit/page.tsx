@@ -1,15 +1,16 @@
+import { SITE_URL } from "@/data/site";
 import type { Metadata } from "next";
 import SeoJsonLd from "@/components/SeoJsonLd";
 import VisitPage from "./client";
 
 export const metadata: Metadata = {
-  title: "Things to Do in Tangalle — Visit & Location | Lake View Villa",
+  title: "Things to Do in Tangalle — Visit & Location",
   description: "Discover things to do in Tangalle. Find easy directions to Lake View Villa Tangalle, explore Sri Lanka's south coast, and contact us for your stay.",
   alternates: { canonical: "/visit" },
   openGraph: {
     title: "Things to Do in Tangalle — Visit & Location | Lake View Villa",
     description: "Discover things to do in Tangalle. Find easy directions to Lake View Villa Tangalle, explore Sri Lanka's south coast, and contact us for your stay.",
-    url: "https://lakeviewtangalle.com/visit",
+    url: `${SITE_URL}/visit`,
     type: "website",
     images: [
       {
@@ -33,8 +34,8 @@ export default function Page() {
     <>
       <SeoJsonLd
         breadcrumb={[
-          { name: "Home", url: "https://lakeviewtangalle.com/" },
-          { name: "Visit", url: "https://lakeviewtangalle.com/visit" },
+          { name: "Home", url: `${SITE_URL}/` },
+          { name: "Visit", url: `${SITE_URL}/visit` },
         ]}
       />
       <VisitPage />
