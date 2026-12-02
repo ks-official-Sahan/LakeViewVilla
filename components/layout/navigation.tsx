@@ -37,9 +37,9 @@ export function Navigation() {
       >
         Skip to content
       </a>
-      <header className="sticky top-0 z-40 h-(--head) border-b border-(--line) bg-(--glass) backdrop-blur-xl">
-        <div className="wrap flex h-full items-center justify-between gap-4">
-          <Link href="/" className="display text-[1.05rem] leading-none whitespace-nowrap sm:text-[1.25rem]" aria-label="Lake View Villa Tangalle, home">
+      <header className="sticky top-0 z-40 h-(--head) border-b border-(--line) bg-(--glass) backdrop-blur-md">
+        <div className="wrap flex h-full items-center justify-between gap-2 sm:gap-4">
+          <Link href="/" className="display text-[clamp(0.8rem,4.4vw,1.05rem)] leading-none whitespace-nowrap sm:text-[1.25rem]" aria-label="Lake View Villa Tangalle, home">
             Lake View Villa
             <em className="mt-1 block text-[0.6em] font-bold tracking-[0.32em]">Tangalle</em>
           </Link>
@@ -49,7 +49,7 @@ export function Navigation() {
           >
             {links}
           </nav>
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 sm:gap-3">
             <button
               type="button"
               className="btn theme w-12 px-0"
@@ -78,7 +78,7 @@ export function Navigation() {
               Check dates
             </Link>
             <details className="relative lg:hidden">
-              <summary className="btn" aria-label="Menu">
+              <summary className="btn max-sm:px-4" aria-label="Menu">
                 Menu
               </summary>
               <nav

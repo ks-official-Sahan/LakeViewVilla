@@ -78,6 +78,8 @@
 
 @layer components {
   html {
+    /* Past 1920px wide the whole page scales up, so wide screens are filled, not framed. */
+    font-size: clamp(100%, 0.8333vw, 137.5%);
     -webkit-text-size-adjust: 100%;
     scroll-padding-top: 6rem;
     scrollbar-color: var(--edge) transparent;
@@ -130,7 +132,6 @@
     border: 1px solid var(--line);
     border-radius: var(--radius);
     padding: clamp(1.25rem, 3vw, 2.25rem);
-    backdrop-filter: blur(18px);
   }
 
   /* ------------------------------- type ------------------------------- */
@@ -231,12 +232,12 @@
     align-items: center;
     justify-content: center;
     gap: 0.75rem;
-    min-height: 48px;
-    padding: 0 24px;
+    min-height: 3rem; /* 48px */
+    padding: 0 1.5rem;
     border-radius: 999px;
     border: 1px solid var(--edge);
     background: var(--card);
-    font-size: 17px;
+    font-size: 1.0625rem; /* 17px */
     font-weight: 600;
     line-height: 1;
     white-space: nowrap;
@@ -263,7 +264,7 @@
     background: var(--color-gold);
     border-color: var(--color-gold);
     color: var(--color-night);
-    padding-right: 8px;
+    padding-right: 0.5rem;
     box-shadow:
       inset 0 1px 0 rgb(255 255 255 / 0.35),
       0 10px 20px -12px rgb(12 15 14 / 0.6);
@@ -278,8 +279,8 @@
   /* The arrow chip turns to point onward on hover. */
   .btn-book::after {
     content: "";
-    width: 34px;
-    height: 34px;
+    width: 2.125rem;
+    height: 2.125rem;
     flex: none;
     border-radius: 50%;
     background:
@@ -467,8 +468,9 @@
     position: relative;
     display: flex;
     align-items: flex-end;
-    min-height: max(100svh - var(--head) - var(--bar), 36rem);
-    padding-block: 2.5rem clamp(5rem, 12svh, 8rem);
+    /* Sized by the window's height as well as its width, so a short window still shows it all. */
+    min-height: calc(100svh - var(--head) - var(--bar));
+    padding-block: clamp(1rem, 4svh, 2.5rem) clamp(4rem, 9svh, 8rem);
     overflow: clip;
     isolation: isolate;
   }
@@ -478,6 +480,7 @@
     inset: 0;
     z-index: -1;
     scale: calc(1 + var(--p) * 0.18);
+    will-change: scale;
   }
 
   .hero-photo img {
@@ -499,8 +502,12 @@
     opacity: calc(1 - var(--p) * 1.6);
   }
 
+  .hero-copy > * + * {
+    margin-top: clamp(0.75rem, 2.4svh, 2rem);
+  }
+
   .hero h1 {
-    font-size: clamp(2.75rem, 9.2vw, 9rem);
+    font-size: clamp(2.25rem, min(9.2vw, 15svh), 9rem);
     line-height: 0.9;
   }
 
@@ -545,6 +552,7 @@
     margin-top: clamp(-4rem, -5vw, -2.5rem);
     background: color-mix(in srgb, var(--band) 90%, transparent);
     box-shadow: 0 24px 48px -28px rgb(12 15 14 / 0.5);
+    backdrop-filter: blur(12px);
   }
 
   /* ------------------------- statement, word by word ------------------- */
@@ -704,6 +712,7 @@
     color: transparent;
     -webkit-text-stroke: 1px var(--edge);
     translate: calc(8% - var(--p) * 45%) 0;
+    will-change: translate;
   }
 
   /* ------------------------------ motion ------------------------------ */
@@ -738,24 +747,25 @@
     animation-delay: 0.32s;
   }
 
-  /* Things rise once as they enter. */
-  .motion [data-in] {
+  /* Things rise once as they enter. The script adds .rise, so nothing hides if it never runs. */
+  .rise {
     opacity: 0;
-    translate: 0 2.5rem;
-    transition:
-      opacity 0.9s var(--ease-out-expo),
-      translate 0.9s var(--ease-out-expo);
+    translate: 0 2rem;
   }
 
-  .motion [data-in].in {
+  .rise.in {
     opacity: 1;
     translate: none;
+    transition:
+      opacity 0.8s var(--ease-out-expo),
+      translate 0.8s var(--ease-out-expo);
   }
 
   /* Photographs drift inside their frames as the page moves. */
   .motion div.photo[data-p] > img {
     scale: 1.16;
     translate: 0 calc((var(--p) - 0.5) * 12%);
+    will-change: translate;
   }
 
   /* Each word lights as the paragraph crosses the middle of the screen. */
@@ -778,11 +788,9 @@
     position: absolute;
     inset: 0;
     min-height: 0;
-    clip-path: inset(calc((1 - clamp(0, (var(--p) * 3 - var(--i)) * 2.2 + 1, 1)) * 100%) 0 0);
-  }
-
-  .motion .day-scene > img {
-    scale: calc(1.18 - var(--p) * 0.18);
+    /* Each scene slides up over the last: a transform, so the compositor does the work. */
+    translate: 0 calc((1 - clamp(0, (var(--p) * 3 - var(--i)) * 2.2 + 1, 1)) * 100%);
+    will-change: translate;
   }
 
   /* Progress down the side of the pinned day. */
@@ -829,6 +837,13 @@
     .figures > :first-child {
       padding-left: 0;
       border-left: 0;
+    }
+  }
+
+  /* Very short windows: the figures give way so the name and the action stay on the first screen. */
+  @media (max-height: 34rem) {
+    .hero .figures {
+      display: none;
     }
   }
 

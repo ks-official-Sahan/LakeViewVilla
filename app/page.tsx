@@ -60,16 +60,16 @@ export default async function HomePage() {
         </div>
         <div className="wrap hero-copy">
           <p className="tag">Tangalle · Sri Lanka</p>
-          <h1 className="mt-6">
+          <h1>
             <span>Lake View Villa</span>
             <span>
               <em>Tangalle</em>
             </span>
           </h1>
-          <p className="lede mt-6">
+          <p className="lede">
             Two bedrooms above a quiet lagoon, {beachMetres} m from the sea. One family hosts you.
           </p>
-          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
             <Link href="#dates" className="btn btn-book max-md:hidden">
               Check dates
             </Link>
@@ -77,9 +77,9 @@ export default async function HomePage() {
               {booking.score}/{booking.scale} on {booking.platform}, {booking.reviews} reviews
             </a>
           </div>
-          <ul className="figures mt-10 max-w-3xl">
+          <ul className="figures max-w-3xl">
             {[
-              ["2", "Bedrooms, king beds"],
+              ["2", "King bedrooms"],
               ["2", "Bathrooms"],
               [`${beachMetres} m`, "To the sea"],
               [`${PROPERTY.wifi.speed_mbps}`, "Mbps Wi-Fi"],
@@ -114,7 +114,7 @@ export default async function HomePage() {
 
       {/* The rooms: numbered panels, one open at a time. */}
       <section className="wrap pb-[clamp(4.5rem,10vw,9rem)]" aria-labelledby="rooms-heading">
-        <div className="flex flex-wrap items-end justify-between gap-6" data-in>
+        <div className="flex flex-wrap items-end justify-between gap-6">
           <h2 id="rooms-heading">
             The upper floor <em>is yours</em>
           </h2>
@@ -123,7 +123,7 @@ export default async function HomePage() {
             <Link href="/gallery" className="btn">Open the gallery</Link>
           </div>
         </div>
-        <ul className="panels mt-10" data-in>
+        <ul className="panels mt-10">
           {SPACES.map(([name, alt, title, text], i) => (
             <li key={name}>
               <Image src={`/villa/optimized/${name}.webp`} alt={alt} fill sizes="(min-width: 1024px) 50vw, 78vw" />
@@ -159,7 +159,7 @@ export default async function HomePage() {
 
       {/* Proof, in guests' own words. */}
       <section className="sec">
-        <div className="wrap" data-in>
+        <div className="wrap">
           <p className="eyebrow mb-6">Reviews</p>
           <GuestReviews listing={listing} />
           <ListingRatings listing={listing} className="mt-10" />
@@ -196,7 +196,7 @@ export default async function HomePage() {
           sizes="(min-width: 1024px) 50vw, 100vw"
           className="col-span-12 aspect-[4/3] lg:col-span-6"
         />
-        <div className="col-span-12 lg:col-span-5 lg:col-start-8" data-in>
+        <div className="col-span-12 lg:col-span-5 lg:col-start-8">
           <p className="eyebrow">The family</p>
           <h2 className="mt-6 text-[clamp(1.75rem,3.6vw,3.25rem)]">
             Met by the people who <em>built the house</em>

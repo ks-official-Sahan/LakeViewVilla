@@ -6,8 +6,11 @@ import Lenis from "lenis";
 
 const clamp = (n: number) => Math.min(1, Math.max(0, n));
 
-// Scroll motion for every browser: [data-in] gets .in once seen; [data-p] gets --p,
-// its progress through the screen (0 to 1). CSS does the rest (see globals.css, html.motion).
+// What rises as it enters. Pieces with their own scroll motion are left out.
+const RISE = "main :is(h2, .lede, .card, .photo, .rows > *, .panels, .eyebrow):not(.hero *, .day *, .panels *, .card *)";
+
+// Scroll motion for every browser. [data-p] gets --p, its progress through the screen (0 to 1);
+// RISE elements get .rise, then .in once seen. CSS does the rest (see globals.css, html.motion).
 export function Scroll() {
   const path = usePathname();
 
@@ -29,33 +32,60 @@ export function Scroll() {
         }),
       { rootMargin: "0px 0px -8% 0px" }
     );
-    document.querySelectorAll("[data-in]").forEach((el) => seen.observe(el));
+    // Only what starts below the screen is hidden, so the first screen never flashes.
+    for (const el of document.querySelectorAll(RISE)) {
+      if (el.getBoundingClientRect().top < innerHeight) continue;
+      el.classList.add("rise");
+      seen.observe(el);
+    }
 
-    const tracked = [...document.querySelectorAll<HTMLElement>("[data-p]")];
+    // Only elements near the screen are measured.
+    const near = new Set<HTMLElement>();
+    const watch = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) near.add(e.target as HTMLElement);
+          else near.delete(e.target as HTMLElement);
+        });
+        onScroll(); // a jump (anchor link, End key) reports here after its scroll event
+      },
+      { rootMargin: "25% 0px" }
+    );
+
+    const last = new WeakMap<HTMLElement, string>();
     let frame = 0;
     const update = () => {
       frame = 0;
       const vh = innerHeight;
-      for (const el of tracked) {
+      // Read every box first, then write, so the browser lays out once per frame.
+      const next: [HTMLElement, string][] = [];
+      for (const el of near) {
         const r = el.getBoundingClientRect();
-        if (r.bottom < -vh || r.top > 2 * vh) continue;
-        // Taller than the screen (a pinned section): progress while it fills the screen.
         // data-p="exit" (the first screen): progress as it leaves.
+        // Taller than the screen (a pinned section): progress while it fills the screen.
         const p =
           el.dataset.p === "exit"
             ? -r.top / r.height
             : r.height > vh * 1.5
               ? -r.top / (r.height - vh)
               : (vh - r.top) / (vh + r.height);
-        el.style.setProperty("--p", clamp(p).toFixed(4));
+        const v = clamp(p).toFixed(3);
+        if (last.get(el) !== v) next.push([el, v]);
+      }
+      for (const [el, v] of next) {
+        last.set(el, v);
+        el.style.setProperty("--p", v);
       }
     };
-    const onScroll = () => (frame ||= requestAnimationFrame(update));
-    update();
+    function onScroll() {
+      frame ||= requestAnimationFrame(update);
+    }
+    document.querySelectorAll<HTMLElement>("[data-p]").forEach((el) => watch.observe(el));
     addEventListener("scroll", onScroll, { passive: true });
     addEventListener("resize", onScroll);
     return () => {
       seen.disconnect();
+      watch.disconnect();
       cancelAnimationFrame(frame);
       removeEventListener("scroll", onScroll);
       removeEventListener("resize", onScroll);
