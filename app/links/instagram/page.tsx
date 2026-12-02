@@ -14,23 +14,23 @@ export const metadata = {
 export default function InstagramLinkPage() {
   const url = "https://www.instagram.com/lakeviewvillatangalle";
   return (
-    <main className="prose mx-auto py-12 px-4">
-      <h1>Lake View Villa — Instagram</h1>
-      <p>Follow us for daily photos and guest moments.</p>
+    <section className="wrap sec">
+      <h1 className="text-[clamp(2rem,5vw,4rem)]">Lake View Villa — Instagram</h1>
+      <p className="lede soft mt-6">Follow us for daily photos and guest moments.</p>
 
       <p>
         <a
           href={url}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-block rounded-md px-4 py-3 bg-pink-600 text-white"
+          className="btn btn-book mt-8"
           data-cta="outbound-instagram"
         >
           Open on Instagram
         </a>
       </p>
 
-      <Link href="/" className="text-blue-600 underline mt-6 inline-block">
+      <Link href="/" className="link mt-8 inline-block">
         ← Return to Lake View Villa
       </Link>
 
@@ -47,6 +47,6 @@ export default function InstagramLinkPage() {
           mainEntity: { "@type": "Thing", sameAs: url },
         })}
       </Script>
-    </main>
+    </section>
   );
 }

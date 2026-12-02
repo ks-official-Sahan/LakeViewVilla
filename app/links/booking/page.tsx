@@ -12,23 +12,23 @@ export const metadata = {
 export default function BookingLinkPage() {
   const url = "https://www.booking.com/Pulse-81UlHU";
   return (
-    <main className="prose mx-auto py-12 px-4">
-      <h1>Lake View Villa — Booking.com</h1>
-      <p>View availability and policies on Booking.com.</p>
+    <section className="wrap sec">
+      <h1 className="text-[clamp(2rem,5vw,4rem)]">Lake View Villa — Booking.com</h1>
+      <p className="lede soft mt-6">View availability and policies on Booking.com.</p>
 
       <p>
         <a
           href={url}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-block rounded-md px-4 py-3 bg-sky-600 text-white"
+          className="btn btn-book mt-8"
           data-cta="outbound-booking"
         >
           Open on Booking.com
         </a>
       </p>
 
-      <Link href="/" className="text-blue-600 underline mt-6 inline-block">
+      <Link href="/" className="link mt-8 inline-block">
         ← Return to Lake View Villa
       </Link>
 
@@ -45,6 +45,6 @@ export default function BookingLinkPage() {
           mainEntity: { "@type": "Thing", sameAs: url },
         })}
       </Script>
-    </main>
+    </section>
   );
 }

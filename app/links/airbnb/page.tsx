@@ -12,9 +12,9 @@ export const metadata = {
 export default function AirbnbLinkPage() {
   const url = "https://www.airbnb.com/l/CfK96vPd";
   return (
-    <main className="prose mx-auto py-12 px-4">
-      <h1>Lake View Villa — Airbnb listing</h1>
-      <p>
+    <section className="wrap sec">
+      <h1 className="text-[clamp(2rem,5vw,4rem)]">Lake View Villa — Airbnb listing</h1>
+      <p className="lede soft mt-6">
         View our official Airbnb listing for availability, reviews and booking
         options.
       </p>
@@ -24,7 +24,7 @@ export default function AirbnbLinkPage() {
           href={url}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-block rounded-md px-4 py-3 bg-red-600 text-white"
+          className="btn btn-book mt-8"
           data-cta="outbound-airbnb"
         >
           Open on Airbnb
@@ -36,7 +36,7 @@ export default function AirbnbLinkPage() {
         confirmation.
       </p>
 
-      <Link href="/" className="text-blue-600 underline mt-6 inline-block">
+      <Link href="/" className="link mt-8 inline-block">
         ← Return to Lake View Villa
       </Link>
 
@@ -56,6 +56,6 @@ export default function AirbnbLinkPage() {
           },
         })}
       </Script>
-    </main>
+    </section>
   );
 }

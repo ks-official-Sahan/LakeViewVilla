@@ -52,9 +52,9 @@ export default function WatchHeroPage() {
   };
 
   return (
-    <main className="max-w-5xl mx-auto px-4 py-12 prose">
-      <h1>{name}</h1>
-      <p className="text-slate-600">{description}</p>
+    <section className="wrap sec">
+      <h1 className="text-[clamp(2rem,5vw,4rem)]">{name}</h1>
+      <p className="lede soft mt-6">{description}</p>
 
       <div className="mt-6">
         {/* Poster image as fallback/preload for LCP */}
@@ -62,7 +62,7 @@ export default function WatchHeroPage() {
           controls
           preload="metadata"
           poster={poster}
-          className="w-full rounded-lg shadow-lg"
+          className="w-full rounded-(--radius)"
           aria-label="Lake View Villa hero video"
         >
           <source src={videoUrl} type="video/webm" />
@@ -77,7 +77,7 @@ export default function WatchHeroPage() {
       <div className="mt-6">
         <p>
           Prefer booking details and photos? Visit the{" "}
-          <Link href="/" className="text-blue-600 underline">
+          <Link href="/" className="link mt-8 inline-block">
             Lake View Villa homepage
           </Link>
           .
@@ -99,6 +99,6 @@ export default function WatchHeroPage() {
       >
         {JSON.stringify(breadcrumb)}
       </Script>
-    </main>
+    </section>
   );
 }

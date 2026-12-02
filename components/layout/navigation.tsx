@@ -23,7 +23,7 @@ export function Navigation() {
       key={n.href}
       href={n.href}
       aria-current={path.startsWith(n.href) ? "page" : undefined}
-      className="rounded-full px-4 py-2 text-[0.9375rem] font-medium transition-colors hover:bg-ivory/10 aria-[current]:text-gold"
+      className="rounded-full px-4 py-2 text-[0.9375rem] font-medium transition-colors hover:bg-(--card) aria-[current]:text-(--accent)"
     >
       {n.label}
     </Link>
@@ -37,7 +37,7 @@ export function Navigation() {
       >
         Skip to content
       </a>
-      <header className="sticky top-0 z-40 h-(--head) bg-linear-to-b from-night/95 via-night/70 to-transparent">
+      <header className="sticky top-0 z-40 h-(--head) border-b border-(--line) bg-(--glass) backdrop-blur-xl">
         <div className="wrap flex h-full items-center justify-between gap-4">
           <Link href="/" className="display text-[1.05rem] leading-none whitespace-nowrap sm:text-[1.25rem]" aria-label="Lake View Villa Tangalle, home">
             Lake View Villa
@@ -45,21 +45,45 @@ export function Navigation() {
           </Link>
           <nav
             aria-label="Primary"
-            className="hidden items-center rounded-full border border-(--line) bg-night/60 p-1 backdrop-blur-xl lg:flex"
+            className="hidden items-center rounded-full border border-(--line) p-1 lg:flex"
           >
             {links}
           </nav>
           <div className="flex items-center gap-3">
+            <button
+              type="button"
+              className="btn theme w-12 px-0"
+              aria-label="Switch between light and dark theme"
+              onClick={() => {
+                const d = document.documentElement;
+                const next = d.dataset.theme === "dark" ? "light" : "dark";
+                d.dataset.theme = next;
+                try {
+                  localStorage.theme = next;
+                } catch {}
+              }}
+            >
+              <svg viewBox="0 0 24 24" className="size-5" aria-hidden="true">
+                <mask id="theme-bite">
+                  <rect width="24" height="24" fill="#fff" />
+                  <circle className="bite" cx="16" cy="8" r="6" fill="#000" />
+                </mask>
+                <circle className="orb" cx="12" cy="12" r="4.5" fill="currentColor" mask="url(#theme-bite)" />
+                <g className="rays" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+                  <path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+                </g>
+              </svg>
+            </button>
             <Link href="/#dates" className="btn btn-book hidden md:inline-flex">
               Check dates
             </Link>
             <details className="relative lg:hidden">
-              <summary className="btn bg-night/60 backdrop-blur-xl" aria-label="Menu">
+              <summary className="btn" aria-label="Menu">
                 Menu
               </summary>
               <nav
                 aria-label="Primary"
-                className="card absolute right-0 mt-2 flex w-56 flex-col gap-1 bg-raise p-3"
+                className="card absolute right-0 mt-2 flex w-56 flex-col gap-1 bg-(--band) p-3"
               >
                 {links}
               </nav>
@@ -68,7 +92,7 @@ export function Navigation() {
         </div>
       </header>
       {/* Phones: the booking action stays under the thumb. */}
-      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-(--line) bg-night/85 p-3 backdrop-blur-xl md:hidden">
+      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-(--line) bg-(--glass) p-3 backdrop-blur-xl md:hidden">
         <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className="btn btn-book w-full">
           Check dates on WhatsApp
         </a>

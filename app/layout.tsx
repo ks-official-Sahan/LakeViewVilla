@@ -117,7 +117,10 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
-  themeColor: "#0c0f0e",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f5f5f0" },
+    { media: "(prefers-color-scheme: dark)", color: "#0c0f0e" },
+  ],
 };
 
 export default function RootLayout({
@@ -132,11 +135,11 @@ export default function RootLayout({
       className={`${display.variable} ${body.variable}`}
     >
       <head>
-        {/* Before first paint, so nothing flashes: motion only when the visitor allows it. */}
+        {/* Before first paint, so nothing flashes: the theme, and motion only when the visitor allows it. */}
         <script
           dangerouslySetInnerHTML={{
             __html:
-              "if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion')",
+              "var d=document.documentElement,t;try{t=localStorage.theme}catch(e){}d.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('motion')",
           }}
         />
         <script

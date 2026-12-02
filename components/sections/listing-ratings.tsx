@@ -16,7 +16,7 @@ export function ListingRatings({
         {listing.ratings.map((r) => (
           <li key={r.platform}>
             <a href={r.url} target="_blank" rel="noopener noreferrer" className="group block">
-              <span className="numeral block text-4xl leading-none text-gold">{formatScore(r)}</span>
+              <span className="numeral block text-4xl leading-none text-numeral">{formatScore(r)}</span>
               <span className="link">
                 {r.platform}, {r.reviews} reviews
               </span>

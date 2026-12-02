@@ -1,7 +1,11 @@
-/* Lagoon after dark: near-black ground, ivory type, one gold.
+/* Three colours: ivory, night and one gold. Light and dark swap ivory and night.
    Scroll motion reads --p (0 to 1), set by components/motion/scroll.tsx.
    Everything under html.motion is optional: without script or with reduced motion the page is still. */
 @import "tailwindcss";
+
+@theme inline {
+  --color-numeral: var(--accent);
+}
 
 @theme {
   --color-night: #0c0f0e;
@@ -24,32 +28,59 @@
   --color-muted-foreground: var(--ink-soft);
   --color-primary: var(--color-gold);
   --color-primary-foreground: var(--color-night);
-  --color-numeral: var(--color-gold);
   --color-paper: var(--color-ivory);
   --color-inkwell: var(--color-night);
 }
 
 :root {
-  color-scheme: dark;
-  --ground: var(--color-night);
-  --ink: var(--color-ivory);
-  --ink-soft: var(--color-ash);
-  --line: rgb(245 245 240 / 0.14);
-  --accent: var(--color-gold);
-  --card: rgb(245 245 240 / 0.04);
-  --band: var(--color-raise);
+  color-scheme: light;
+  --ground: var(--color-ivory);
+  --band: #ecebe3;
+  --ink: var(--color-night);
+  --ink-soft: #565b58;
+  --accent: #7a5c22; /* gold deep enough to read as text on ivory */
+  --dim: 1;
   --plank: clamp(1rem, 2vw, 1.5rem);
-  --head: 4.5rem; /* floating header */
+  --head: 4.5rem; /* sticky header */
   --bar: 0px; /* phone booking bar */
   --radius: 18px;
   --p: 0;
+  --line: color-mix(in srgb, var(--ink) 14%, transparent);
+  --edge: color-mix(in srgb, var(--ink) 30%, transparent);
+  --card: color-mix(in srgb, var(--ink) 4%, transparent);
+  --glass: color-mix(in srgb, var(--ground) 78%, transparent);
+}
+
+/* data-theme is set before first paint (app/layout.tsx): the stored choice, else the system's. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ground: var(--color-night);
+  --band: var(--color-raise);
+  --ink: var(--color-ivory); /* not pure white */
+  --ink-soft: var(--color-ash);
+  --accent: var(--color-gold);
+  --dim: 0.9; /* bright photographs blaze on a dark page */
+}
+
+/* Words over a photograph are ivory in both themes. */
+.hero,
+.day-scene,
+.panels a,
+.plate {
+  --ink: var(--color-ivory);
+  --ink-soft: #d0d0cc;
+  --accent: var(--color-gold);
+  --line: rgb(245 245 240 / 0.14);
+  --edge: rgb(245 245 240 / 0.3);
+  --card: rgb(245 245 240 / 0.06);
+  color: var(--color-ivory);
 }
 
 @layer components {
   html {
     -webkit-text-size-adjust: 100%;
     scroll-padding-top: 6rem;
-    scrollbar-color: #3a403d transparent;
+    scrollbar-color: var(--edge) transparent;
   }
 
   body {
@@ -66,7 +97,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-gold);
+    outline: 2px solid var(--accent);
     outline-offset: 3px;
     border-radius: 4px;
   }
@@ -99,7 +130,6 @@
     border: 1px solid var(--line);
     border-radius: var(--radius);
     padding: clamp(1.25rem, 3vw, 2.25rem);
-    box-shadow: inset 0 1px 0 rgb(245 245 240 / 0.06);
     backdrop-filter: blur(18px);
   }
 
@@ -128,7 +158,7 @@
   h2 em,
   .display em {
     font-style: normal;
-    color: var(--color-gold);
+    color: var(--accent);
   }
 
   h3 {
@@ -155,7 +185,7 @@
     font-weight: 700;
     letter-spacing: 0.2em;
     text-transform: uppercase;
-    color: var(--color-gold);
+    color: var(--accent);
   }
 
   .eyebrow::before {
@@ -192,7 +222,7 @@
   }
 
   .link:hover {
-    color: var(--color-gold);
+    color: var(--accent);
   }
 
   /* ------------------------------ buttons ----------------------------- */
@@ -204,8 +234,8 @@
     min-height: 48px;
     padding: 0 24px;
     border-radius: 999px;
-    border: 1px solid rgb(245 245 240 / 0.28);
-    background: rgb(245 245 240 / 0.04);
+    border: 1px solid var(--edge);
+    background: var(--card);
     font-size: 17px;
     font-weight: 600;
     line-height: 1;
@@ -219,21 +249,27 @@
   }
 
   .btn:hover {
-    background: var(--color-ivory);
-    border-color: var(--color-ivory);
-    color: var(--color-night);
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--ground);
   }
 
   .btn:active {
     transform: translateY(2px) scale(0.98);
   }
 
-  /* On dark a raised button glows; it does not cast a shadow. */
+  /* Light: the shadow falls down. Dark: a raised button glows instead. */
   .btn-book {
     background: var(--color-gold);
     border-color: var(--color-gold);
     color: var(--color-night);
     padding-right: 8px;
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.35),
+      0 10px 20px -12px rgb(12 15 14 / 0.6);
+  }
+
+  [data-theme="dark"] .btn-book {
     box-shadow:
       inset 0 1px 0 rgb(255 255 255 / 0.35),
       0 0 32px -10px var(--color-gold);
@@ -269,10 +305,10 @@
     align-items: center;
     gap: 0.6rem;
     padding: 0.5rem 1rem;
-    border: 1px solid color-mix(in srgb, var(--color-gold) 55%, transparent);
+    border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
     border-radius: 999px;
     background: rgb(12 15 14 / 0.55);
-    color: var(--color-gold);
+    color: var(--accent);
     font-size: 0.75rem;
     font-weight: 700;
     letter-spacing: 0.16em;
@@ -289,9 +325,9 @@
   }
 
   /* ------------------------------ photos ------------------------------ */
-  /* One grade for every photograph, so phone pictures sit together on the dark ground. */
+  /* One grade for every photograph, so phone pictures sit together. */
   img {
-    filter: saturate(0.88) contrast(1.04) brightness(0.92);
+    filter: saturate(0.88) contrast(1.04) brightness(var(--dim));
   }
 
   img[data-keep] {
@@ -302,7 +338,7 @@
     position: relative;
     overflow: hidden;
     border-radius: var(--radius);
-    background: var(--color-raise);
+    background: var(--band);
   }
 
   .photo img {
@@ -325,7 +361,7 @@
     padding: 0.4rem 0.9rem;
     border-radius: 999px;
     background: rgb(12 15 14 / 0.7);
-    border: 1px solid var(--line);
+    border: 1px solid rgb(245 245 240 / 0.14);
     font-size: 0.8125rem;
     font-weight: 600;
     backdrop-filter: blur(10px);
@@ -353,9 +389,9 @@
     min-height: 48px;
     width: 100%;
     padding: 0 0.875rem;
-    border: 1px solid rgb(245 245 240 / 0.28);
+    border: 1px solid var(--edge);
     border-radius: 12px;
-    background: rgb(12 15 14 / 0.5);
+    background: color-mix(in srgb, var(--ground) 60%, transparent);
     color: inherit;
     font: inherit;
     font-variant-numeric: tabular-nums;
@@ -370,8 +406,8 @@
   .field input:focus-visible,
   .field select:focus-visible {
     outline: none;
-    border-color: var(--color-gold);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-gold) 35%, transparent);
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 35%, transparent);
   }
 
   .rows > * {
@@ -380,6 +416,32 @@
 
   .rows > *:last-child {
     border-bottom: 1px solid var(--line);
+  }
+
+  /* Theme switch: the sun's rays fold away and a bite turns it into a moon. */
+  .theme svg * {
+    transform-box: fill-box;
+    transform-origin: center;
+    transition:
+      transform 0.45s var(--ease-out-expo),
+      opacity 0.3s ease-out;
+  }
+
+  [data-theme="dark"] .theme .rays {
+    transform: rotate(60deg) scale(0);
+    opacity: 0;
+  }
+
+  [data-theme="dark"] .theme .orb {
+    transform: scale(1.7);
+  }
+
+  .theme .bite {
+    transform: translate(9px, -9px);
+  }
+
+  [data-theme="dark"] .theme .bite {
+    transform: none;
   }
 
   details > summary {
@@ -392,7 +454,7 @@
   }
 
   details .chev {
-    color: var(--color-gold);
+    color: var(--accent);
     transition: transform 0.25s var(--ease-out-expo);
   }
 
@@ -405,9 +467,8 @@
     position: relative;
     display: flex;
     align-items: flex-end;
-    min-height: max(100svh - var(--bar), 40rem);
-    margin-top: calc(-1 * var(--head));
-    padding-block: calc(var(--head) + 2rem) clamp(5rem, 12svh, 8rem);
+    min-height: max(100svh - var(--head) - var(--bar), 36rem);
+    padding-block: 2.5rem clamp(5rem, 12svh, 8rem);
     overflow: clip;
     isolation: isolate;
   }
@@ -430,7 +491,7 @@
     inset: 0;
     background:
       linear-gradient(to right, rgb(12 15 14 / 0.92) 15%, rgb(12 15 14 / 0.1) 85%),
-      linear-gradient(to top, var(--color-night), transparent 45%);
+      linear-gradient(to top, rgb(12 15 14 / 0.85), transparent 45%);
   }
 
   .hero-copy {
@@ -482,7 +543,8 @@
     position: relative;
     z-index: 2;
     margin-top: clamp(-4rem, -5vw, -2.5rem);
-    background: rgb(19 23 22 / 0.82);
+    background: color-mix(in srgb, var(--band) 90%, transparent);
+    box-shadow: 0 24px 48px -28px rgb(12 15 14 / 0.5);
   }
 
   /* ------------------------- statement, word by word ------------------- */
@@ -640,7 +702,7 @@
     line-height: 0.8;
     white-space: nowrap;
     color: transparent;
-    -webkit-text-stroke: 1px rgb(245 245 240 / 0.22);
+    -webkit-text-stroke: 1px var(--edge);
     translate: calc(8% - var(--p) * 45%) 0;
   }
 
@@ -707,8 +769,8 @@
 
   .motion .day-pin {
     position: sticky;
-    top: 0;
-    height: 100svh;
+    top: var(--head);
+    height: calc(100svh - var(--head));
     overflow: clip;
   }
 
