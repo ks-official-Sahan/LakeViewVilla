@@ -9,6 +9,9 @@ export type Guide = {
   // Optional: a guide without our own photo of the place shows none.
   image?: string;
   imageAlt?: string;
+  // What to search Google Maps for, where the place name alone finds the wrong pin.
+  // Empty: Google Maps does not know the place, so the page shows no map.
+  mapQuery?: string;
   distanceKm: number;
   drive: string;
   intro: string;
@@ -21,7 +24,7 @@ export const GUIDES: Guide[] = [
   {
     slug: "goyambokka-beach",
     place: "Goyambokka Beach",
-    title: "Goyambokka Beach, Tangalle: Swimming, Location and How to Get There",
+    title: "Goyambokka Beach, Tangalle: Swimming and How to Get There",
     description:
       "Goyambokka Beach is a sheltered, palm-lined cove 1.1 km from Lake View Villa Tangalle. What to expect, when to swim and how to get there.",
     image: "/villa/optimized/beach_img_01.webp",
@@ -62,6 +65,7 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "rekawa-turtle-watching",
+    mapQuery: "Turtle Watch Rekawa, Sri Lanka",
     place: "Rekawa Turtle Beach",
     title: "Rekawa Turtle Watching near Tangalle: A Visitor's Guide",
     description:
@@ -247,7 +251,7 @@ export const GUIDES: Guide[] = [
   {
     slug: "yala-safari-day-trip",
     place: "Yala National Park",
-    title: "Tangalle to Yala National Park: Distance and Safari Day Trip Guide",
+    title: "Tangalle to Yala National Park: Safari Day Trip Guide",
     description:
       "Yala National Park is 92 km from Lake View Villa Tangalle, about 2 hours by road. How to plan a leopard safari day trip, when to leave and when the park closes.",
     image: "/images/optimized/yala.webp",
@@ -292,6 +296,7 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "tangalle-lagoon-kayaking",
+    mapQuery: "Tangalle Lagoon Kayaking, Sri Lanka",
     place: "Tangalle Lagoon",
     title: "Tangalle Lagoon Kayak Tours: Wildlife, Best Time and How to Go",
     description:
@@ -382,6 +387,7 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "kalametiya-bird-sanctuary",
+    mapQuery: "Kalametiya Bird Sanctuary, Hungama, Sri Lanka",
     place: "Kalametiya Bird Sanctuary",
     title: "Kalametiya Bird Sanctuary near Tangalle: A Visitor's Guide",
     description:
@@ -428,6 +434,7 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "purana-galkanda-viharaya",
+    mapQuery: "",
     place: "Purana Galkanda Viharaya",
     title: "Purana Galkanda Viharaya near Tangalle: A Visitor's Guide",
     description:
@@ -469,7 +476,7 @@ export const GUIDES: Guide[] = [
   {
     slug: "muruthawela-matchbox-bridge",
     place: "Muruthawela Gini Petti Palama",
-    title: "Muruthawela Gini Petti Palama (Matchbox Bridge): A Visitor's Guide",
+    title: "Muruthawela Matchbox Bridge (Gini Petti Palama): A Guide",
     description:
       "The Matchbox Bridge is an elevated canal by Muruthawela reservoir, 28.3 km from Lake View Villa Tangalle. What it is, where to bathe and how to get there.",
     distanceKm: 28.3,
@@ -513,7 +520,7 @@ export const GUIDES: Guide[] = [
   {
     slug: "udawalawe-safari-day-trip",
     place: "Udawalawe National Park",
-    title: "Tangalle to Udawalawe National Park: Distance and Safari Day Trip Guide",
+    title: "Tangalle to Udawalawe National Park: Safari Day Trip",
     description:
       "Udawalawe National Park is 78 km from Lake View Villa Tangalle, about 1 hour 26 minutes by road. How to plan an elephant safari as a day trip.",
     distanceKm: 78.1,

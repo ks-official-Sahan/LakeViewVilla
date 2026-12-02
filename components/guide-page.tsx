@@ -6,6 +6,21 @@ import { GUIDES } from "@/data/guides";
 import { SITE_URL } from "@/data/site";
 import { serializeJsonLd } from "@/lib/utils";
 import { enquiryLink } from "@/lib/enquiry";
+import PHOTOS from "@/data/guide-photos.json";
+
+// Photographs of the places from Wikimedia Commons, each under a licence that asks for its credit.
+type Credit = { file: string; alt: string; author: string; license: string; licenseUrl: string; source: string };
+const photosOf = (slug: string): Credit[] => (PHOTOS as Record<string, Credit[]>)[slug] ?? [];
+
+// Our own photograph leads where we have one; the rest follow.
+const picturesOf = (g: (typeof GUIDES)[number]) => {
+  const credited = photosOf(g.slug);
+  const lead = g.image ? { file: g.image, alt: g.imageAlt ?? g.place } : credited[0];
+  return { lead, more: g.image ? credited : credited.slice(1), credited };
+};
+
+const mapQuery = (g: (typeof GUIDES)[number]) => encodeURIComponent(g.mapQuery ?? `${g.place}, Sri Lanka`);
+const hasMap = (g: (typeof GUIDES)[number]) => g.mapQuery !== "";
 
 // Each guide is its own static route (app/guides/<slug>/page.tsx) rather than
 // a [slug] segment: with cacheComponents a dynamic segment answers unknown
@@ -18,7 +33,8 @@ const find = (slug: string) => {
 
 export function guideMetadata(slug: string): Metadata {
   const g = find(slug);
-  const image = g.image ?? "/og";
+  const { lead } = picturesOf(g);
+  const image = lead?.file ?? "/og";
   return {
     // The site name is added only where the whole title still fits a search result (60 characters).
     title: g.title.length > 43 ? { absolute: g.title } : g.title,
@@ -29,7 +45,7 @@ export function guideMetadata(slug: string): Metadata {
       title: g.title,
       description: g.description,
       url: `/guides/${g.slug}`,
-      images: [{ url: image, alt: g.imageAlt ?? g.title }],
+      images: [{ url: image, alt: lead?.alt ?? g.title }],
     },
     twitter: {
       card: "summary_large_image",
@@ -45,6 +61,7 @@ export function GuidePage({ slug }: { slug: string }) {
 
   const url = `${SITE_URL}/guides/${g.slug}`;
   const whatsapp = enquiryLink({ about: "place", place: g.place });
+  const { lead, more, credited } = picturesOf(g);
 
   return (
     <>
@@ -64,7 +81,7 @@ export function GuidePage({ slug }: { slug: string }) {
             "@type": "Article",
             headline: g.title,
             description: g.description,
-            ...(g.image && { image: `${SITE_URL}${g.image}` }),
+            ...(lead && { image: [lead, ...more].map((p) => `${SITE_URL}${p.file}`) }),
             mainEntityOfPage: url,
             about: { "@type": "TouristAttraction", name: g.place },
             author: { "@id": `${SITE_URL}/#organization` },
@@ -91,10 +108,38 @@ export function GuidePage({ slug }: { slug: string }) {
             </span>
             <span className="soft">from our gate, {g.drive}</span>
           </p>
-          {g.image && (
+          {lead && (
             <div className="photo col-span-12 aspect-[16/9] lg:aspect-[21/9]">
-              <Image src={g.image} alt={g.imageAlt ?? ""} fill priority fetchPriority="high" sizes="100vw" />
+              <Image src={lead.file} alt={lead.alt} fill priority fetchPriority="high" sizes="100vw" />
             </div>
+          )}
+          {more.length > 0 && (
+            <ul className="col-span-12 grid gap-(--plank) sm:grid-cols-2 lg:grid-cols-3">
+              {more.map((p) => (
+                <li key={p.file} className="photo aspect-[4/3]">
+                  <Image src={p.file} alt={p.alt} fill sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" />
+                </li>
+              ))}
+            </ul>
+          )}
+          {credited.length > 0 && (
+            <p className="soft col-span-12 text-sm">
+              Photographs:{" "}
+              {credited.map((p, i) => (
+                <span key={p.file}>
+                  {i > 0 && "; "}
+                  <a className="link" href={p.source} target="_blank" rel="noopener noreferrer">
+                    {p.author}
+                  </a>{" "}
+                  (
+                  <a className="link" href={p.licenseUrl} target="_blank" rel="noopener noreferrer">
+                    {p.license}
+                  </a>
+                  )
+                </span>
+              ))}
+              , via Wikimedia Commons.
+            </p>
           )}
         </header>
 
@@ -147,7 +192,32 @@ export function GuidePage({ slug }: { slug: string }) {
           </div>
         </div>
 
-        <nav aria-label="More guides" className="sec wrap">
+        {hasMap(g) && (
+        <section className="sec wrap" aria-labelledby="map-heading">
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <h2 id="map-heading">On the map</h2>
+            <a
+              href={`https://www.google.com/maps/search/?api=1&query=${mapQuery(g)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn"
+            >
+              Open in Google Maps
+            </a>
+          </div>
+          <div className="photo mt-10 aspect-[4/3] sm:aspect-[21/9]">
+            <iframe
+              src={`https://www.google.com/maps?q=${mapQuery(g)}&z=13&output=embed`}
+              title={`Map showing ${g.place}`}
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              className="absolute inset-0 size-full border-0"
+            />
+          </div>
+        </section>
+        )}
+
+        <nav aria-label="More guides" className={hasMap(g) ? "wrap pb-[clamp(4.5rem,10vw,9rem)]" : "sec wrap"}>
           <h2>More places</h2>
           <ul className="rows mt-10 sm:columns-2 sm:gap-(--plank)">
             {GUIDES.filter((x) => x.slug !== g.slug).map((x) => (

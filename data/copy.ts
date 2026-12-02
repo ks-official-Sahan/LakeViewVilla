@@ -2,6 +2,9 @@ import { PROPERTY } from "./property";
 import { LISTING_RATINGS, RATINGS_AS_OF, formatScore } from "./ratings";
 // UI copy blocks (unchanged export names for backwards compatibility)
 
+const o = PROPERTY.occupancy;
+const m = PROPERTY.location.nearest_beach_m;
+
 export const HIGHLIGHTS = [
   "Panoramic lake view",
   "A/C bedrooms",
@@ -11,56 +14,46 @@ export const HIGHLIGHTS = [
   "Free parking",
 ] as const;
 
+// Each answer opens with the fact asked for, so a search engine or an assistant can quote the first sentence.
+// The last four answer what people search about Tangalle itself.
 export const FAQ_ITEMS = [
   {
     question: "Where is Lake View Villa Tangalle located?",
     answer:
-      "Lake View Villa Tangalle is located on a serene lagoon in Tangalle, Sri Lanka. It provides panoramic lake views and easy access to beautiful local attractions such as Goyambokka Beach.",
+      `Lake View Villa Tangalle is at ${PROPERTY.address.line1}, Tangalle ${PROPERTY.address.postal_code}, on the south coast of Sri Lanka. The house stands on a quiet lagoon, about ${m} metres from the sea and 1.1 km by road from Goyambokka Beach.`,
   },
   {
     question: "How do I book a stay at Lake View Villa Tangalle?",
     answer:
-      "You can book a stay at Lake View Villa Tangalle by messaging us on WhatsApp for the best available rate and instant confirmation, or you can book directly through our Booking.com or Airbnb listings.",
-  },
-  {
-    question: "Is there air conditioning at the villa?",
-    answer:
-      "Yes, all bedrooms at Lake View Villa Tangalle are equipped with air conditioning to ensure your comfort during your stay in Sri Lanka.",
-  },
-  {
-    question: "Are meals included, and is there a chef available?",
-    answer:
-      "While meals are not automatically included, Lake View Villa Tangalle offers a personalized chef service on request. Our chef can prepare delicious local Sri Lankan and international cuisine.",
-  },
-  {
-    question: "Do you provide airport transfers to Tangalle?",
-    answer:
-      "Yes, Lake View Villa Tangalle offers convenient airport pickup services. Please contact us prior to your arrival to arrange your transfer directly to the villa.",
-  },
-  {
-    question: "What about Wi-Fi speed at the villa?",
-    answer:
-      "Lake View Villa Tangalle provides fast and reliable Wi-Fi with speeds of approximately 50+ Mbps throughout the property, making it ideal for remote workers and digital nomads.",
-  },
-  {
-    question: "What are the best things to do near Lake View Villa Tangalle?",
-    answer:
-      "Guests at Lake View Villa Tangalle can easily visit Rekawa turtle beach, explore the Mulkirigala rock temple, take a Yala safari day trip, or see the Hummanaya blowhole.",
+      "Message the family on WhatsApp with your dates and the number of guests; they answer with the rate and confirm the booking. You can also book through our Booking.com or Airbnb listing.",
   },
   {
     question: "Is Lake View Villa Tangalle a private villa?",
     answer:
-      "Yes, Lake View Villa Tangalle is a private vacation rental. Guests enjoy exclusive access to the villa, ensuring a peaceful and serene lagoon stay without the crowds of large hotels.",
+      `You book the whole upper floor and share it with no other guests: ${o.bedrooms} bedrooms, ${o.bathrooms} bathrooms, a kitchen and a balcony over the lagoon. The host family lives on the ground floor.`,
   },
   {
-    question: "Is Lake View Villa Tangalle family-friendly?",
+    question: "How many guests does the villa sleep?",
     answer:
-      "Absolutely. Lake View Villa Tangalle is family-friendly, offering spacious rooms, beautiful gardens, and safe surroundings for a memorable family vacation in Sri Lanka.",
+      `The villa sleeps ${o.max_guests} guests in ${o.bedrooms} bedrooms. Each bedroom has a king bed, air conditioning and its own bathroom. A cot for a child under two is free on request.`,
+  },
+  {
+    question: "Is there air conditioning at the villa?",
+    answer: "Yes. Both bedrooms have air conditioning.",
+  },
+  {
+    question: "Are meals available at the villa?",
+    answer:
+      "Yes, on request. The family cooks breakfast, rice and curry, and grilled fish from the harbour, and serves it on the terrace. Meals are not included in the room rate. The upper floor also has its own kitchen.",
+  },
+  {
+    question: "How fast is the Wi-Fi at the villa?",
+    answer: `The Wi-Fi measures about ${PROPERTY.wifi.speed_mbps} Mbps and reaches every room, which is enough for video calls and remote work.`,
   },
   {
     question: "How far is the beach from Lake View Villa Tangalle?",
     answer:
-      `The nearest beach is about ${PROPERTY.location.nearest_beach_m} metres from Lake View Villa Tangalle, roughly a 10-minute walk. The villa itself sits on the lagoon, not on the beachfront. Goyambokka Beach and Silent Beach are a short drive away.`,
+      `The nearest beach is about ${m} metres from Lake View Villa Tangalle, roughly a 10-minute walk. The villa itself sits on the lagoon, not on the beachfront. Goyambokka Beach and Silent Beach are a short drive away.`,
   },
   {
     question: "What are the check-in and check-out times at Lake View Villa Tangalle?",
@@ -68,10 +61,49 @@ export const FAQ_ITEMS = [
       "Check-in at Lake View Villa Tangalle is available 24 hours a day; please tell us your arrival time in advance. Check-out is by 11:00.",
   },
   {
+    question: "How do I pay, and is there parking?",
+    answer: "You pay in cash when you leave. Parking inside the gate is free.",
+  },
+  {
+    question: "Is Lake View Villa Tangalle family-friendly?",
+    answer:
+      "Yes. Children are welcome and a cot for a child under two is free on request. Pets are allowed too.",
+  },
+  {
+    question: "Do you provide airport transfers to Tangalle?",
+    answer:
+      "The family can book a driver to meet you at the airport, at an extra charge. Send your flight time on WhatsApp before you travel.",
+  },
+  {
     question: "How do guests rate Lake View Villa Tangalle?",
     answer: `As of ${RATINGS_AS_OF}, guests rate Lake View Villa Tangalle ${LISTING_RATINGS.map(
       (r) => `${formatScore(r)} on ${r.platform} (${r.reviews} reviews)`
     ).join(", ")}.`,
+  },
+  {
+    question: "What are the best things to do near Lake View Villa Tangalle?",
+    answer:
+      "Swim at Goyambokka Beach (1.1 km), kayak the lagoon mangroves (5 km), see the Hummanaya blowhole (9.4 km), watch turtles nest at Rekawa (13.6 km) and climb Mulkirigala rock temple (18.2 km). Udawalawe and Yala national parks are day trips. Each has its own guide on this site.",
+  },
+  {
+    question: "Is Tangalle worth visiting?",
+    answer:
+      "Yes, if you want the south coast without the crowds. Tangalle has long, empty beaches, sheltered swimming coves, a mangrove lagoon, nesting sea turtles and a rock temple inland, and it is a practical base for safaris in Udawalawe and Yala.",
+  },
+  {
+    question: "Is it safe to swim at Tangalle's beaches?",
+    answer:
+      "It depends on the beach and the month. The long open beaches shelve steeply and often have strong currents. The sheltered coves, Goyambokka and Silent Beach, are usually calm from about November to April. No beach here has lifeguards, so ask locally before you swim.",
+  },
+  {
+    question: "When is the best time to visit Tangalle?",
+    answer:
+      "December to April is the dry season on the south coast, with the calmest sea. From May to September the south-west monsoon brings rougher sea and more rain, lower prices and few visitors. Turtles nest at Rekawa all year.",
+  },
+  {
+    question: "How do I get from Colombo to Tangalle?",
+    answer:
+      "Tangalle is about 200 km from Colombo. By car on the Southern Expressway the trip takes around three hours; from the international airport allow three to three and a half hours. Expressway buses also run from Colombo to Tangalle and Matara.",
   },
 ] as const;
 

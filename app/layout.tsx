@@ -35,10 +35,10 @@ const body = Inter({
 
 export const metadata: Metadata = {
   title: {
-    default: "Private Villa Tangalle | Lake View Villa",
+    default: "Private Lagoon Villa in Tangalle, Sri Lanka | Lake View Villa",
     template: "%s | Lake View Villa",
   },
-  description: "Book Lake View Villa Tangalle. A private vacation rental offering scenic lagoon views, A/C bedrooms, fast Wi-Fi, and chef service in Sri Lanka.",
+  description: "Lake View Villa Tangalle: a family-hosted villa on a quiet lagoon, 600 m from the sea. Two air-conditioned king bedrooms, sleeps four. Book on WhatsApp.",
   keywords: [
     "Lake View Villa Tangalle",
     "Tangalle villa",
@@ -72,8 +72,8 @@ export const metadata: Metadata = {
   },
   manifest: "/site.webmanifest",
   openGraph: {
-    title: "Private Villa Tangalle | Lake View Villa",
-    description: "Lake View Villa Tangalle is a private vacation rental in Sri Lanka. It helps travelers relax with A/C rooms, fast Wi-Fi, and scenic lagoon views.",
+    title: "Private Lagoon Villa in Tangalle, Sri Lanka | Lake View Villa",
+    description: "A family-hosted villa on a quiet lagoon in Tangalle, 600 m from the sea. Two air-conditioned king bedrooms, a kitchen and a balcony over the water.",
     type: "website",
     locale: "en_US",
     url: siteConfig.url,
@@ -86,7 +86,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: SEO_CONFIG.title,
     description:
-      "Private villa on a serene lagoon in Tangalle with panoramic views.",
+      "A family-hosted villa on a quiet lagoon in Tangalle, 600 m from the sea. Two king bedrooms, sleeps four.",
     images: ["/og"],
   },
   robots: {

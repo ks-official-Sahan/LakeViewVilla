@@ -34,9 +34,9 @@ export default async function HomePage() {
   const words = STATEMENT.split(" ");
 
   const DAY = [
-    ["new_photo_2025_11_16_10_46_39_2", "Kayaks under mangrove branches on Tangalle lagoon", "Morning", "Kayak the mangroves", `The lagoon channels are ${km("tangalle-lagoon-kayaking")} km from the gate. The family books the kayak.`, "/guides/tangalle-lagoon-kayaking", "Read the kayak guide"],
-    ["beach_img_01", "Swimmers in the sheltered bay at Goyambokka Beach", "Afternoon", "Swim in a sheltered bay", `The sea is ${beachMetres} m away. Goyambokka Beach, the calm one, is ${km("goyambokka-beach")} km by road.`, "/guides/goyambokka-beach", "Read the beach guide"],
-    ["with_guests_05_dinning", "Guests at the terrace table with grilled fish, prawns and rice", "Evening", "Dinner on the terrace", "Rice and curry and grilled fish from the harbour, cooked by the family when you ask.", "/stays", "See the house"],
+    ["new_photo_2025_11_16_10_46_39_2", "Kayaks under mangrove branches on Tangalle lagoon", "Morning", "Kayak the mangroves", `The lagoon channels are ${km("tangalle-lagoon-kayaking")} km from the gate. The family books the kayak.`, "/guides/tangalle-lagoon-kayaking", "Read the kayak guide", "50% 100%"],
+    ["beach_img_01", "Swimmers in the sheltered bay at Goyambokka Beach", "Afternoon", "Swim in a sheltered bay", `The sea is ${beachMetres} m away. Goyambokka Beach, the calm one, is ${km("goyambokka-beach")} km by road.`, "/guides/goyambokka-beach", "Read the beach guide", "50% 50%"],
+    ["with_guests_05_dinning", "Guests at the terrace table with grilled fish, prawns and rice", "Evening", "Dinner on the terrace", "Rice and curry and grilled fish from the harbour, cooked by the family when you ask.", "/stays", "See the house", "50% 50%"],
   ] as const;
 
   return (
@@ -142,9 +142,9 @@ export default async function HomePage() {
       {/* A day here: the screen holds while three scenes pass. */}
       <section className="day" data-p aria-label="A day at the villa">
         <div className="day-pin">
-          {DAY.map(([name, alt, when, title, text, href, cta], i) => (
+          {DAY.map(([name, alt, when, title, text, href, cta, focus], i) => (
             <div key={name} className="day-scene" style={{ "--i": i } as React.CSSProperties}>
-              <Image src={`/villa/optimized/${name}.webp`} alt={alt} fill sizes="100vw" />
+              <Image src={`/villa/optimized/${name}.webp`} alt={alt} fill sizes="100vw" style={{ objectPosition: focus }} />
               <div className="wrap">
                 <p className="numeral">0{i + 1} / 03 · {when}</p>
                 <h2 className="mt-4">{title}</h2>

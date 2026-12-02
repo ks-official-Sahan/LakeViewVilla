@@ -46,11 +46,11 @@ export function GuestReviews({
       <h2 id="guest-reviews-heading">
         What guests <em>wrote</em>
       </h2>
-      {/* A scroll-snap row: swipe, drag the scrollbar or use the arrow keys. No script. */}
+      {/* A scroll-snap row: swipe, drag or use the arrow keys. No script, and no scrollbars: the cut-off card shows there is more. */}
       <ul
         tabIndex={0}
         aria-label="Guest reviews"
-        className="mt-10 flex snap-x snap-mandatory gap-(--plank) overflow-x-auto pb-6"
+        className="mt-10 flex snap-x snap-mandatory gap-(--plank) overflow-x-auto overflow-y-hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {listing.reviews.map((v) => (
           <li
