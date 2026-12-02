@@ -53,7 +53,7 @@ export default async function HomePage() {
             src="/villa/optimized/villa_img_02.webp"
             alt="Lake View Villa lit at night, two floors with a long balcony behind palms"
             fill
-            priority
+            priority fetchPriority="high"
             data-keep
             sizes="100vw"
           />

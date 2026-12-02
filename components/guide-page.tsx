@@ -91,7 +91,7 @@ export function GuidePage({ slug }: { slug: string }) {
           </p>
           {g.image && (
             <div className="photo col-span-12 aspect-[16/9] lg:aspect-[21/9]">
-              <Image src={g.image} alt={g.imageAlt ?? ""} fill priority sizes="100vw" />
+              <Image src={g.image} alt={g.imageAlt ?? ""} fill priority fetchPriority="high" sizes="100vw" />
             </div>
           )}
         </header>

@@ -137,7 +137,8 @@ const nextConfig = {
 
     // Turbopack file system cache (dev + build)
     turbopackFileSystemCacheForDev: true,
-    turbopackFileSystemCacheForBuild: true,
+    // Off for builds: a restored cache shipped a stylesheet without globals.css to production (2026-12-02).
+    turbopackFileSystemCacheForBuild: false,
   },
 };
 

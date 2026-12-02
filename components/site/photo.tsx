@@ -20,7 +20,7 @@ export function Photo({
 }) {
   return (
     <div data-p className={`photo ${className}`}>
-      <Image src={SRC(name)} alt={alt} fill sizes={sizes} priority={priority} />
+      <Image src={SRC(name)} alt={alt} fill sizes={sizes} priority={priority} fetchPriority={priority ? "high" : undefined} />
       {plate && <span className="plate">{plate}</span>}
     </div>
   );

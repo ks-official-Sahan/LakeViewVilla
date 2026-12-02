@@ -1,14 +1,19 @@
-import Script from "next/script";
+"use client";
+
+import { inject, useFirstInteraction } from "./GTM";
 
 // Microsoft Clarity (heatmaps and session recordings). Production only, so
 // local and preview sessions are not recorded.
 const CLARITY_ID = process.env.NEXT_PUBLIC_CLARITY_ID || "zmkvf3afn0";
 
 export function Clarity() {
-  if (process.env.NODE_ENV !== "production") return null;
-  return (
-    <Script id="ms-clarity" strategy="afterInteractive">
-      {`(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i+"?ref=bwt";y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","${CLARITY_ID}");`}
-    </Script>
-  );
+  useFirstInteraction(() => {
+    if (process.env.NODE_ENV !== "production") return;
+    const w = window as unknown as { clarity?: { (...a: unknown[]): void; q?: unknown[] } };
+    w.clarity ||= function (...a: unknown[]) {
+      (w.clarity!.q ||= []).push(a);
+    };
+    inject(`https://www.clarity.ms/tag/${CLARITY_ID}?ref=bwt`);
+  });
+  return null;
 }
