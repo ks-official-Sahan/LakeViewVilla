@@ -39,7 +39,7 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/api/", "/_next/", "/search", "/_error"],
+        disallow: ["/api/", "/search"],
       },
     ],
     sitemap: `${SITE}/sitemap.xml`,

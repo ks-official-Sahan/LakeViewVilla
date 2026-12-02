@@ -94,7 +94,12 @@ export const FAQ_ITEMS = [
   {
     question: "How far is the beach from Lake View Villa Tangalle?",
     answer:
-      "Lake View Villa Tangalle is just minutes away from pristine sandy beaches, offering guests the perfect balance of a tranquil lagoon retreat and easy beach access.",
+      "The nearest beach is about 650 metres from Lake View Villa Tangalle, roughly a 10-minute walk. The villa itself sits on the lagoon, not on the beachfront. Goyambokka Beach and Silent Beach are a short drive away.",
+  },
+  {
+    question: "What are the check-in and check-out times at Lake View Villa Tangalle?",
+    answer:
+      "Check-in at Lake View Villa Tangalle is available 24 hours a day; please tell us your arrival time in advance. Check-out is by 11:00.",
   },
   {
     question: "How do guests rate Lake View Villa Tangalle?",

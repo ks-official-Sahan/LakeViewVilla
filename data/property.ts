@@ -12,7 +12,7 @@ export const PROPERTY = {
     country: "Sri Lanka",
   },
   location: {
-    beachfront: true,
+    beachfront: false,
     distance_to_center_mi: 1.1,
     nearest_beach_distance_ft: 1950,
     noted_nearby: [
@@ -157,7 +157,6 @@ export const PROPERTY = {
     outdoors: [
       "Picnic area",
       "Outdoor furniture",
-      "Beachfront",
       "Outdoor dining area",
       "Barbecue",
       "BBQ facilities (add. charge)",
@@ -191,7 +190,7 @@ export const PROPERTY = {
   faqs: {
     has_balcony: true,
     has_terrace: true,
-    checkin_time: "from 00:00",
+    checkin_time: "24 hours, with advance notice of arrival time",
     checkout_time: "until 11:00",
     bedrooms_count: 2,
     guests_supported: 4,

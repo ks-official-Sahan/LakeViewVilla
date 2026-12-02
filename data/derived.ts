@@ -7,7 +7,7 @@ import { RATES, OFFERS } from "./copy";
 export const BOOKING_FACTS: BookingFacts = {
   hero: {
     title: PROPERTY.name,
-    tagline: "Two-Bedroom Villa on serene lagoon with beachfront access",
+    tagline: "Two-bedroom villa on a serene lagoon, about 650 m from the beach",
     ctas: ["Book on Booking.com", "Message on WhatsApp"],
   },
   images: (PROPERTY.images_sample ?? []).slice(0, 14).map((src, i) => ({
@@ -28,7 +28,7 @@ export const BOOKING_FACTS: BookingFacts = {
     ],
   })),
   amenities: [
-    "Beachfront location (650m to beach)",
+    "About 650 m from the beach",
     `${PROPERTY.wifi.speed_mbps}+ Mbps Wi-Fi coverage`,
     "Free private parking",
     "24-hour front desk service",

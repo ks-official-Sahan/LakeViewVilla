@@ -1,17 +1,18 @@
+import { MetadataRoute } from "next";
 import { SITE_URL } from "@/data/site";
-import { MetadataRoute } from 'next';
+import { PROPERTY } from "@/data/property";
 
-const BASE = SITE_URL;
-
+// No lastModified: stamping every URL with the request time tells crawlers
+// nothing, and Google ignores sitemaps whose dates prove unreliable.
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date();
+  const images = PROPERTY.images_sample.map((src) => `${SITE_URL}/${src}`);
 
   return [
-    { url: `${BASE}/`, lastModified: now, changeFrequency: 'daily', priority: 1.0 },
-    { url: `${BASE}/stays`, lastModified: now, changeFrequency: 'weekly', priority: 0.9 },
-    { url: `${BASE}/gallery`, lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
-    { url: `${BASE}/faq`, lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
-    { url: `${BASE}/visit`, lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
-    { url: `${BASE}/developer`, lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
+    { url: `${SITE_URL}/`, priority: 1.0, images: images.slice(0, 5) },
+    { url: `${SITE_URL}/stays`, priority: 0.9 },
+    { url: `${SITE_URL}/gallery`, priority: 0.8, images },
+    { url: `${SITE_URL}/faq`, priority: 0.8 },
+    { url: `${SITE_URL}/visit`, priority: 0.8 },
+    { url: `${SITE_URL}/developer`, priority: 0.3 },
   ];
 }

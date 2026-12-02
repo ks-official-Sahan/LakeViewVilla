@@ -101,7 +101,7 @@ export function vacationRentalSchema() {
     telephone: PHONE,
     hasMap: GOOGLE_LISTING_URL,
     priceRange: "$$",
-    checkinTime: "14:00:00+05:30",
+    // No checkinTime: check-in is 24 hours by arrangement, not a fixed time.
     checkoutTime: "11:00:00+05:30",
     occupancy: {
       "@type": "QuantitativeValue",
@@ -203,11 +203,6 @@ export function vacationRentalSchema() {
       {
         "@type": "LocationFeatureSpecification",
         name: "Kitchen",
-        value: true,
-      },
-      {
-        "@type": "LocationFeatureSpecification",
-        name: "Beachfront",
         value: true,
       },
       {

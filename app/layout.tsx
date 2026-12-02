@@ -55,94 +55,17 @@ export const metadata: Metadata = {
   },
   description: "Book Lake View Villa Tangalle. A private vacation rental offering scenic lagoon views, A/C bedrooms, fast Wi-Fi, and chef service in Sri Lanka.",
   keywords: [
-  // Original Merged & Deduplicated Keywords
-  "Lake View Villa Tangalle",
-  "Lake View",
-  "Lake View Tangalle",
-  "Lake Tangalle",
-  "Tangalle villa",
-  "lake view villa",
-  "Sri Lanka lagoon stay",
-  "private villa Tangalle",
-  "Tangalle accommodation",
-  "Booking Tangalle",
-  "Tangalle Rental",
-  "Tangalle",
-  "Sri Lanka vacation rental",
-  "Booking",
-  "Rental",
-  "Villa",
-  "Lake",
-  "Vacation",
-  "Coastal Line Tangalle",
-  "low budget villas in sri lanka",
-  "low budget villas in tangalle",
-  "Villas in Tangalle",
-  "Tangalle beachfront villa",
-  "Luxury villa Tangalle",
-  "Tangalle holiday villa",
-  "Beach villa Tangalle Sri Lanka",
-  "Tangalle villa with pool",
-  "Ocean view villa Tangalle",
-  "Tangalle boutique villa",
-  "Family villa Tangalle",
-  "vacation rental Tangalle",
-  "vacation rental",
-  "Tangalle resort villa",
-  "Tangalle luxury villa",
-  "Tangalle beach villa",
-  "Tangalle resorts",
-  "Romantic villa Tangalle",
-  "Tangalle honeymoon villa",
-  "Best villas in Tangalle Sri Lanka",
-  "Where to stay in Tangalle",
-  "Tangalle luxury stays",
-  "Tangalle resort vs villa",
-  "Tangalle Airbnb alternative",
-  "Near Tangalle beach",
-  "Near Tangalle lagoon",
-  "Near Hiriketiya / Goyambokka / Rekawa",
-  "Goyambokka villa",
-  "Villas near Goyambokka beach",
-  "Goyambokka beach hotels",
-  "Goyambokka accommodation",
-  "Goyambokka luxury villas",
-  "Beachfront villa Goyambokka",
-  "Private villa near Goyambokka Tangalle",
-  "Goyambokka boutique villa",
-  "Luxury Goyambokka beach villa",
-  "Goyambokka romantic villa for couples",
-  "Family villa near Goyambokka beach",
-  "Best villas in Goyambokka Tangalle",
-  "Where to stay near Goyambokka beach Sri Lanka",
-  "Goyambokka beach villas with pool",
-  "Goyambokka Sri Lanka accommodation guide",
-  "Things to do near Goyambokka beach",
-
-  // Keywords from the Secondary Array
-  "Lake View Villa Tangalle 2026",
-  "panoramic lagoon views",
-  "fast Wi-Fi villa",
-  "chef service villa Tangalle",
-  "vacationers",
-  "Tangalle accommodation alternative",
-  "Lake View Villa vs hotels",
-  "Lake View Villa Tangalle pricing",
-  "best places to stay in Tangalle",
-  "lagoon stay Sri Lanka",
-  "beachfront alternative Tangalle",
-  "Tangalle Airbnb",
-
-  // Newly Added Optimised Keywords
-  "Southern province villa stays",
-  "affordable luxury villa Tangalle",
-  "Tangalle nature retreat",
-  "South Coast Sri Lanka holiday rental",
-  "Lake View Villa Tangalle reviews",
-  "long term villa rental Tangalle",
-  "self-catering accommodation Tangalle",
-  "villas near Deep South Sri Lanka"
-],
+    "Lake View Villa Tangalle",
+    "Tangalle villa",
+    "private villa Tangalle",
+    "Tangalle lagoon villa",
+    "Tangalle accommodation",
+    "where to stay in Tangalle",
+    "villa near Goyambokka Beach",
+    "family villa Tangalle",
+    "Tangalle vacation rental",
+    "Sri Lanka south coast villa",
+  ],
   metadataBase: new URL(siteConfig.url),
   alternates: { canonical: "/" },
   icons: {
@@ -221,13 +144,6 @@ export default function RootLayout({
           type="image/webp"
         />
         <link
-          rel="preload"
-          href="/favicon-32.png"
-          as="image"
-          type="image/png"
-        />
-
-        <link
           rel="preconnect"
           href="https://vitals.vercel-analytics.com"
           crossOrigin=""
@@ -244,29 +160,9 @@ export default function RootLayout({
         />
         <link
           rel="preconnect"
-          href="https://vitals.vercel-analytics.com"
-          crossOrigin=""
-        />
-        <link
-          rel="preconnect"
           href="https://connect.facebook.net"
           crossOrigin=""
         />
-
-        <link rel="shortcut icon" href="/favicon.ico" />
-        <link
-          rel="icon"
-          type="image/png"
-          sizes="32x32"
-          href="/favicon-32.png"
-        />
-        <link
-          rel="icon"
-          type="image/png"
-          sizes="16x16"
-          href="/favicon-16.png"
-        />
-        <link rel="apple-touch-icon" sizes="180x180" href="/apple-icon.png" />
 
         <script
           id="ld-graph"
