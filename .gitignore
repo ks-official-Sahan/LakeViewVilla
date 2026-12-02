@@ -49,3 +49,4 @@ test-results/
 # Impeccable working captures
 .impeccable/review/
 .impeccable/mocks/
+.playwright-mcp/
