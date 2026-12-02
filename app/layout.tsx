@@ -1,16 +1,13 @@
 import type React from "react";
 import type { Metadata, Viewport } from "next";
-import { Montserrat, Inter } from "next/font/google";
+import { Anybody, Big_Shoulders_Stencil, Hanken_Grotesk } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { Suspense } from "react";
 import "./globals.css";
 
-import { ScrollProgress } from "@/components/ui/scroll-progress";
 import { Navigation } from "@/components/layout/navigation";
-import { ExpandableCTA } from "@/components/ui2/expandable-cta";
+import { Footer } from "@/components/layout/footer";
 import { WebVitals } from "@/components/analytics/web-vitals";
-import { ThemeProvider } from "@/components/theme/theme-provider";
-import { ClientEffects } from "@/components/layout/client-effects";
 
 // ✅ New: unified, typed SEO helpers (replaces "@/lib/seo/structured-data")
 import { siteGraph } from "@/lib/seo";
@@ -22,12 +19,6 @@ import { GTM } from "@/components/analytics/GTM";
 import { Clarity } from "@/components/analytics/Clarity";
 import { WebMcp } from "@/components/web-mcp";
 import MarketingPixels from "@/components/analytics/marketing-pixels";
-import { MantineProvider } from "@mantine/core";
-import { theme } from "@/config/mantine-theme";
-import { AudioProvider } from "@/context/AudioContext";
-import Script from "next/script";
-import dynamic from "next/dynamic";
-import ClientLoadingScreen from "@/components/ClientLoadingScreen";
 
 if (
   !process.env.NEXT_PUBLIC_WHATSAPP &&
@@ -36,18 +27,24 @@ if (
   throw new Error("NEXT_PUBLIC_WHATSAPP is required for production builds");
 }
 
-const montserrat = Montserrat({
+const hull = Anybody({
   subsets: ["latin"],
   display: "swap",
-  variable: "--font-montserrat",
-  weight: ["300", "400", "500", "600", "700"],
+  variable: "--font-hull",
+  axes: ["wdth"],
 });
 
-const inter = Inter({
+const numeral = Big_Shoulders_Stencil({
   subsets: ["latin"],
   display: "swap",
-  variable: "--font-inter",
-  weight: ["300", "400", "500", "600", "700"],
+  variable: "--font-numeral",
+  weight: "700",
+});
+
+const body = Hanken_Grotesk({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-body",
 });
 
 export const metadata: Metadata = {
@@ -127,8 +124,8 @@ export const viewport: Viewport = {
   initialScale: 1,
   maximumScale: 5,
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f4f7f6" },
-    { media: "(prefers-color-scheme: dark)", color: "#0a0f10" },
+    { media: "(prefers-color-scheme: light)", color: "#0b5c6e" },
+    { media: "(prefers-color-scheme: dark)", color: "#06323c" },
   ],
 };
 
@@ -141,35 +138,9 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${montserrat.variable} ${inter.variable}`}
+      className={`${hull.variable} ${numeral.variable} ${body.variable}`}
     >
       <head>
-        <link
-          rel="preload"
-          href="/villa/optimized/villa_img_02.webp"
-          as="image"
-          type="image/webp"
-        />
-        <link
-          rel="preconnect"
-          href="https://vitals.vercel-analytics.com"
-          crossOrigin=""
-        />
-        <link
-          rel="preconnect"
-          href="https://www.googletagmanager.com"
-          crossOrigin=""
-        />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin=""
-        />
-        <link
-          rel="preconnect"
-          href="https://connect.facebook.net"
-          crossOrigin=""
-        />
 
         <script
           id="ld-graph"
@@ -200,7 +171,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="min-h-svh bg-background text-foreground antialiased">
+      <body className="min-h-svh antialiased">
         <GTM />
         {process.env.NEXT_PUBLIC_GTM_ID ? (
           <noscript>
@@ -212,37 +183,16 @@ export default function RootLayout({
             />
           </noscript>
         ) : null}
-        <ThemeProvider
-          enableSystem
-          attribute="class"
-          defaultTheme="light"
-          // disableTransitionOnChange
-        >
-          <MantineProvider defaultColorScheme="light" theme={theme}>
-            <AudioProvider>
-              <ClientLoadingScreen
-                logoSrc="/logo.png"
-                logoAlt="Lake View Villa Tangalle"
-                enableTapSkip
-              />
-              <ScrollProgress />
-              <Suspense fallback={null}>
-                <ClientEffects />
-              </Suspense>
-              <Navigation />
-              <main id="content" className="relative isolate">
-                <Suspense fallback={null}>{children}</Suspense>
-              </main>
-              <ExpandableCTA />
-              {/* Analytics & tracking components (client-side) */}
-              <Analytics />
-              <Clarity />
-              <WebMcp />
-              <WebVitals />
-              <MarketingPixels />
-            </AudioProvider>
-          </MantineProvider>
-        </ThemeProvider>
+        <Navigation />
+        <main id="content">
+          <Suspense fallback={null}>{children}</Suspense>
+        </main>
+        <Footer />
+        <Analytics />
+        <Clarity />
+        <WebMcp />
+        <WebVitals />
+        <MarketingPixels />
       </body>
     </html>
   );

@@ -1,170 +1,75 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { motion, AnimatePresence } from "framer-motion";
-import {
-  Menu,
-  X,
-  Home,
-  Image as ImageIcon,
-  Bed,
-  MapPin,
-  HelpCircle,
-  Code,
-  Compass,
-} from "lucide-react";
-import ThemeSwitch from "../theme/theme-switch";
-import Image from "next/image";
+import { buildWhatsAppUrl } from "@/lib/utils";
 
-const NAV_ITEMS = [
-  { href: "/", label: "Home", icon: Home },
-  { href: "/gallery", label: "Gallery", icon: ImageIcon },
-  { href: "/stays", label: "Stays", icon: Bed },
-  { href: "/visit", label: "Visit", icon: MapPin },
-  { href: "/guides", label: "Guides", icon: Compass },
-  { href: "/faq", label: "FAQ", icon: HelpCircle },
-  // { href: "/developer", label: "Developer", icon: Code },
+const NAV = [
+  { href: "/stays", label: "Stay" },
+  { href: "/gallery", label: "Gallery" },
+  { href: "/guides", label: "Guides" },
+  { href: "/visit", label: "Find us" },
+  { href: "/faq", label: "Questions" },
 ];
 
+const WHATSAPP = buildWhatsAppUrl(
+  "Hello, I would like to check availability at Lake View Villa Tangalle."
+);
+
 export function Navigation() {
-  const [isOpen, setIsOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-  const pathname = usePathname();
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  useEffect(() => setIsOpen(false), [pathname]);
-
-  const invert = !scrolled && !isOpen; // on top, transparent, content blends dynamically
+  const path = usePathname();
+  const links = NAV.map((n) => (
+    <Link
+      key={n.href}
+      href={n.href}
+      aria-current={path.startsWith(n.href) ? "page" : undefined}
+      className="link aria-[current]:bg-size-[100%_3px] py-1 font-semibold"
+    >
+      {n.label}
+    </Link>
+  ));
 
   return (
     <>
-      <motion.header
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-          scrolled || isOpen
-            ? "bg-background/50 glass-strong backdrop-blur-3xl dark:glass-dark border-b border-border"
-            : "bg-transparent glass"
-        }`}
-        initial={{ y: -80 }}
-        animate={{ y: 0 }}
-        transition={{ duration: 0.45 }}
-        role="banner"
+      <a
+        href="#content"
+        className="btn sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:bg-salt focus:text-pitch"
       >
-        <nav
-          className="container mx-auto px-4 py-2 md:px-4 md:py-3"
-          aria-label="Primary"
-        >
-          <div
-            className={`flex items-center justify-between ${
-              invert ? "nav-content-invert" : ""
-            }`}
-          >
-            {/* Logo */}
-            <Link
-              href="/"
-              className="flex items-center gap-3 font-bold"
-              aria-label="Lake View Villa – Home"
-            >
-              <Image
-                src="/logo.png"
-                alt="Lake_View"
-                width={150}
-                height={150}
-                className="h-10 w-10"
-                priority
-              />
-              <span id="nav-logo-text" className="text-lg md:text-xl title-shadow">
-                Lake View Villa
-              </span>
+        Skip to content
+      </a>
+      <header className="sticky top-0 z-40 border-b border-(--line) bg-(--ground)">
+        <div className="wrap flex min-h-16 items-center justify-between gap-6">
+          <Link href="/" className="hull-name text-[1.2rem] leading-none" aria-label="Lake View Villa Tangalle, home">
+            Lake View Villa
+            <span className="numeral ml-2 text-numeral">Tangalle</span>
+          </Link>
+          <nav aria-label="Primary" className="hidden items-center gap-7 lg:flex">
+            {links}
+          </nav>
+          <div className="flex items-center gap-3">
+            <Link href="/#dates" className="btn btn-book hidden md:inline-flex">
+              Check dates
             </Link>
-
-            {/* Desktop */}
-            <div className="hidden md:flex items-center gap-2">
-              {NAV_ITEMS.map((item) => {
-                const Icon = item.icon;
-                const active = pathname === item.href;
-                return (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    aria-current={active ? "page" : undefined}
-                    className={`flex items-center gap-2 rounded-lg px-3 py-2 transition-colors title-shadow focus-visible:outline-none focus-visible:ring-2 border-b-2 focus-visible:ring-primary/60 ${
-                      active
-                        ? "bg-foreground border-b-cyan-500"
-                        : "hover:bg-foreground/10"
-                    }`}
-                  >
-                    <Icon size={18} />
-                    <span className="text-sm title-shadow">{item.label}</span>
-                  </Link>
-                );
-              })}
-              {process.env.NODE_ENV !== "production" && (
-                <div className="ml-1 rounded-lg px-1.5 py-1">
-                  <ThemeSwitch />
-                </div>
-              )}
-            </div>
-
-            {/* Mobile menu button */}
-            <button
-              onClick={() => setIsOpen((v) => !v)}
-              className="md:hidden rounded-md p-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
-              aria-label="Toggle menu"
-              aria-expanded={isOpen}
-            >
-              {isOpen ? <X size={22} /> : <Menu size={22} />}
-            </button>
+            <details className="relative lg:hidden">
+              <summary className="btn" aria-label="Menu">
+                Menu
+              </summary>
+              <nav
+                aria-label="Primary"
+                className="absolute right-0 mt-2 flex w-56 flex-col gap-3 rounded-lg bg-salt p-5 text-pitch shadow-[0_12px_28px_-10px_rgb(4_37_45/0.6)]"
+              >
+                {links}
+              </nav>
+            </details>
           </div>
-        </nav>
-      </motion.header>
-
-      {/* Mobile nav */}
-      <AnimatePresence>
-        {isOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: -8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.18 }}
-            className="fixed top-[64px] left-0 right-0 z-40 md:hidden border-b border-border bg-background/95 backdrop-blur-md"
-          >
-            <div className="container mx-auto px-4 py-4">
-              <div className="space-y-2">
-                {NAV_ITEMS.map((item) => {
-                  const Icon = item.icon;
-                  const active = pathname === item.href;
-                  return (
-                    <Link
-                      key={item.href}
-                      href={item.href}
-                      aria-current={active ? "page" : undefined}
-                      className={`flex items-center gap-3 rounded-lg px-4 py-3 transition-colors ${
-                        active ? "bg-foreground/10" : "hover:bg-foreground/10"
-                      }`}
-                    >
-                      <Icon size={18} />
-                      <span>{item.label}</span>
-                    </Link>
-                  );
-                })}
-                {process.env.NODE_ENV !== "production" && (
-                  <div className="rounded-lg px-4 py-3">
-                    <ThemeSwitch />
-                  </div>
-                )}
-              </div>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+        </div>
+      </header>
+      {/* Phones: the booking action stays under the thumb. */}
+      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-(--line) bg-(--ground) p-3 md:hidden">
+        <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className="btn btn-book w-full">
+          Check dates on WhatsApp
+        </a>
+      </div>
     </>
   );
 }

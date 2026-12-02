@@ -1,19 +1,20 @@
 import { SITE_URL } from "@/data/site";
 import type { Metadata } from "next";
-import { SectionReveal } from "@/components/motion/section-reveal";
+import Image from "next/image";
 import { PROPERTY } from "@/data/content";
-// import { generateBreadcrumbSchema } from "@/lib/seo/structured-data";
 import { breadcrumbSchema } from "@/lib/seo";
 import { serializeJsonLd } from "@/lib/utils";
-import GalleryClient from "./gallery-client";
+
+const DESCRIPTION =
+  "View Tangalle villa photos of Lake View Villa Tangalle. Explore images of our serene lagoon views, comfortable A/C rooms, and beautiful natural surroundings.";
 
 export const metadata: Metadata = {
   title: "Tangalle Villa Photos — Gallery",
-  description: "View Tangalle villa photos of Lake View Villa Tangalle. Explore images of our serene lagoon views, comfortable A/C rooms, and beautiful natural surroundings.",
+  description: DESCRIPTION,
   alternates: { canonical: "/gallery" },
   openGraph: {
     title: "Tangalle Villa Photos — Gallery | Lake View Villa Tangalle",
-    description: "View Tangalle villa photos of Lake View Villa Tangalle. Explore images of our serene lagoon views, comfortable A/C rooms, and beautiful natural surroundings.",
+    description: DESCRIPTION,
     url: `${SITE_URL}/gallery`,
     type: "website",
     images: [
@@ -28,108 +29,72 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Tangalle Villa Photos — Gallery | Lake View Villa Tangalle",
-    description: "View Tangalle villa photos of Lake View Villa Tangalle. Explore images of our serene lagoon views, comfortable A/C rooms, and beautiful natural surroundings.",
+    description: DESCRIPTION,
     images: ["/villa/optimized/drone_view_villa.webp"],
   },
 };
 
-function getGalleryImages() {
-  const booking = PROPERTY;
+// Alt text from what the file name says the photograph shows.
+const SUBJECTS: [RegExp, string][] = [
+  [/bathroom/, "Bathroom"],
+  [/cot/, "Baby cot in the bedroom"],
+  [/room|new_img/, "Bedroom"],
+  [/kitchen/, "Kitchen"],
+  [/garden/, "Garden"],
+  [/lake|drone/, "Tangalle lagoon"],
+  [/beach/, "Beach near the villa"],
+  [/dinning/, "Guests at dinner"],
+  [/guests/, "Guests with the host family"],
+  [/new_photo/, "Kayaking on the lagoon"],
+  [/villa/, "The villa"],
+];
 
-  const fromBooking =
-    (booking?.images_sample ?? []).map((src: string, i: number) => ({
-      src: src.startsWith("/") ? src : `/${src}`,
-      alt: `${booking?.name ?? "Lake View Villa"} — Image ${i + 1}`,
-      w: 1200,
-      h: 800,
-    })) ?? [];
-
-  const fallbacks = [
-    {
-      src: "/villa/optimized/drone_view_villa.webp",
-      alt: "Aerial view of the lagoon and villa at sunrise",
-      w: 1200,
-      h: 800,
-    },
-    {
-      src: "/villa/optimized/room_02_img_01.webp",
-      alt: "Living area with modern furnishings",
-      w: 1200,
-      h: 800,
-    },
-    {
-      src: "/villa/optimized/garden_img_01.webp",
-      alt: "Garden path and greenery around the villa",
-      w: 1200,
-      h: 800,
-    },
-  ];
-
-  // de-dupe on src and keep order stable
-  const seen = new Set<string>();
-  const images = [...fromBooking, ...fallbacks].filter((x) => {
-    if (seen.has(x.src)) return false;
-    seen.add(x.src);
-    return true;
-  });
-
-  return images;
-}
+const alt = (src: string) =>
+  `${SUBJECTS.find(([re]) => re.test(src))?.[1] ?? "The villa"} at Lake View Villa Tangalle`;
 
 export default function Page() {
-  const images = getGalleryImages();
+  const images = PROPERTY.images_sample.map((s) => `/${s}`);
 
   return (
     <>
-      {/* JSON-LD (Breadcrumbs) */}
       <script
         type="application/ld+json"
-        // eslint-disable-next-line react/no-danger
         dangerouslySetInnerHTML={{
           __html: serializeJsonLd(
             breadcrumbSchema([
               { name: "Home", url: `${SITE_URL}/` },
-              {
-                name: "Gallery",
-                url: `${SITE_URL}/gallery`,
-              },
+              { name: "Gallery", url: `${SITE_URL}/gallery` },
             ])
           ),
         }}
       />
-
-      <div className="min-h-screen relative overflow-hidden">
-        {/* Ambient background (GPU-cheap, no hydration issues) */}
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_40%_at_20%_10%,rgba(56,189,248,0.16),transparent_70%),radial-gradient(50%_30%_at_80%_20%,rgba(45,212,191,0.14),transparent_70%),linear-gradient(180deg,#0b1220,#0b1220_30%,#0f172a)]"
-        />
-        <div className="relative z-10 pt-24 pb-12">
-          <div className="container mx-auto px-4">
-            <SectionReveal>
-              <div className="text-center">
-                <h1 className="text-4xl md:text-6xl font-bold mb-4">
-                  <span className="bg-gradient-to-r from-cyan-300 via-sky-400 to-emerald-300 bg-clip-text text-transparent">
-                    Villa Gallery
-                  </span>
-                </h1>
-                <p className="text-lg md:text-xl text-slate-300/95 max-w-2xl mx-auto">
-                  A curated reel of the lagoon, interiors, and surrounding
-                  nature.
-                </p>
-                <p className="text-sm text-slate-400 mt-2">
-                  {images.length} photos
-                </p>
-              </div>
-            </SectionReveal>
-          </div>
+      <section className="wrap pt-10 pb-[clamp(4rem,9vw,8rem)]">
+        <div className="planks">
+          <h1 className="settle col-span-12 text-[clamp(1.75rem,4.6vw,4.25rem)] lg:col-span-8">The villa in photographs</h1>
+          <p className="lede soft col-span-12 self-end lg:col-span-4">
+            <span className="numeral text-numeral">{images.length}</span> photographs, all taken
+            here by us and our guests. Select one to open it full size.
+          </p>
         </div>
-
-        <div className="relative z-10 container mx-auto px-4 pb-20">
-          {/* Client-only masonry + lightbox */}
-          <GalleryClient images={images} />
-        </div>
-      </div>
+        {/* CSS columns keep each photograph's own shape; no script. */}
+        <ul className="mt-12 columns-2 gap-(--plank) md:columns-3 xl:columns-4">
+          {images.map((src, i) => (
+            <li key={src} className="mb-(--plank) break-inside-avoid">
+              <a href={src} target="_blank" rel="noopener noreferrer" className="photo block">
+                <Image
+                  src={src}
+                  alt={alt(src)}
+                  width={600}
+                  height={800}
+                  sizes="(min-width: 1280px) 25vw, (min-width: 768px) 33vw, 50vw"
+                  priority={i < 4}
+                  style={{ height: "auto" }}
+                />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
     </>
   );
 }

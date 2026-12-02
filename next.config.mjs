@@ -159,6 +159,10 @@ const nextConfig = {
   // eslint: { ignoreDuringBuilds: true },
   typescript: { ignoreBuildErrors: true },
 
+  // A stray lockfile in the parent folder otherwise makes Next resolve
+  // packages (tailwindcss) from there.
+  turbopack: { root: import.meta.dirname },
+
   skipTrailingSlashRedirect: true,
   images: {
     // unoptimized: false,

@@ -1,528 +1,385 @@
-/* app/globals.css — unified, industrial-grade */
-
-/* Tailwind v4 core */
+/* Harbour Paint: the colours of Tangalle's fishing boats. See DESIGN.md. */
 @import "tailwindcss";
 
-/* ----------------------- Root defaults & motion guard ----------------------- */
+@theme {
+  /* One ramp of hull blue carries tone in both themes. */
+  --color-hull-950: #04252d;
+  --color-hull-900: #06323c;
+  --color-hull-800: #08424f;
+  --color-hull: #0b5c6e;
+  --color-hull-500: #2f7f90;
+  --color-hull-300: #9cc3cc;
+  --color-hull-100: #dcebee;
+  --color-salt: #f2f4f1;
+  --color-pitch: #14201f;
+  /* Red does one job: the booking action. */
+  --color-keel: #c8321f;
+  --color-keel-deep: #a52616;
+  --color-numeral: #f2b705;
+
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-hull), var(--font-body), sans-serif;
+  --font-stencil: var(--font-numeral), var(--font-body), sans-serif;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Names the older components still ask for. */
+  --color-background: var(--ground);
+  --color-foreground: var(--ink);
+  --color-border: var(--line);
+  --color-muted-foreground: var(--ink-soft);
+  --color-primary: var(--color-keel);
+  --color-primary-foreground: #fff;
+}
+
 :root {
-  --hero-progress: 1;
-  --hero-xfade: 0;
-
-  /* font families injected by next/font (layout.tsx) */
-  --font-sans: var(--font-inter);
-  --font-display: var(--font-montserrat);
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
-
-  /* 8pt rhythm helpers (optional) */
-  --space-1: 4px;
-  --space-2: 8px;
-  --space-3: 12px;
-  --space-4: 16px;
-  --radius: 14px;
-
-  /* portfolio tokens kept for compatibility */
-  --evision-br: #0000001f;
-  --evision-gd-bro: linear-gradient(to right, #0085ff 0%, #ff3370 52%, #ffaa33 100%);
-  --text-secondary: #9c9c9c;
-  --ct-shadow: inset 0 -6px 8px rgba(0, 0, 0, 0.112);
+  color-scheme: light dark;
+  --ground: var(--color-hull);
+  --ink: var(--color-salt);
+  --ink-soft: #c5dde2;
+  --line: rgb(242 244 241 / 0.24);
+  --band: var(--color-salt);
+  --band-ink: var(--color-pitch);
+  --band-soft: #47605f;
+  --band-line: rgb(20 32 31 / 0.16);
+  --plank: clamp(1rem, 2vw, 1.5rem);
 }
 
-/* Text selection */
-::selection {
-  background: rgba(14, 165, 233, .24);
-  color: #0a0e12;
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: var(--color-hull-900);
+    --ink: #e3e9e6; /* not pure white */
+    --ink-soft: #a9c6cc;
+    --band: var(--color-hull-950);
+    --band-ink: #e3e9e6;
+    --band-soft: #a9c6cc;
+    --band-line: rgb(242 244 241 / 0.16);
+  }
+  img:not([data-keep]) {
+    filter: brightness(0.86);
+  }
 }
 
-/* Rendering baseline */
+@layer components {
 html {
-  scroll-behavior: smooth;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
-  color-scheme: light;
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+::selection {
+  background: var(--color-numeral);
+  color: var(--color-pitch);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-numeral);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+html {
+  scrollbar-color: var(--color-hull-500) var(--color-hull-900);
+}
+
+/* ------------------------------ layout ------------------------------ */
+.wrap {
+  width: min(100% - 2 * clamp(1rem, 4vw, 3rem), 84rem);
+  margin-inline: auto;
+}
+
+/* Whole-plank grid: children span whole columns only. */
+.planks {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--plank);
+}
+
+.sec {
+  padding-block: clamp(4rem, 9vw, 8rem);
+}
+
+/* The salt-white gunwale band. */
+.band {
+  background: var(--band);
+  color: var(--band-ink);
+  --ink: var(--band-ink);
+  --ink-soft: var(--band-soft);
+  --line: var(--band-line);
+}
+
+/* ------------------------------- type ------------------------------- */
+.hull-name,
+h1,
+h2 {
+  font-family: var(--font-display);
+  font-stretch: 135%;
+  font-weight: 800;
+  text-transform: uppercase;
+  line-height: 0.98;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(1.75rem, 6.4vw, 5.75rem);
+}
+
+h2 {
+  font-size: clamp(1.75rem, 4vw, 3.5rem);
+}
+
+h3 {
+  font-family: var(--font-display);
+  font-stretch: 120%;
+  font-weight: 700;
+  font-size: 1.25rem;
+  line-height: 1.2;
+}
+
+.numeral {
+  font-family: var(--font-stencil);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.lede {
+  font-size: clamp(1.125rem, 1.6vw, 1.375rem);
+  line-height: 1.5;
+  max-width: 62ch;
+}
+
+.prose-villa {
+  max-width: 68ch;
+}
+
+.prose-villa p + p {
+  margin-top: 1em;
+}
+
+.soft {
+  color: var(--ink-soft);
+}
+
+/* Links in running text: the underline draws on hover. */
+.link {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
+  padding-bottom: 2px;
+  transition: background-size 0.3s var(--ease-out-expo);
+}
+
+.link:hover {
+  background-size: 100% 3px;
+}
+
+/* ------------------------------ buttons ----------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 48px;
+  padding: 0 24px;
+  border-radius: 999px;
+  border: 2px solid currentColor;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    transform 0.1s ease-out,
+    background-color 0.2s ease-out,
+    color 0.2s ease-out;
+}
+
+.btn:hover {
+  background: var(--ink);
+  color: var(--ground);
+}
+
+.band .btn:hover {
+  color: var(--band);
+}
+
+.btn:active {
+  transform: translateY(2px) scale(0.98);
+}
+
+.btn-book {
+  background: var(--color-keel);
+  border-color: var(--color-keel);
+  color: #fff;
+  box-shadow: 0 6px 14px -6px rgb(20 32 31 / 0.55);
+}
+
+.btn-book:hover,
+.band .btn-book:hover {
+  background: var(--color-keel-deep);
+  border-color: var(--color-keel-deep);
+  color: #fff;
+}
+
+/* ------------------------------ photos ------------------------------ */
+.photo {
+  position: relative;
+  overflow: hidden;
+  border-radius: 6px;
+  background: var(--color-hull-800);
+}
+
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s var(--ease-out-expo);
+}
+
+a.photo:hover img,
+a:hover > .photo img,
+.photo:hover img {
+  transform: scale(1.03);
+}
+
+/* A name painted on the hull: sits on the photograph, never under it. */
+.plate {
+  position: absolute;
+  left: 0.75rem;
+  bottom: 0.75rem;
+  padding: 0.35rem 0.7rem;
+  border-radius: 4px;
+  background: var(--color-salt);
+  color: var(--color-pitch);
+  font-family: var(--font-stencil);
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* ------------------------------ fields ------------------------------ */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.field > span {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.field input,
+.field select,
+.field textarea {
+  min-height: 48px;
+  width: 100%;
+  padding: 0 0.875rem;
+  border: 2px solid var(--band-line);
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  transition: border-color 0.15s ease-out;
+}
+
+.field input:hover,
+.field select:hover {
+  border-color: var(--color-hull-500);
+}
+
+.field input:focus-visible,
+.field select:focus-visible {
+  outline: none;
+  border-color: var(--color-hull);
+  box-shadow: 0 0 0 3px var(--color-numeral);
+}
+
+/* Rows of a registration list: distance, name, detail. */
+.rows > * {
+  border-top: 1px solid var(--line);
+}
+
+.rows > *:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+details > summary {
+  cursor: pointer;
+  list-style: none;
+}
+
+details > summary::-webkit-details-marker {
+  display: none;
+}
+
+details .chev {
+  transition: transform 0.25s var(--ease-out-expo);
+}
+
+details[open] .chev {
+  transform: rotate(45deg);
+}
+
+/* ------------------------------ motion ------------------------------ */
+/* The one authored moment: hero photographs slide off the beach once. */
+@keyframes launch {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes settle {
+  from {
+    transform: translateY(0.6em);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+.launch {
+  animation: launch 0.9s var(--ease-out-expo) both;
+}
+
+.launch-2 {
+  animation: launch 0.9s 0.12s var(--ease-out-expo) both;
+}
+
+.settle {
+  animation: settle 0.6s 0.1s var(--ease-out-expo) both;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
   *,
   *::before,
   *::after {
-    animation-duration: .01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: .01ms !important;
+    animation: none !important;
+    transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
 }
 
-/* -------------------------- Light theme (HSL tokens) ----------------------- */
-:root {
-  --background: hsl(210 20% 98%);
-  --foreground: hsl(210 15% 8%);
-  --card: hsl(0 0% 100%);
-  --card-foreground: hsl(210 15% 8%);
-  --popover: hsl(210 25% 99%);
-  --popover-foreground: hsl(210 15% 8%);
-  --primary: hsl(189 84% 33%);
-  --primary-foreground: hsl(0 0% 100%);
-  --secondary: hsl(205 70% 39%);
-  --secondary-foreground: hsl(0 0% 100%);
-  --muted: hsl(210 12% 55%);
-  --muted-foreground: hsl(210 10% 40%);
-  --accent: hsl(205 70% 39%);
-  --accent-foreground: hsl(0 0% 100%);
-  --destructive: hsl(0 84% 60%);
-  --destructive-foreground: hsl(0 0% 100%);
-  --border: hsl(180 10% 85%);
-  --input: hsl(180 10% 85%);
-  --ring: hsl(189 84% 33%);
-  --chart-1: hsl(199 89% 48%);
-  --chart-2: hsl(173 80% 40%);
-  --chart-3: hsl(47 95% 54%);
-  --chart-4: hsl(12 88% 62%);
-  --chart-5: hsl(283 86% 53%);
-
-  --sidebar-background: var(--background);
-  --sidebar-foreground: var(--foreground);
-  --sidebar-primary: var(--primary);
-  --sidebar-primary-foreground: var(--primary-foreground);
-  --sidebar-accent: var(--accent);
-  --sidebar-accent-foreground: var(--accent-foreground);
-  --sidebar-border: var(--border);
-  --sidebar-ring: var(--ring);
-
-  /* brand colors for decorative layers */
-  --color-background: #f4f7f6;
-  --color-surface: #ffffff;
-  --color-foreground: #0a0e12;
-  --color-primary: #0e8e9a;
-  --color-primary-foreground: #ffffff;
-  --color-accent: #1b6ca8;
-  --color-accent-foreground: #ffffff;
-  --color-muted: #6b7a85;
-  --color-success: #0ea5e9;
-  --color-warning: #f59e0b;
-  --color-danger: #ef4444;
-  --color-border: #d9e2e1;
-  --color-outline: #d9e2e1;
-
-  --grad-lagoon: linear-gradient(120deg, #0ea5e9 0%, #22d3ee 35%, #34d399 100%);
-  --grad-sunrise: linear-gradient(120deg, #fb7185 0%, #f59e0b 60%, #34d399 100%);
-  --grad-inkglass: linear-gradient(180deg, rgba(10, 15, 16, .7), rgba(10, 15, 16, .3));
-
-  --glass-bg: rgba(255, 255, 255, .14);
-  --glass-border: rgba(255, 255, 255, .35);
-  --glass-blur: 24px;
-  --glass-shadow: 0 10px 30px rgba(0, 0, 0, .12);
-}
-
-/* --------------------------- Dark theme overrides -------------------------- */
-.dark {
-  --background: hsl(200 14% 6%);
-  --foreground: hsl(195 35% 92%);
-  --card: hsl(200 14% 7%);
-  --card-foreground: hsl(195 35% 92%);
-  --popover: hsl(200 14% 8%);
-  --popover-foreground: hsl(195 35% 92%);
-  --primary: hsl(199 89% 60%);
-  --primary-foreground: hsl(200 50% 7%);
-  --secondary: hsl(173 70% 55%);
-  --secondary-foreground: hsl(200 50% 7%);
-  --muted: hsl(200 10% 60%);
-  --muted-foreground: hsl(200 12% 72%);
-  --accent: hsl(173 70% 55%);
-  --accent-foreground: hsl(200 50% 7%);
-  --destructive: hsl(0 84% 62%);
-  --destructive-foreground: hsl(0 0% 100%);
-  --border: hsl(200 20% 18%);
-  --input: hsl(200 20% 18%);
-  --ring: hsl(199 89% 60%);
-  --chart-1: hsl(199 89% 60%);
-  --chart-2: hsl(173 70% 55%);
-  --chart-3: hsl(47 95% 58%);
-  --chart-4: hsl(12 88% 62%);
-  --chart-5: hsl(283 86% 64%);
-
-  --color-background: #0a0f10;
-  --color-surface: #101518;
-  --color-foreground: #e8eff1;
-  --color-primary: #38bdf8;
-  --color-primary-foreground: #061015;
-  --color-accent: #2dd4bf;
-  --color-accent-foreground: #051013;
-  --color-muted: #9aa7af;
-  --color-success: #38bdf8;
-  --color-warning: #fbbf24;
-  --color-danger: #f87171;
-  --color-border: #1f2a2e;
-  --color-outline: #1f2a2e;
-
-  --glass-bg: rgba(16, 21, 24, .38);
-  --glass-border: rgba(255, 255, 255, .14);
-
-  /* portfolio compat */
-  --evision-br: #ffffff1f;
-  --ct-shadow: inset 0 -12px 14px rgba(0, 0, 0, .3);
-}
-
-/* ------------------------------ Base & helpers ----------------------------- */
-html,
-body,
-#__next {
-  max-width: 100%;
-  overflow-x: hidden;
-}
-
-* {
-  min-width: 0;
-}
-
-input,
-select,
-textarea {
-  color-scheme: dark;
-}
-
-/* better dark-contrast */
-
-.glass {
-  background: var(--glass-bg);
-  backdrop-filter: blur(var(--glass-blur));
-  border: 1px solid var(--glass-border);
-  box-shadow: var(--glass-shadow);
-}
-
-.glass-dark {
-  background: rgba(0, 0, 0, .1);
-  backdrop-filter: blur(30px);
-  border: 1px solid rgba(255, 255, 255, .1);
-}
-
-.glass-strong {
-  background: rgba(255, 255, 255, .3);
-  backdrop-filter: blur(40px);
-  border: 1px solid rgba(255, 255, 255, .4);
-  box-shadow: var(--glass-shadow);
-}
-
-.contain-paint {
-  contain: paint;
-}
-
-.gpu {
-  transform: translateZ(0);
-  will-change: transform;
-}
-
-.visually-hidden {
-  position: absolute !important;
-  height: 1px;
-  width: 1px;
-  overflow: hidden;
-  clip: rect(1px, 1px, 1px, 1px);
-  white-space: nowrap;
-  border: 0;
-  padding: 0;
-  margin: -1px;
-}
-
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
-}
-
-.no-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
-}
-
-.focus-visible:focus {
-  outline: 2px solid #0ea5e9;
-  outline-offset: 2px;
-}
-
-[data-magnetic] {
-  transition: all .3s cubic-bezier(.23, 1, .32, 1);
-}
-
-[data-magnetic]:hover {
-  transform: scale(1.05) translateY(-2px);
-  box-shadow: 0 10px 30px rgba(14, 142, 154, .3);
-}
-
-/* ------------------------------- Text effects ------------------------------ */
-@layer utilities {
-  .text-shadow-none {
-    text-shadow: none;
-  }
-
-  .text-shadow-sm {
-    text-shadow: 0 1px 1px rgb(0 0 0 / .35);
-  }
-
-  .text-shadow {
-    text-shadow: 0 2px 6px rgb(0 0 0 / .45);
-  }
-
-  .text-shadow-lg {
-    text-shadow: 0 4px 16px rgb(0 0 0 / .55);
-  }
-
-  .text-shadow-deep {
-    text-shadow:
-      0 1px 1px rgb(0 0 0 / .35),
-      0 4px 12px rgb(0 0 0 / .45),
-      0 12px 36px rgb(0 0 0 / .55);
-  }
-
-  .box-shadow-deep {
-    box-shadow:
-      0 1px 1px rgb(0 0 0 / .35),
-      0 4px 12px rgb(0 0 0 / .45),
-      0 12px 36px rgb(0 0 0 / .55);
-  }
-
-  .text-shadow-ambient {
-    text-shadow:
-      0 2px 6px color-mix(in oklab, currentColor 30%, transparent),
-      0 10px 30px color-mix(in oklab, currentColor 35%, transparent);
-  }
-
-  .dark .text-shadow-ambient {
-    text-shadow: 0 2px 6px rgb(0 0 0 / .4), 0 10px 30px rgb(0 0 0 / .55);
-  }
-
-  .text-glow {
-    text-shadow: 0 0 8px color-mix(in oklab, currentColor 75%, transparent), 0 0 22px color-mix(in oklab, currentColor 45%, transparent), 0 0 44px color-mix(in oklab, currentColor 35%, transparent);
-  }
-
-  .text-glow-cyan {
-    text-shadow: 0 0 8px rgb(6 182 212 / .75), 0 0 20px rgb(6 182 212 / .45), 0 0 40px rgb(6 182 212 / .35);
-  }
-
-  .text-glow-amber {
-    text-shadow: 0 0 8px rgb(245 158 11 / .75), 0 0 22px rgb(245 158 11 / .45), 0 0 44px rgb(245 158 11 / .35);
-  }
-
-  .text-stroke {
-    -webkit-text-stroke: 1px rgb(0 0 0 /.35);
-  }
-
-  .text-stroke-2 {
-    -webkit-text-stroke: 2px rgb(0 0 0 /.5);
-  }
-
-  .text-contrast-overlay {
-    -webkit-text-stroke: 1px rgb(0 0 0 /.4);
-    text-shadow: 0 1px 1px rgb(0 0 0 /.35), 0 4px 12px rgb(0 0 0 /.45);
-  }
-
-  .drop-shadow-text {
-    filter: drop-shadow(0 4px 14px rgb(0 0 0 /.45));
+/* Room for the fixed booking bar on phones. */
+@media (max-width: 47.99rem) {
+  body {
+    padding-bottom: 72px;
   }
 }
-
-/* ------------------------------ Media niceties ----------------------------- */
-.text-gradient {
-  background: var(--grad-lagoon);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.text-gradient-primary {
-  background: linear-gradient(135deg, #0e8e9a, #38bdf8);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-/* Scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
-}
-
-::-webkit-scrollbar-track {
-  background: rgba(241, 245, 249, .5);
-  backdrop-filter: blur(10px);
-}
-
-::-webkit-scrollbar-thumb {
-  background: rgba(14, 142, 154, .6);
-  border-radius: 4px;
-  backdrop-filter: blur(10px);
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(14, 142, 154, .8);
-}
-
-/* ------------------------------- Keyframes etc ----------------------------- */
-@keyframes kenBurns {
-  0% {
-    transform: scale(1) translate(0, 0);
-  }
-
-  25% {
-    transform: scale(1.08) translate(-1%, -1%);
-  }
-
-  50% {
-    transform: scale(1.12) translate(1%, -.5%);
-  }
-
-  75% {
-    transform: scale(1.06) translate(-.5%, 1%);
-  }
-
-  100% {
-    transform: scale(1) translate(0, 0);
-  }
-}
-
-.ken-burns {
-  animation: kenBurns 20s ease-in-out infinite;
-}
-
-@keyframes float {
-
-  0%,
-  100% {
-    transform: translateY(0)
-  }
-
-  50% {
-    transform: translateY(-10px)
-  }
-}
-
-.float-animation {
-  animation: float 3s ease-in-out infinite;
-}
-
-@keyframes shimmer {
-  0% {
-    background-position: -200px 0
-  }
-
-  100% {
-    background-position: calc(200px + 100%) 0
-  }
-}
-
-.shimmer {
-  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
-  background-size: 200px 100%;
-  animation: shimmer 1.5s infinite;
-}
-
-@keyframes backgroundShift {
-
-  0%,
-  100% {
-    background-position: 0% 50%, 100% 20%, 40% 80%
-  }
-
-  50% {
-    background-position: 100% 50%, 0% 80%, 60% 20%
-  }
-}
-
-/* --- nav dynamic contrast (transparent top) --- */
-.nav-content-invert {
-  color: #fff;
-  mix-blend-mode: difference;
-  filter: drop-shadow(0 0 0.5px rgba(0, 0, 0, .35));
-}
-
-@media (prefers-contrast: more) {
-  .nav-content-invert {
-    mix-blend-mode: normal;
-    color: hsl(var(--foreground));
-  }
-}
-
-/* Prevent nav overlap at page top */
-.safe-top {
-  scroll-margin-top: 100px;
-  padding-top: clamp(82px, 9vh, 108px);
-}
-
-/* Print niceties */
-@media print {
-  .no-print {
-    display: none !important;
-  }
-}
-
-/* Icons readable over any backdrop */
-.drop-shadow-navicon {
-  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, .35));
-}
-
-/* Title/labels shadows for readability */
-.title-shadow {
-  text-shadow: 0 1px 1px rgba(0, 0, 0, .38), 0 8px 24px rgba(0, 0, 0, .35);
-}
-
-.title-shadow-strong {
-  text-shadow: 0 1px 1px rgba(0, 0, 0, .48), 0 14px 36px rgba(0, 0, 0, .45), 0 28px 64px rgba(0, 0, 0, .55);
-}
-
-/* Luxury underline that adapts to currentColor */
-.hover-underline-lux {
-  position: relative;
-}
-
-.hover-underline-lux::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -2px;
-  height: 1px;
-  background: currentColor;
-  opacity: .25;
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform .2s ease, opacity .2s ease;
-}
-
-a:hover .hover-underline-lux::after,
-.hover-underline-lux:hover::after {
-  transform: scaleX(1);
-  opacity: .55;
-}
-
-/* Keep your high-contrast overrides */
-@media (prefers-contrast: more) {
-
-  .title-shadow,
-  .title-shadow-strong {
-    text-shadow: none;
-  }
-
-  .hover-underline-lux::after {
-    opacity: 1;
-    height: 2px;
-  }
-}
-
-/* ------------------------------- Hero Fog Gradient Mask ----------------------------- */
-.hero-fog {
-  background: linear-gradient(180deg, transparent 0%, transparent 22%, rgba(244,247,246,0.08) 38%, rgba(244,247,246,0.55) 60%, rgba(244,247,246,0.93) 78%, #f4f7f6 100%);
-}
-
-.dark .hero-fog {
-  background: linear-gradient(180deg, transparent 0%, transparent 22%, rgba(10,15,16,0.08) 38%, rgba(10,15,16,0.55) 60%, rgba(10,15,16,0.93) 78%, #0a0f10 100%);
-}
-
-@keyframes cardShine {
-  0% {
-    transform: translateX(-20%);
-  }
-  100% {
-    transform: translateX(120%);
-  }
 }
