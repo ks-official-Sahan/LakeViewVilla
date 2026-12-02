@@ -1,170 +1,100 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { motion, AnimatePresence } from "framer-motion";
-import {
-  Menu,
-  X,
-  Home,
-  Image as ImageIcon,
-  Bed,
-  MapPin,
-  HelpCircle,
-  Code,
-  Compass,
-} from "lucide-react";
-import ThemeSwitch from "../theme/theme-switch";
-import Image from "next/image";
+import { enquiryLink } from "@/lib/enquiry";
 
-const NAV_ITEMS = [
-  { href: "/", label: "Home", icon: Home },
-  { href: "/gallery", label: "Gallery", icon: ImageIcon },
-  { href: "/stays", label: "Stays", icon: Bed },
-  { href: "/visit", label: "Visit", icon: MapPin },
-  { href: "/guides", label: "Guides", icon: Compass },
-  { href: "/faq", label: "FAQ", icon: HelpCircle },
-  // { href: "/developer", label: "Developer", icon: Code },
+const NAV = [
+  { href: "/stays", label: "Stay" },
+  { href: "/gallery", label: "Gallery" },
+  { href: "/guides", label: "Guides" },
+  { href: "/visit", label: "Find us" },
+  { href: "/faq", label: "Questions" },
 ];
 
+const WHATSAPP = enquiryLink({ about: "availability" });
+
 export function Navigation() {
-  const [isOpen, setIsOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-  const pathname = usePathname();
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  useEffect(() => setIsOpen(false), [pathname]);
-
-  const invert = !scrolled && !isOpen; // on top, transparent, content blends dynamically
+  const path = usePathname();
+  const links = NAV.map((n) => (
+    <Link
+      key={n.href}
+      href={n.href}
+      aria-current={path.startsWith(n.href) ? "page" : undefined}
+      className="rounded-full px-4 py-2 text-[0.9375rem] font-medium transition-colors hover:bg-(--card) aria-[current]:text-(--accent)"
+    >
+      {n.label}
+    </Link>
+  ));
 
   return (
     <>
-      <motion.header
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-          scrolled || isOpen
-            ? "bg-background/50 glass-strong backdrop-blur-3xl dark:glass-dark border-b border-border"
-            : "bg-transparent glass"
-        }`}
-        initial={{ y: -80 }}
-        animate={{ y: 0 }}
-        transition={{ duration: 0.45 }}
-        role="banner"
+      <a
+        href="#content"
+        className="btn sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:bg-gold focus:text-night"
       >
-        <nav
-          className="container mx-auto px-4 py-2 md:px-4 md:py-3"
-          aria-label="Primary"
-        >
-          <div
-            className={`flex items-center justify-between ${
-              invert ? "nav-content-invert" : ""
-            }`}
+        Skip to content
+      </a>
+      <header className="sticky top-0 z-40 h-(--head) border-b border-(--line) bg-(--glass) backdrop-blur-md">
+        <div className="wrap flex h-full items-center justify-between gap-2 sm:gap-4">
+          <Link href="/" className="display text-[clamp(0.8rem,4.4vw,1.05rem)] leading-none whitespace-nowrap sm:text-[1.25rem]" >
+            Lake View Villa{" "}
+            <em className="mt-1 block text-[0.6em] font-bold tracking-[0.32em]">Tangalle</em>
+          </Link>
+          <nav
+            aria-label="Primary"
+            className="hidden items-center rounded-full border border-(--line) p-1 lg:flex"
           >
-            {/* Logo */}
-            <Link
-              href="/"
-              className="flex items-center gap-3 font-bold"
-              aria-label="Lake View Villa – Home"
-            >
-              <Image
-                src="/logo.png"
-                alt="Lake_View"
-                width={150}
-                height={150}
-                className="h-10 w-10"
-                priority
-              />
-              <span id="nav-logo-text" className="text-lg md:text-xl title-shadow">
-                Lake View Villa
-              </span>
-            </Link>
-
-            {/* Desktop */}
-            <div className="hidden md:flex items-center gap-2">
-              {NAV_ITEMS.map((item) => {
-                const Icon = item.icon;
-                const active = pathname === item.href;
-                return (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    aria-current={active ? "page" : undefined}
-                    className={`flex items-center gap-2 rounded-lg px-3 py-2 transition-colors title-shadow focus-visible:outline-none focus-visible:ring-2 border-b-2 focus-visible:ring-primary/60 ${
-                      active
-                        ? "bg-foreground border-b-cyan-500"
-                        : "hover:bg-foreground/10"
-                    }`}
-                  >
-                    <Icon size={18} />
-                    <span className="text-sm title-shadow">{item.label}</span>
-                  </Link>
-                );
-              })}
-              {process.env.NODE_ENV !== "production" && (
-                <div className="ml-1 rounded-lg px-1.5 py-1">
-                  <ThemeSwitch />
-                </div>
-              )}
-            </div>
-
-            {/* Mobile menu button */}
+            {links}
+          </nav>
+          <div className="flex items-center gap-2 sm:gap-3">
             <button
-              onClick={() => setIsOpen((v) => !v)}
-              className="md:hidden rounded-md p-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
-              aria-label="Toggle menu"
-              aria-expanded={isOpen}
+              type="button"
+              className="btn theme w-12 px-0"
+              aria-label="Switch between light and dark theme"
+              onClick={() => {
+                const d = document.documentElement;
+                const next = d.dataset.theme === "dark" ? "light" : "dark";
+                d.dataset.theme = next;
+                try {
+                  localStorage.theme = next;
+                } catch {}
+              }}
             >
-              {isOpen ? <X size={22} /> : <Menu size={22} />}
+              <svg viewBox="0 0 24 24" className="size-5" aria-hidden="true">
+                <mask id="theme-bite">
+                  <rect width="24" height="24" fill="#fff" />
+                  <circle className="bite" cx="16" cy="8" r="6" fill="#000" />
+                </mask>
+                <circle className="orb" cx="12" cy="12" r="4.5" fill="currentColor" mask="url(#theme-bite)" />
+                <g className="rays" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+                  <path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+                </g>
+              </svg>
             </button>
+            <Link href="/#dates" className="btn btn-book hidden md:inline-flex">
+              Check dates
+            </Link>
+            <details className="relative lg:hidden">
+              <summary className="btn max-sm:px-4" aria-label="Menu">
+                Menu
+              </summary>
+              <nav
+                aria-label="Primary"
+                className="card absolute right-0 mt-2 flex w-56 flex-col gap-1 bg-(--band) p-3"
+              >
+                {links}
+              </nav>
+            </details>
           </div>
-        </nav>
-      </motion.header>
-
-      {/* Mobile nav */}
-      <AnimatePresence>
-        {isOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: -8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.18 }}
-            className="fixed top-[64px] left-0 right-0 z-40 md:hidden border-b border-border bg-background/95 backdrop-blur-md"
-          >
-            <div className="container mx-auto px-4 py-4">
-              <div className="space-y-2">
-                {NAV_ITEMS.map((item) => {
-                  const Icon = item.icon;
-                  const active = pathname === item.href;
-                  return (
-                    <Link
-                      key={item.href}
-                      href={item.href}
-                      aria-current={active ? "page" : undefined}
-                      className={`flex items-center gap-3 rounded-lg px-4 py-3 transition-colors ${
-                        active ? "bg-foreground/10" : "hover:bg-foreground/10"
-                      }`}
-                    >
-                      <Icon size={18} />
-                      <span>{item.label}</span>
-                    </Link>
-                  );
-                })}
-                {process.env.NODE_ENV !== "production" && (
-                  <div className="rounded-lg px-4 py-3">
-                    <ThemeSwitch />
-                  </div>
-                )}
-              </div>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+        </div>
+      </header>
+      {/* Phones: the booking action stays under the thumb. */}
+      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-(--line) bg-(--glass) p-3 backdrop-blur-xl md:hidden">
+        <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className="btn btn-book w-full">
+          Check dates on WhatsApp
+        </a>
+      </div>
     </>
   );
 }

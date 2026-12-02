@@ -6,13 +6,7 @@ export async function GET(req: NextRequest) {
   const path = req.headers.get("x-markdown-path");
   if (!path) return new Response("Not found", { status: 404 });
 
-  // The homepage's markdown is llms.txt, which is already written for agents.
-  const body =
-    path === "/"
-      ? await fetch(new URL("/llms.txt", req.nextUrl.origin)).then((r) =>
-          r.ok ? r.text() : null
-        )
-      : markdownFor(path);
+  const body = markdownFor(path);
 
   if (!body) return new Response("Not found", { status: 404 });
   return new Response(body, {

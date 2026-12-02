@@ -5,18 +5,16 @@ export async function POST(request: NextRequest) {
     const body = await request.json()
 
     // Validate metric data
-    if (!body.name || typeof body.value !== "number") {
+    // Either a web-vitals metric or an error report from app/global-error.tsx.
+    if (body.type !== "global-error" && (!body.name || typeof body.value !== "number")) {
       return NextResponse.json({ error: "Invalid metric data" }, { status: 400 })
     }
 
-    // Log metrics (in production, send to analytics service)
-    // console.log("[Web Vitals]", {
-    //   name: body.name,
-    //   value: body.value,
-    //   rating: body.rating,
-    //   url: body.url,
-    //   timestamp: body.timestamp,
-    // })
+    // One line per report, readable in the host's runtime logs (Vercel: Logs, filter "[metric]").
+    console.log(
+      "[metric]",
+      JSON.stringify({ name: body.name, value: body.value, rating: body.rating, url: body.url, type: body.type, message: body.message })
+    )
 
     return NextResponse.json(
       { success: true },

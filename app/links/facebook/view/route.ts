@@ -1,6 +1,4 @@
 import { NextResponse } from "next/server";
+import { LISTINGS } from "@/data/listings";
 
-export async function GET() {
-  const target = "https://www.facebook.com/share/17M3VXHKbZ/?mibextid=wwXIfr";
-  return NextResponse.redirect(target, 301);
-}
+export const GET = () => NextResponse.redirect(LISTINGS.facebook.share, 301);

@@ -1,24 +1,21 @@
-// Canonical PROPERTY (single source of truth)
+// Villa facts. Each fact is stated once here (or in ./site for name, address and coordinates);
+// pages, structured data, the markdown views and llms.txt read it and never retype it.
 
 import { SITE_CONFIG } from "./site";
 
 export const PROPERTY = {
-  name: "Lake View Villa - Tangalle",
+  name: SITE_CONFIG.name,
   type: "Two-Bedroom Villa (entire place)",
   address: {
-    line1: "19/6, Julgahawalagoda, Kadurupokuna South, Tangalle.",
-    postal_code: "82200",
+    line1: SITE_CONFIG.addressStreet,
+    postal_code: SITE_CONFIG.postalCode,
     city: "Tangalle",
     country: "Sri Lanka",
   },
   location: {
     beachfront: false,
     distance_to_center_mi: 1.1,
-    nearest_beach_distance_ft: 1950,
-    noted_nearby: [
-      { place: "Red Beach", distance_mi: 0.6 },
-      { place: "Tangalle Lagoon", distance_mi: 2.1 },
-    ],
+    nearest_beach_m: 600, // confirmed by the owner, December 2026
     coordinates: SITE_CONFIG.coordinates,
     google_maps_url: SITE_CONFIG.googleMapsUrl,
   },
@@ -192,8 +189,6 @@ export const PROPERTY = {
     has_terrace: true,
     checkin_time: "24 hours, with advance notice of arrival time",
     checkout_time: "until 11:00",
-    bedrooms_count: 2,
-    guests_supported: 4,
     family_friendly: true,
   },
   accommodation_types: [

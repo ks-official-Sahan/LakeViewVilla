@@ -1,7 +1,6 @@
 "use client"
 
 import { useEffect } from "react"
-import { Button } from "@/components/ui/button"
 
 export default function GalleryError({
   error,
@@ -15,12 +14,12 @@ export default function GalleryError({
   }, [error])
 
   return (
-    <div className="min-h-screen flex items-center justify-center p-4">
-      <div className="text-center space-y-4">
-        <h2 className="text-2xl font-bold">Gallery Unavailable</h2>
-        <p className="text-muted-foreground">We're having trouble loading the gallery. Please try again.</p>
-        <Button onClick={reset}>Try Again</Button>
-      </div>
-    </div>
+    <section className="wrap sec">
+      <h1 className="text-[clamp(2rem,5vw,4rem)]">The gallery did not load</h1>
+      <p className="lede soft mt-6">Try again in a moment.</p>
+      <button type="button" className="btn btn-book mt-8" onClick={() => reset()}>
+        Try again
+      </button>
+    </section>
   )
 }

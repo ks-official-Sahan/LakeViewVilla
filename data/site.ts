@@ -1,5 +1,7 @@
 // data/site.ts
 // The one place the site URL is defined. Override per environment with NEXT_PUBLIC_SITE_URL.
+import { LISTINGS } from "./listings.ts";
+
 export const SITE_URL = (
   process.env.NEXT_PUBLIC_SITE_URL ?? "https://lakeviewtangalle.com"
 ).replace(/\/$/, "");
@@ -15,19 +17,15 @@ export const SITE_CONFIG = {
   ${"!4f120"}
   !3m3!1m2!1s0x3ae14aeebe76f1b5%3A0x9957864a0a20fbc9!2sLake%20View%20Villa%20Tangalle!5e0!3m2!1sen!2slk!4v1767751605090!5m2!1sen!2slk`,
   bookingDeepLink: "https://www.booking.com/Share-bP3aRsK",
+  // Read it through lib/enquiry.ts (PHONE, PHONE_TEXT, enquiryLink), never from here.
   whatsappNumber: "+94701164056",
-  whatsappNumberText: "+94 70 116 4056",
   // NEW: official address fragments used in schema
   addressStreet: "19/6 Julgahawalagoda, Kadurupokuna South",
   addressRegion: "Southern Province",
   postalCode: "82200",
   // NEW: sameAs graph for Organization/LodgingBusiness
   sameAs: [
-    "https://www.booking.com/hotel/lk/lake-view-tangalle123.html",
-    "https://www.booking.com/Pulse-81UlHU",
-    "https://www.airbnb.com/l/CfK96vPd",
-    "https://www.facebook.com/share/17M3VXHKbZ/?mibextid=wwXIfr",
-    "https://www.instagram.com/lakeviewvillatangalle/",
+    ...new Set(Object.values(LISTINGS).flatMap((l) => [l.url, l.share])),
     "https://www.facebook.com/p/Lake-view-Homestay-Tangalle-100064155182720/",
     "https://www.tripadvisor.com/Hotel_Review-g304142-d24052834-Reviews-Lake_View_Villa_tangalle-Tangalle_Southern_Province.html",
     "https://www.agoda.com/lake-view-h30642043/hotel/tangalle-lk.html",

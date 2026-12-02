@@ -5,145 +5,36 @@ const withBundleAnalyzer = bundleAnalyzer({
   enabled: process.env.ANALYZE === "true",
 });
 
-const isProd = process.env.NODE_ENV === "production";
+const dev = process.env.NODE_ENV !== "production";
 
-// ───────────────────────────────
-// Security headers (no CSP duplication here)
-// ───────────────────────────────
-const securityHeaders = [
-  {
-    key: "Strict-Transport-Security",
-    value: "max-age=63072000; includeSubDomains; preload",
-  },
-  { key: "X-Content-Type-Options", value: "nosniff" },
-  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
-  { key: "X-Frame-Options", value: "SAMEORIGIN" },
-  {
-    key: "Permissions-Policy",
-    value: "camera=(), microphone=(), geolocation=(), fullscreen=(self)",
-  },
-  { key: "X-DNS-Prefetch-Control", value: "on" },
-  { key: "X-Download-Options", value: "noopen" },
-  { key: "X-Permitted-Cross-Domain-Policies", value: "none" },
-  // { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
-  // { key: "Cross-Origin-Opener-Policy", value: "same-origin-allow-popups" },
-  {
-    key: "Cross-Origin-Opener-Policy",
-    value: isProd ? "same-origin" : "same-origin-allow-popups",
-  },
-  // { key: "Cross-Origin-Embedder-Policy", value: "require-corp"},
-  // { key: "X-XSS-Protection", value: "1; mode=block" },
-  // { key: "Content-Security-Policy", value: "upgrade-insecure-requests" },
-];
-
-// ───────────────────────────────
-// Content Security Policy (CSP)
-// Allows: Next runtime, GTM/GA, Meta pixel, Vercel Analytics,
-// Google Maps, Google Fonts, YouTube/IG/FB embeds, icons/fonts.
-// No 'unsafe-eval' in prod (only dev for HMR).
-// ───────────────────────────────
-const SCRIPT_SRC = [
-  "script-src",
-  "'self'",
-  "'unsafe-inline'",
-  isProd ? "" : "'unsafe-eval'",
-  "https://www.googletagmanager.com",
-  "https://www.google-analytics.com",
-  "https://region1.google-analytics.com",
-  "https://connect.facebook.net",
-  "https://vitals.vercel-analytics.com",
-  "https://va.vercel-scripts.com",
-  "https://maps.googleapis.com",
-  "https://maps.gstatic.com",
-  "https://*.googleapis.com",
-  "https://*.gstatic.com",
-  "https://www.youtube.com",
-  "https://www.youtube-nocookie.com",
-]
-  .filter(Boolean)
-  .join(" ");
-
-const CONNECT_SRC = [
-  "connect-src",
-  "'self'",
-  "https://lakeviewtangalle.com",
-  "https://www.lakeviewtangalle.com",
-  "https://lakeviewvilla.vercel.app",
-  "https://www.googletagmanager.com",
-  "https://www.google-analytics.com",
-  "https://tagassistant.google.com",
-  "https://region1.google-analytics.com",
-  "https://stats.g.doubleclick.net",
-  "https://vitals.vercel-analytics.com",
-  "https://va.vercel-scripts.com",
-  "https://maps.googleapis.com",
-  "https://maps.gstatic.com",
-  "https://*.g.doubleclick.net",
-  "https://*.googleapis.com",
-  "https://*.gstatic.com",
-].join(" ");
-
-const FRAME_SRC = [
-  "frame-src",
-  "https://www.googletagmanager.com",
-  "https://tagassistant.google.com",
-  "https://www.google.com",
-  "https://maps.google.com",
-  "https://*.google.com",
-  "https://www.youtube.com",
-  "https://www.youtube-nocookie.com",
-  "https://www.instagram.com",
-  "https://www.facebook.com",
-].join(" ");
-
+// Content-Security-Policy. Pages are static, so inline scripts cannot carry a nonce and
+// 'unsafe-inline' stays; the policy still blocks unknown script hosts, plugins, framing
+// and form posts elsewhere. A new analytics tag in GTM needs its host added here.
 const CSP = [
   "default-src 'self'",
   "base-uri 'self'",
-  "form-action 'self' https://wa.me",
   "object-src 'none'",
   "frame-ancestors 'self'",
-  "upgrade-insecure-requests",
-
-  // Images (self + data/blob + HTTPS + Maps photos)
-  "img-src 'self' data: blob: https: https://*.ggpht.com",
-
-  // Styles (Next injects inline styles; allow https for Google Fonts CSS)
-  "style-src 'self' 'unsafe-inline' https:",
-
-  // Fonts (self-hosted/next/font + Google Fonts + data:)
-  "font-src 'self' https: data: https://fonts.gstatic.com",
-
-  // Scripts
-  SCRIPT_SRC,
-
-  // XHR/WebSocket targets
-  CONNECT_SRC,
-
-  // Frames/embeds (GTM, Google, YouTube, Instagram, Facebook, Maps)
-  FRAME_SRC,
-
-  // Media (video/audio)
-  "media-src 'self' data: blob: https:",
-
-  // Workers/Manifest
+  "form-action 'self'",
+  "img-src 'self' data: blob: https:",
+  "font-src 'self' data:",
+  "style-src 'self' 'unsafe-inline'",
+  "media-src 'self' blob: https://lakeviewtangalle.com",
   "worker-src 'self' blob:",
-  // "manifest-src 'self'", //Remove manifest-src (Chrome occasionally misfires even when it’s self). It will inherit from default-src 'self' anyway.
+  `script-src 'self' 'unsafe-inline'${dev ? " 'unsafe-eval'" : ""} https://*.googletagmanager.com https://*.google-analytics.com https://*.clarity.ms https://connect.facebook.net https://va.vercel-scripts.com https://googleads.g.doubleclick.net https://www.googleadservices.com`,
+  `connect-src 'self'${dev ? " ws:" : ""} https://*.googletagmanager.com https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://*.clarity.ms https://c.bing.com https://*.doubleclick.net https://www.google.com https://www.facebook.com https://vitals.vercel-insights.com`,
+  "frame-src https://www.google.com https://www.googletagmanager.com https://td.doubleclick.net https://www.facebook.com",
 ].join("; ");
 
-// ───────────────────────────────
-// HTTP Link-based preconnects
-// ───────────────────────────────
-const preconnectLinks = [
-  "<https://fonts.gstatic.com>; rel=preconnect; crossorigin",
-  "<https://www.googletagmanager.com>; rel=preconnect; crossorigin",
-  "<https://vitals.vercel-analytics.com>; rel=preconnect; crossorigin",
-  // "<https://www.google-analytics.com>; rel=preconnect; crossorigin",
-  // "<https://region1.google-analytics.com>; rel=preconnect; crossorigin",
-  // "<https://connect.facebook.net>; rel=preconnect; crossorigin",
-  // "<https://va.vercel-scripts.com>; rel=preconnect; crossorigin",
-  // "<https://maps.googleapis.com>; rel=preconnect; crossorigin",
-  // "<https://maps.gstatic.com>; rel=preconnect; crossorigin",
-  // "<https://fonts.googleapis.com>; rel=preconnect",
+// Sent with every response.
+const securityHeaders = [
+  { key: "Strict-Transport-Security", value: "max-age=63072000" },
+  { key: "X-Content-Type-Options", value: "nosniff" },
+  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+  { key: "X-Frame-Options", value: "SAMEORIGIN" },
+  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), fullscreen=(self)" },
+  { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
+  { key: "Content-Security-Policy", value: CSP },
 ];
 
 const nextConfig = {
@@ -156,8 +47,11 @@ const nextConfig = {
   cacheComponents: true,
   reactCompiler: true,
 
-  // eslint: { ignoreDuringBuilds: true },
-  typescript: { ignoreBuildErrors: true },
+  typescript: { ignoreBuildErrors: false },
+
+  // A stray lockfile in the parent folder otherwise makes Next resolve
+  // packages (tailwindcss) from there.
+  turbopack: { root: import.meta.dirname },
 
   skipTrailingSlashRedirect: true,
   images: {
@@ -173,7 +67,6 @@ const nextConfig = {
         // port: "",
         // pathname: "/dbme0nn1m/**",
       },
-      { protocol: "https", hostname: "**" },
       { protocol: "https", hostname: "*.booking.com" },
       { protocol: "https", hostname: "lakeviewtangalle.com" },
       { protocol: "https", hostname: "cf.bstatic.com" },
@@ -188,43 +81,9 @@ const nextConfig = {
     ],
   },
 
-  // async headers() {
-  //   return [
-  //     {
-  //       source: "/(.*)",
-  //       headers: [
-  //         ...securityHeaders,
-  //         { key: "Content-Security-Policy", value: CSP },
-  //         ...preconnectLinks.map((value) => ({ key: "Link", value })),
-  //         { key: "Vary", value: "Accept-Encoding, Save-Data" },
-  //       ],
-  //     },
-  //     {
-  //       // Cache common static assets (incl. fonts/icons/videos)
-  //       source:
-  //         "/(.*\\.(?:jpg|jpeg|png|webp|avif|gif|svg|ico|woff|woff2|ttf|eot|mp4|webm))",
-  //       headers: [
-  //         {
-  //           key: "Cache-Control",
-  //           value: "public, max-age=31536000, immutable",
-  //         },
-  //       ],
-  //     },
-  //     {
-  //       // Next image optimizer responses
-  //       source: "/_next/image(.*)",
-  //       headers: [
-  //         {
-  //           key: "Cache-Control",
-  //           value: "public, max-age=31536000, immutable",
-  //         },
-  //       ],
-  //     },
-  //   ];
-  // },
-
   async headers() {
     return [
+      { source: "/(.*)", headers: securityHeaders },
       {
         // Machine-readable resources, for agent discovery (RFC 8288).
         source: "/",
@@ -260,20 +119,11 @@ const nextConfig = {
   experimental: {
     optimizePackageImports: [
       "framer-motion",
-      "gsap",
       "@vercel/analytics",
       "lenis",
-      "three",
-      "@mantine/core",
-      // "@mantine/hooks",
-      // "@mantine/notifications",
-      // "@mantine/dates",
-      // "@mantine/modals",
       "@tabler/icons-react",
-      // "lucide-react",
       "clsx",
       "tailwind-merge",
-      "date-fns",
     ],
 
     // Use Lightning CSS for faster minification
@@ -291,5 +141,4 @@ const nextConfig = {
   },
 };
 
-// export default nextConfig;
 export default withBundleAnalyzer(nextConfig);

@@ -15,8 +15,7 @@ import { SITE_CONFIG, siteConfig } from "@/data/site";
 import { PROPERTY } from "@/data/property";
 import { GOOGLE_LISTING_URL } from "@/data/ratings";
 
-// Prefer env at runtime; fall back to canonical constant.
-const PHONE = process.env.NEXT_PUBLIC_WHATSAPP ?? SITE_CONFIG.whatsappNumber;
+import { PHONE } from "@/lib/enquiry";
 
 // ---------- Core Schemas ----------
 // export function webSiteSchema(): WithContext<WebSite> {
@@ -42,7 +41,7 @@ export function organizationSchema(): WithContext<Organization> {
     sameAs: SITE_CONFIG.sameAs, // NEW
     contactPoint: {
       "@type": "ContactPoint",
-      telephone: process.env.NEXT_PUBLIC_WHATSAPP ?? SITE_CONFIG.whatsappNumber,
+      telephone: PHONE,
       contactType: "customer service",
       availableLanguage: ["English", "Sinhala"],
       areaServed: "LK",

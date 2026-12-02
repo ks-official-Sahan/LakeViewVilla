@@ -4,7 +4,7 @@ import { useEffect } from "react";
 import { GUIDES } from "@/data/guides";
 import { LISTING_RATINGS, RATINGS_AS_OF, formatScore } from "@/data/ratings";
 import { SITE_CONFIG, SITE_URL } from "@/data/site";
-import { buildWhatsAppUrl } from "@/lib/utils";
+import { enquiryLink } from "@/lib/enquiry";
 
 const text = (value: unknown) => ({
   content: [{ type: "text", text: typeof value === "string" ? value : JSON.stringify(value) }],
@@ -83,15 +83,16 @@ export function WebMcp() {
         const guests = Number(input?.guests);
         if (!input?.checkIn || !input?.checkOut || !(guests >= 1 && guests <= 4))
           return text("checkIn, checkOut and guests (1 to 4) are required.");
-        const lines = [
-          "Hi! I'd like to enquire about a stay at Lake View Villa Tangalle.",
-          input.name && `Name: ${input.name}`,
-          `Check-in: ${input.checkIn}`,
-          `Check-out: ${input.checkOut}`,
-          `Guests: ${guests}`,
-          input.message && `Message: ${input.message}`,
-        ].filter(Boolean);
-        return text(buildWhatsAppUrl(SITE_CONFIG.whatsappNumber, lines.join("\n")));
+        return text(
+          enquiryLink({
+            about: "stay",
+            checkIn: input.checkIn,
+            checkOut: input.checkOut,
+            guests,
+            name: input.name,
+            note: input.message,
+          })
+        );
       },
     });
 

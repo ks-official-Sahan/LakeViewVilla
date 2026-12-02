@@ -1,0 +1,106 @@
+"use client";
+
+import { useEffect } from "react";
+import { usePathname } from "next/navigation";
+
+const clamp = (n: number) => Math.min(1, Math.max(0, n));
+
+// What rises as it enters. Pieces with their own scroll motion are left out.
+const RISE = "main :is(h2, .lede, .card, .photo, .rows > *, .panels, .eyebrow):not(.hero *, .day *, .panels *, .card *)";
+
+// Scroll motion for every browser. [data-p] gets --p, its progress through the screen (0 to 1);
+// RISE elements get .rise, then .in once seen. CSS does the rest (see globals.css, html.motion).
+export function Scroll() {
+  const path = usePathname();
+
+  useEffect(() => {
+    if (!document.documentElement.classList.contains("motion")) return;
+    // Smooth wheel scrolling is for mice and trackpads; touch screens already scroll smoothly.
+    // Loaded after the page is ready, so it never competes with the first paint.
+    if (!matchMedia("(pointer: fine)").matches) return;
+    let lenis: { destroy(): void } | undefined;
+    let gone = false;
+    import("lenis").then(({ default: Lenis }) => {
+      if (!gone) lenis = new Lenis({ autoRaf: true, anchors: true });
+    });
+    return () => {
+      gone = true;
+      lenis?.destroy();
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!document.documentElement.classList.contains("motion")) return;
+
+    const seen = new IntersectionObserver(
+      (entries) =>
+        entries.forEach((e) => {
+          if (!e.isIntersecting) return;
+          e.target.classList.add("in");
+          seen.unobserve(e.target);
+        }),
+      { rootMargin: "0px 0px -8% 0px" }
+    );
+    // Only what starts below the screen is hidden, so the first screen never flashes.
+    // Measure all, then mark all: mixing the two makes the browser lay the page out once per element.
+    const below = [...document.querySelectorAll(RISE)].filter((el) => el.getBoundingClientRect().top >= innerHeight);
+    for (const el of below) {
+      el.classList.add("rise");
+      seen.observe(el);
+    }
+
+    // Only elements near the screen are measured.
+    const near = new Set<HTMLElement>();
+    const watch = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) near.add(e.target as HTMLElement);
+          else near.delete(e.target as HTMLElement);
+        });
+        onScroll(); // a jump (anchor link, End key) reports here after its scroll event
+      },
+      { rootMargin: "25% 0px" }
+    );
+
+    const last = new WeakMap<HTMLElement, string>();
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const vh = innerHeight;
+      // Read every box first, then write, so the browser lays out once per frame.
+      const next: [HTMLElement, string][] = [];
+      for (const el of near) {
+        const r = el.getBoundingClientRect();
+        // data-p="exit" (the first screen): progress as it leaves.
+        // Taller than the screen (a pinned section): progress while it fills the screen.
+        const p =
+          el.dataset.p === "exit"
+            ? -r.top / r.height
+            : r.height > vh * 1.5
+              ? -r.top / (r.height - vh)
+              : (vh - r.top) / (vh + r.height);
+        const v = clamp(p).toFixed(3);
+        if (last.get(el) !== v) next.push([el, v]);
+      }
+      for (const [el, v] of next) {
+        last.set(el, v);
+        el.style.setProperty("--p", v);
+      }
+    };
+    function onScroll() {
+      frame ||= requestAnimationFrame(update);
+    }
+    document.querySelectorAll<HTMLElement>("[data-p]").forEach((el) => watch.observe(el));
+    addEventListener("scroll", onScroll, { passive: true });
+    addEventListener("resize", onScroll);
+    return () => {
+      seen.disconnect();
+      watch.disconnect();
+      cancelAnimationFrame(frame);
+      removeEventListener("scroll", onScroll);
+      removeEventListener("resize", onScroll);
+    };
+  }, [path]);
+
+  return null;
+}
