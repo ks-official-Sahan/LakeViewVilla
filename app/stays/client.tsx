@@ -15,7 +15,7 @@ import { Controller } from "react-hook-form";
 import { GuestsSelect } from "@/components/ui2/guests-select";
 import { trackContact } from "@/lib/analytics";
 import { useToday } from "@/hooks/use-today";
-import { ListingRatings, GoogleReviews } from "@/components/sections/listing-ratings";
+import { ListingRatings, GuestReviews } from "@/components/sections/listing-ratings";
 import type { ListingData } from "@/lib/google-reviews";
 
 /* ---------- schema ---------- */
@@ -497,7 +497,7 @@ export default function StaysPage({ listing }: { listing: ListingData }) {
         </div>
       </div>
       <div className="relative z-10 container mx-auto px-4 pb-24 empty:hidden">
-        <GoogleReviews listing={listing} />
+        <GuestReviews listing={listing} />
       </div>
     </div>
   );

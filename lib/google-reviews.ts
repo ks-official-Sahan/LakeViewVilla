@@ -1,24 +1,19 @@
 // Live Google rating and reviews from the Places API (New), refreshed daily.
 // Without GOOGLE_PLACES_API_KEY, or when the request fails, callers get the
-// hand-read figures from data/ratings.ts and no review texts.
+// hand-read figures from data/ratings.ts and the hand-read reviews in
+// data/reviews.ts.
 import { cacheLife } from "next/cache";
+import { GUEST_REVIEWS, type GuestReview } from "@/data/reviews";
 import {
+  GOOGLE_LISTING_URL,
   GOOGLE_PLACE_ID,
   LISTING_RATINGS,
   type ListingRating,
 } from "@/data/ratings";
 
-export type GoogleReview = {
-  author: string;
-  authorUrl?: string;
-  rating: number;
-  text: string;
-  when: string;
-};
-
 export type ListingData = {
   ratings: ListingRating[];
-  reviews: GoogleReview[];
+  reviews: GuestReview[];
   googleIsLive: boolean;
 };
 
@@ -30,7 +25,7 @@ export async function getListingData(): Promise<ListingData> {
 
   const fallback: ListingData = {
     ratings: LISTING_RATINGS,
-    reviews: [],
+    reviews: GUEST_REVIEWS,
     googleIsLive: false,
   };
   const key = process.env.GOOGLE_PLACES_API_KEY;
@@ -58,15 +53,21 @@ export async function getListingData(): Promise<ListingData> {
           ? { ...r, score: place.rating, reviews: place.userRatingCount }
           : r
       ),
-      reviews: (Array.isArray(place.reviews) ? place.reviews : [])
-        .filter((v: any) => v?.rating >= MIN_STARS && v?.text?.text)
-        .map((v: any) => ({
-          author: v.authorAttribution?.displayName ?? "Google user",
-          authorUrl: v.authorAttribution?.uri,
-          rating: v.rating,
-          text: v.text.text,
-          when: v.relativePublishTimeDescription ?? "",
-        })),
+      // Live Google reviews replace the hand-read Google ones; Booking.com
+      // and Airbnb have no feed, so theirs always come from data/reviews.ts.
+      reviews: [
+        ...(Array.isArray(place.reviews) ? place.reviews : [])
+          .filter((v: any) => v?.rating >= MIN_STARS && v?.text?.text)
+          .map(
+            (v: any): GuestReview => ({
+              author: v.authorAttribution?.displayName ?? "Google user",
+              platform: "Google",
+              text: v.text.text,
+              url: v.authorAttribution?.uri ?? GOOGLE_LISTING_URL,
+            })
+          ),
+        ...GUEST_REVIEWS.filter((r) => r.platform !== "Google"),
+      ],
     };
   } catch {
     // shortcut: a failed request is cached for a day like a good one; add a shorter cacheLife on failure if that proves too long.

@@ -1,4 +1,4 @@
-// Listing ratings row and Google review quotes. No hooks, so it renders in
+// Listing ratings row and guest review quotes. No hooks, so it renders in
 // both server and client components. Colours derive from the parent's text
 // colour, so it works on light and dark sections.
 import { Star } from "lucide-react";
@@ -44,70 +44,54 @@ export function ListingRatings({
   );
 }
 
-export function GoogleReviews({ listing }: { listing: ListingData }) {
+export function GuestReviews({
+  listing,
+  className,
+}: {
+  listing: ListingData;
+  className?: string;
+}) {
   if (!listing.reviews.length) return null;
-  const google = listing.ratings.find((r) => r.platform === "Google");
   return (
-    <section aria-labelledby="google-reviews-heading">
+    <section aria-labelledby="guest-reviews-heading" className={className}>
       <h2
-        id="google-reviews-heading"
-        className="mb-8 text-center text-3xl font-bold md:text-4xl"
+        id="guest-reviews-heading"
+        className="text-center text-3xl font-bold md:text-4xl"
       >
-        What guests say on Google
+        What guests say
       </h2>
-      <ul className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {/* A scroll-snap row: swipe, drag the scrollbar or use the arrow keys. No script. */}
+      <ul
+        tabIndex={0}
+        aria-label="Guest reviews"
+        className="mt-8 flex snap-x snap-mandatory gap-6 overflow-x-auto pb-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current"
+      >
         {listing.reviews.map((v) => (
           <li
-            key={`${v.author}-${v.when}`}
-            className="rounded-2xl bg-current/5 p-6 ring-1 ring-current/10"
+            key={`${v.platform}-${v.author}`}
+            className="flex w-[85%] shrink-0 snap-start flex-col rounded-2xl bg-current/5 p-6 ring-1 ring-current/10 sm:w-[46%] lg:w-[31%]"
           >
-            <figure>
-              <div
-                className="mb-3 flex gap-0.5 text-yellow-400"
-                role="img"
-                aria-label={`${v.rating} out of 5 stars`}
-              >
-                {Array.from({ length: v.rating }, (_, i) => (
-                  <Star key={i} className="h-4 w-4 fill-current" aria-hidden="true" />
-                ))}
-              </div>
-              <blockquote className="text-sm leading-relaxed opacity-90">
-                {v.text}
+            <figure className="flex h-full flex-col">
+              <blockquote className="grow text-sm leading-relaxed opacity-90">
+                “{v.text}”
               </blockquote>
               <figcaption className="mt-4 text-sm">
-                {v.authorUrl ? (
-                  <a
-                    href={v.authorUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="font-semibold underline-offset-4 hover:underline"
-                  >
-                    {v.author}
-                  </a>
-                ) : (
-                  <span className="font-semibold">{v.author}</span>
-                )}
-                <span className="opacity-70">
-                  {" "}
-                  · {v.when ? `${v.when} · ` : ""}Google review
-                </span>
+                <span className="font-semibold">{v.author}</span>
+                {v.from && <span className="opacity-70">, {v.from}</span>}
+                <span className="opacity-70"> · </span>
+                <a
+                  href={v.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline underline-offset-4 opacity-80 hover:opacity-100"
+                >
+                  {v.platform} review
+                </a>
               </figcaption>
             </figure>
           </li>
         ))}
       </ul>
-      {google && (
-        <p className="mt-8 text-center text-sm">
-          <a
-            href={google.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="underline underline-offset-4"
-          >
-            Read all {google.reviews} reviews on Google
-          </a>
-        </p>
-      )}
     </section>
   );
 }

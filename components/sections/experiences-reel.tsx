@@ -33,6 +33,14 @@ const sendMessage = (location: string) => {
 
 const EXPERIENCES: Experience[] = [
   {
+    name: "Goyambokka Beach",
+    image: "/villa/optimized/beach_img_01.webp",
+    description:
+      "Goyambokka Beach is a sheltered, palm-lined cove 1.1 km from the villa, and the closest beach for a swim.",
+    ctaHref: sendMessage("Goyambokka Beach"),
+    ctaLabel: "Book Now",
+  },
+  {
     name: "Rekawa Turtle Beach",
     image: "/images/optimized/rekawa.webp",
     description:

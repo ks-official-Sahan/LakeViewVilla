@@ -21,7 +21,7 @@ export const GUIDES: Guide[] = [
   {
     slug: "goyambokka-beach",
     place: "Goyambokka Beach",
-    title: "Goyambokka Beach, Tangalle: A Visitor's Guide",
+    title: "Goyambokka Beach, Tangalle: Swimming, Location and How to Get There",
     description:
       "Goyambokka Beach is a sheltered, palm-lined cove 1.1 km from Lake View Villa Tangalle. What to expect, when to swim and how to get there.",
     image: "/villa/optimized/beach_img_01.webp",
@@ -247,7 +247,7 @@ export const GUIDES: Guide[] = [
   {
     slug: "yala-safari-day-trip",
     place: "Yala National Park",
-    title: "Yala Safari Day Trip from Tangalle: A Visitor's Guide",
+    title: "Tangalle to Yala National Park: Distance and Safari Day Trip Guide",
     description:
       "Yala National Park is 92 km from Lake View Villa Tangalle, about 2 hours by road. How to plan a leopard safari as a day trip, when to leave and when the park closes.",
     image: "/images/optimized/yala.webp",
@@ -293,7 +293,7 @@ export const GUIDES: Guide[] = [
   {
     slug: "tangalle-lagoon-kayaking",
     place: "Tangalle Lagoon",
-    title: "Tangalle Lagoon Kayaking: A Visitor's Guide",
+    title: "Tangalle Lagoon Kayak Tours: Wildlife, Best Time and How to Go",
     description:
       "Paddle through the mangroves of Tangalle Lagoon, 5 km from Lake View Villa Tangalle. What you will see, the best time of day and how to get there.",
     image: "/images/optimized/kayaking.webp",
@@ -513,7 +513,7 @@ export const GUIDES: Guide[] = [
   {
     slug: "udawalawe-safari-day-trip",
     place: "Udawalawe National Park",
-    title: "Udawalawe Safari Day Trip from Tangalle: A Visitor's Guide",
+    title: "Tangalle to Udawalawe National Park: Distance and Safari Day Trip Guide",
     description:
       "Udawalawe National Park is 78 km from Lake View Villa Tangalle, about 1 hour 26 minutes by road. How to plan an elephant safari as a day trip.",
     distanceKm: 78.1,

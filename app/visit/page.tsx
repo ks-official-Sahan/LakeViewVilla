@@ -4,12 +4,12 @@ import SeoJsonLd from "@/components/SeoJsonLd";
 import VisitPage from "./client";
 
 export const metadata: Metadata = {
-  title: "Things to Do in Tangalle — Visit & Location",
-  description: "Discover things to do in Tangalle. Find easy directions to Lake View Villa Tangalle, explore Sri Lanka's south coast, and contact us for your stay.",
+  title: "Location & Directions — How to Find Us in Tangalle",
+  description: "Directions to Lake View Villa Tangalle, our map location near Goyambokka Beach, and how to contact us by WhatsApp, phone or email.",
   alternates: { canonical: "/visit" },
   openGraph: {
-    title: "Things to Do in Tangalle — Visit & Location | Lake View Villa",
-    description: "Discover things to do in Tangalle. Find easy directions to Lake View Villa Tangalle, explore Sri Lanka's south coast, and contact us for your stay.",
+    title: "Location & Directions — How to Find Us in Tangalle | Lake View Villa",
+    description: "Directions to Lake View Villa Tangalle, our map location near Goyambokka Beach, and how to contact us by WhatsApp, phone or email.",
     url: `${SITE_URL}/visit`,
     type: "website",
     images: [
@@ -23,8 +23,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Things to Do in Tangalle — Visit & Location | Lake View Villa",
-    description: "Discover things to do in Tangalle. Find easy directions to Lake View Villa Tangalle, explore Sri Lanka's south coast, and contact us for your stay.",
+    title: "Location & Directions — How to Find Us in Tangalle | Lake View Villa",
+    description: "Directions to Lake View Villa Tangalle, our map location near Goyambokka Beach, and how to contact us by WhatsApp, phone or email.",
     images: ["/villa/optimized/drone_view_villa.webp"],
   },
 };

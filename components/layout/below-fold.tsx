@@ -2,6 +2,7 @@
 
 import dynamic from "next/dynamic";
 import type { ListingData } from "@/lib/google-reviews";
+import { GuestReviews } from "@/components/sections/listing-ratings";
 
 // IMPORTANT: dynamic() expects a default export.
 // Return `{ default: m.NamedExport }` to satisfy the typing.
@@ -64,6 +65,9 @@ export function BelowFold({ listing }: { listing: ListingData }) {
       <GalleryTeaser />
       <FacilitiesSection />
       <StaysTeaser listing={listing} />
+      <div className="container mx-auto px-4 py-20">
+        <GuestReviews listing={listing} />
+      </div>
       <MapDirections />
       <ValuesSection />
       <FAQ />

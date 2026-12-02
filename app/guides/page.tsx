@@ -6,12 +6,12 @@ import { GUIDES } from "@/data/guides";
 import { SITE_URL } from "@/data/site";
 
 export const metadata: Metadata = {
-  title: "Things to Do near Tangalle — Local Guides",
+  title: "Things to Do in Tangalle — 12 Local Guides",
   description:
     "Guides to the best places near Tangalle, with distances from Lake View Villa Tangalle: beaches, lagoon kayaking, turtles, temples, bird watching and safaris.",
   alternates: { canonical: "/guides" },
   openGraph: {
-    title: "Things to Do near Tangalle — Local Guides | Lake View Villa Tangalle",
+    title: "Things to Do in Tangalle — 12 Local Guides | Lake View Villa Tangalle",
     description:
       "Beaches, turtles, temples and safaris near Tangalle, with distances and travel times from Lake View Villa Tangalle.",
     url: "/guides",
@@ -30,7 +30,7 @@ export default function GuidesPage() {
       <div className="container mx-auto px-4 pt-28 pb-20">
         <header className="mx-auto max-w-3xl text-center">
           <h1 className="text-4xl font-bold md:text-6xl">
-            Things to do near Tangalle
+            Things to do in Tangalle
           </h1>
           <p className="mt-4 text-lg text-slate-300 md:text-xl">
             Twelve places worth the trip from Lake View Villa Tangalle, with the
