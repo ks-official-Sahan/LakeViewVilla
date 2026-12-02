@@ -22,7 +22,9 @@ const CSP = [
   "media-src 'self' blob: https://lakeviewtangalle.com",
   "worker-src 'self' blob:",
   `script-src 'self' 'unsafe-inline'${dev ? " 'unsafe-eval'" : ""} https://*.googletagmanager.com https://*.google-analytics.com https://*.clarity.ms https://connect.facebook.net https://va.vercel-scripts.com https://googleads.g.doubleclick.net https://www.googleadservices.com`,
-  `connect-src 'self'${dev ? " ws:" : ""} https://*.googletagmanager.com https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://*.clarity.ms https://c.bing.com https://*.doubleclick.net https://www.google.com https://www.facebook.com https://vitals.vercel-insights.com`,
+  // Any https host: Google Analytics reports to www.google.<country> for each visitor's country,
+  // and a policy cannot name every one. Script hosts stay listed, which is what stops foreign code.
+  `connect-src 'self' https:${dev ? " ws:" : ""}`,
   "frame-src https://www.google.com https://www.googletagmanager.com https://td.doubleclick.net https://www.facebook.com",
 ].join("; ");
 
