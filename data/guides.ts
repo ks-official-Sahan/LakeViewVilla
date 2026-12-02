@@ -329,6 +329,7 @@ export const GUIDES: Guide[] = [
       "Wear clothes that can get wet and bring a dry bag for your phone.",
       "Use sunscreen and a hat even on an early tour.",
       "Bring insect repellent for the mangrove channels.",
+      "Tours run on request: tell us the day before and the family books the kayaks and a guide.",
     ],
     faq: [
       {
@@ -338,6 +339,10 @@ export const GUIDES: Guide[] = [
       {
         q: "Is kayaking on Tangalle Lagoon suitable for beginners?",
         a: "Yes. Tangalle Lagoon is flat and sheltered, tours are guided, and double kayaks are available, so it suits beginners and children. Tours last one and a half to two hours.",
+      },
+      {
+        q: "How much does a kayak tour on Tangalle Lagoon cost?",
+        a: "The price changes with the season and the operator, so we do not print one. Send us your date and the number of people on WhatsApp: the family asks for the current price and books the kayaks, with a guide, for the time you want.",
       },
     ],
   },

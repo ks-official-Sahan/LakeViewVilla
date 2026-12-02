@@ -93,17 +93,17 @@ export const FAQ_ITEMS = [
   {
     question: "Is it safe to swim at Tangalle's beaches?",
     answer:
-      "It depends on the beach and the month. The long open beaches shelve steeply and often have strong currents. The sheltered coves, Goyambokka and Silent Beach, are usually calm from about November to April. No beach here has lifeguards, so ask locally before you swim.",
+      "It depends on the beach and the month. The long open beaches can be rough, with strong currents, most of all from May to September. The sheltered coves, Goyambokka and Silent Beach, are usually calm from about November to April. No beach here has lifeguards, so ask locally before you swim.",
   },
   {
     question: "When is the best time to visit Tangalle?",
     answer:
-      "December to April is the dry season on the south coast, with the calmest sea. From May to September the south-west monsoon brings rougher sea and more rain, lower prices and few visitors. Turtles nest at Rekawa all year.",
+      "December to April is the dry season on the south coast, with the calmest sea; it is also the busiest time. From May to September the south-west monsoon brings rougher sea and more rain, lower prices and fewer visitors. Turtles nest at Rekawa all year.",
   },
   {
     question: "How do I get from Colombo to Tangalle?",
     answer:
-      "Tangalle is about 200 km from Colombo. By car on the Southern Expressway the trip takes around three hours; from the international airport allow three to three and a half hours. Expressway buses also run from Colombo to Tangalle and Matara.",
+      "Tangalle is about 190 km from Colombo by road. The Southern Expressway runs to the Beliatta exit, 8 km from Tangalle, so the drive takes two and a half to three hours; from the international airport allow about three and a half. Expressway buses also run from Colombo to Tangalle.",
   },
 ] as const;
 
