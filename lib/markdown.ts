@@ -107,55 +107,55 @@ ${book}`;
 /** llms.txt: the summary for AI assistants. Served at /llms.txt and as the home page's markdown. */
 export function llmsTxt(): string {
   const o = PROPERTY.occupancy;
+  const w = PROPERTY.wifi.speed_mbps;
   return `# Lake View Villa Tangalle
 
-> Lake View Villa Tangalle is a private villa accommodation that helps vacationers and travelers experience tranquility on a serene lagoon in Tangalle, Sri Lanka, offering modern comforts and easy access to beaches.
+> A family-run villa on a quiet lagoon in Tangalle, Sri Lanka. Guests take the whole upper floor: ${o.bedrooms} air-conditioned king bedrooms, ${o.bathrooms} bathrooms, a kitchen and a balcony over the water. Sleeps ${o.max_guests}. The sea is about ${PROPERTY.location.nearest_beach_m} m away. Book by WhatsApp on ${PHONE_TEXT}.
 
-## What is Lake View Villa Tangalle?
+## Facts
 
-Lake View Villa Tangalle is a private vacation rental and lodging business that helps travelers relax and recharge. Located on a serene lagoon in Tangalle, Sri Lanka, it offers panoramic lake views, comfortable A/C bedrooms, fast Wi-Fi, and personalized chef services. Our villa provides a peaceful retreat while being minutes away from beautiful beaches like Goyambokka and Silent Beach, giving guests an unforgettable Sri Lankan coastal experience.
-
-## Core Features
-
-- Panoramic lagoon views: Enjoy breathtaking, uninterrupted views of the Tangalle lagoon right from the property.
-- A/C Bedrooms: Comfortable, air-conditioned rooms designed for restful sleep in the tropical climate.
-- Fast Wi-Fi (~50+ Mbps): Reliable internet access for staying connected or remote working.
-- Chef on request: Personalized dining experiences with delicious local and international cuisine.
-- Close to nature and beaches: Minutes away from Rekawa turtle beach, Hummanaya blowhole, and pristine sandy beaches.
-
-## Who Uses Lake View Villa Tangalle?
-
-Vacationers, couples seeking a romantic getaway, families looking for a private retreat, and remote workers looking for a peaceful workation in Sri Lanka.
-
-## Guest Ratings
-
-As of ${RATINGS_AS_OF}, guests rate ${SITE_CONFIG.name}:
-
-${LISTING_RATINGS.map((r) => `- ${r.platform}: ${formatScore(r)} from ${r.reviews} reviews`).join("\n")}
-
-## Location and Contact
-
-- Address: ${SITE_CONFIG.addressStreet}, Tangalle ${SITE_CONFIG.postalCode}, ${SITE_CONFIG.addressRegion}, Sri Lanka
-- Coordinates: ${SITE_CONFIG.coordinates.lat}, ${SITE_CONFIG.coordinates.lng}
-- WhatsApp: ${PHONE_TEXT}
-- Check-in: available ${PROPERTY.faqs.checkin_time}
-- Check-out: ${PROPERTY.faqs.checkout_time}
+- Type: two-bedroom villa floor, booked as one unit; the host family lives downstairs
+- Sleeps: ${o.max_guests} guests in ${o.bedrooms} bedrooms, each with a king bed, air conditioning and its own bathroom
+- Wi-Fi: ${w} Mbps, all areas
+- Meals: the family cooks rice and curry, grilled fish and breakfast on request
 - Nearest beach: about ${PROPERTY.location.nearest_beach_m} m (the villa is on the lagoon, not beachfront)
 - No swimming pool
-- ${o.bedrooms} air-conditioned bedrooms, each with a king bed; sleeps ${o.max_guests}
+- Parking: free, on site
+- Pets: allowed
+- Check-in: ${PROPERTY.faqs.checkin_time}
+- Check-out: ${PROPERTY.faqs.checkout_time}
+- Payment: cash, on departure
+- Address: ${SITE_CONFIG.addressStreet}, Tangalle ${SITE_CONFIG.postalCode}, ${SITE_CONFIG.addressRegion}, Sri Lanka
+- Coordinates: ${SITE_CONFIG.coordinates.lat}, ${SITE_CONFIG.coordinates.lng}
 
-## Pricing
+## Guest ratings
 
-Contact us directly via WhatsApp for the best available rates and instant confirmation. Rates vary by dates and length of stay.
+As of ${RATINGS_AS_OF}:
 
-## Links
+${LISTING_RATINGS.map((r) => `- [${r.platform}](${r.url}): ${formatScore(r)} from ${r.reviews} reviews`).join("\n")}
 
-- Homepage: ${SITE_URL}
-${["gallery", "stays", "faq", "visit", "guides"].map((p) => `- ${p[0].toUpperCase()}${p.slice(1)}: ${SITE_URL}/${p}`).join("\n")}
-${GUIDES.map((g) => `- ${g.place} (${g.distanceKm} km): ${SITE_URL}/guides/${g.slug}`).join("\n")}
-- Booking.com: ${LISTINGS.booking.url}
-- Airbnb: ${LISTINGS.airbnb.url}
-- Google Maps: ${GOOGLE_LISTING_URL}
+## Booking
+
+Rates vary by dates and length of stay. The family answers on WhatsApp: [${PHONE_TEXT}](${wa}).
+
+## Pages
+
+- [Home](${SITE_URL}/): the villa at a glance
+- [Stay](${SITE_URL}/stays): rooms, what is included and rates
+- [Gallery](${SITE_URL}/gallery): photographs of the rooms, garden and lagoon
+- [Find us](${SITE_URL}/visit): map, directions and contact
+- [Questions](${SITE_URL}/faq): answers on booking, meals, transport and the area
+- [Guides](${SITE_URL}/guides): ${GUIDES.length} places to visit from the villa
+
+## Guides
+
+${GUIDES.map((g) => `- [${g.place}](${SITE_URL}/guides/${g.slug}): ${g.distanceKm} km from the villa, ${g.drive}`).join("\n")}
+
+## Listings
+
+- [Booking.com](${LISTINGS.booking.url})
+- [Airbnb](${LISTINGS.airbnb.url})
+- [Google Maps](${GOOGLE_LISTING_URL})
 `;
 }
 

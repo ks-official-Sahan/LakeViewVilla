@@ -7,7 +7,7 @@ import { PHONE, PHONE_TEXT, enquiryLink } from "@/lib/enquiry";
 import { Photo } from "@/components/site/photo";
 import { Nearby } from "@/components/site/nearby";
 
-const TITLE = "Location & Directions — How to Find Us in Tangalle";
+const TITLE = "Directions & Map — Find Us in Tangalle";
 const DESCRIPTION =
   "Directions to Lake View Villa Tangalle, our map location near Goyambokka Beach, and how to contact us by WhatsApp, phone or email.";
 

@@ -14,6 +14,7 @@ export const metadata: Metadata = {
     description:
       "Beaches, turtles, temples and safaris near Tangalle, with distances and travel times from Lake View Villa Tangalle.",
     url: "/guides",
+    images: ["/og"],
   },
 };
 

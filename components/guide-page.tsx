@@ -18,8 +18,10 @@ const find = (slug: string) => {
 
 export function guideMetadata(slug: string): Metadata {
   const g = find(slug);
+  const image = g.image ?? "/og";
   return {
-    title: g.title,
+    // The site name is added only where the whole title still fits a search result (60 characters).
+    title: g.title.length > 43 ? { absolute: g.title } : g.title,
     description: g.description,
     alternates: { canonical: `/guides/${g.slug}` },
     openGraph: {
@@ -27,13 +29,13 @@ export function guideMetadata(slug: string): Metadata {
       title: g.title,
       description: g.description,
       url: `/guides/${g.slug}`,
-      ...(g.image && { images: [{ url: g.image, alt: g.imageAlt }] }),
+      images: [{ url: image, alt: g.imageAlt ?? g.title }],
     },
     twitter: {
       card: "summary_large_image",
       title: g.title,
       description: g.description,
-      ...(g.image && { images: [g.image] }),
+      images: [image],
     },
   };
 }

@@ -203,7 +203,7 @@ export const GUIDES: Guide[] = [
     place: "Hiriketiya Beach",
     title: "Hiriketiya Beach near Tangalle: A Visitor's Guide",
     description:
-      "Hiriketiya is a horseshoe-shaped surf bay 12.9 km from Lake View Villa Tangalle. Surfing for beginners and experienced riders, the best season and how to get there.",
+      "Hiriketiya is a horseshoe-shaped surf bay 12.9 km from Lake View Villa Tangalle. Surf for beginners and experienced riders, the best season and how to get there.",
     image: "/images/optimized/hiriketiya.webp",
     imageAlt: "Horseshoe-shaped Hiriketiya Bay near Dikwella",
     distanceKm: 12.9,
@@ -249,7 +249,7 @@ export const GUIDES: Guide[] = [
     place: "Yala National Park",
     title: "Tangalle to Yala National Park: Distance and Safari Day Trip Guide",
     description:
-      "Yala National Park is 92 km from Lake View Villa Tangalle, about 2 hours by road. How to plan a leopard safari as a day trip, when to leave and when the park closes.",
+      "Yala National Park is 92 km from Lake View Villa Tangalle, about 2 hours by road. How to plan a leopard safari day trip, when to leave and when the park closes.",
     image: "/images/optimized/yala.webp",
     imageAlt: "Leopard in Yala National Park, Sri Lanka",
     distanceKm: 92.1,
@@ -431,7 +431,7 @@ export const GUIDES: Guide[] = [
     place: "Purana Galkanda Viharaya",
     title: "Purana Galkanda Viharaya near Tangalle: A Visitor's Guide",
     description:
-      "Purana Galkanda Viharaya is a quiet village Buddhist temple at Vitharandeniya, 11.2 km from Lake View Villa Tangalle. What to expect and how to visit respectfully.",
+      "Purana Galkanda Viharaya is a quiet village temple at Vitharandeniya, 11.2 km from Lake View Villa Tangalle. What to expect and how to visit respectfully.",
     distanceKm: 11.2,
     drive: "about 19 minutes by road",
     intro:

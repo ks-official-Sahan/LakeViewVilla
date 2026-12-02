@@ -55,11 +55,8 @@ const nextConfig = {
 
   skipTrailingSlashRedirect: true,
   images: {
-    // unoptimized: false,
-    // formats: ["image/avif", "image/webp"],
-    // deviceSizes: [360, 414, 640, 768, 1024, 1280, 1440, 1536, 1920],
-    // imageSizes: [16, 24, 32, 48, 64, 96, 128, 256],
-    // minimumCacheTTL: 31536000,
+    // Photos change only by a new file name, so the CDN keeps each resized copy for 31 days.
+    minimumCacheTTL: 2678400,
     remotePatterns: [
       {
         protocol: "https",
@@ -84,6 +81,12 @@ const nextConfig = {
   async headers() {
     return [
       { source: "/(.*)", headers: securityHeaders },
+      {
+        // Photos and icons in public/. shortcut: file names carry no hash, so a replaced
+        // file under the same name stays cached for a day; rename the file to change it at once.
+        source: "/:dir(villa|images)/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=2592000" }],
+      },
       {
         // Machine-readable resources, for agent discovery (RFC 8288).
         source: "/",
