@@ -152,7 +152,7 @@ export function GuidePage({ slug }: { slug: string }) {
             {GUIDES.filter((x) => x.slug !== g.slug).map((x) => (
               <li key={x.slug} className="break-inside-avoid">
                 <Link href={`/guides/${x.slug}`} className="flex items-baseline gap-4 py-3">
-                  <span className="numeral w-20 text-2xl text-numeral">{x.distanceKm} km</span>
+                  <span className="numeral w-28 text-2xl whitespace-nowrap text-numeral">{x.distanceKm} km</span>
                   <span className="link font-semibold">{x.place}</span>
                 </Link>
               </li>

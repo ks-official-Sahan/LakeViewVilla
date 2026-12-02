@@ -1,12 +1,13 @@
 import type React from "react";
 import type { Metadata, Viewport } from "next";
-import { Playfair, Hanken_Grotesk } from "next/font/google";
+import { Montserrat, Inter } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { Suspense } from "react";
 import "./globals.css";
 
 import { Navigation } from "@/components/layout/navigation";
 import { Footer } from "@/components/layout/footer";
+import { Scroll } from "@/components/motion/scroll";
 import { WebVitals } from "@/components/analytics/web-vitals";
 
 // ✅ New: unified, typed SEO helpers (replaces "@/lib/seo/structured-data")
@@ -27,16 +28,14 @@ if (
   throw new Error("NEXT_PUBLIC_WHATSAPP is required for production builds");
 }
 
-// Optical size is automatic: the larger the type, the finer its hairlines.
-const display = Playfair({
+const display = Montserrat({
   subsets: ["latin"],
-  style: ["normal", "italic"],
+  weight: ["700", "800"],
   display: "swap",
   variable: "--font-display-face",
-  axes: ["opsz", "wdth"],
 });
 
-const body = Hanken_Grotesk({
+const body = Inter({
   subsets: ["latin"],
   display: "swap",
   variable: "--font-body",
@@ -118,10 +117,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f3ead9" },
-    { media: "(prefers-color-scheme: dark)", color: "#111c17" },
-  ],
+  themeColor: "#0c0f0e",
 };
 
 export default function RootLayout({
@@ -136,7 +132,13 @@ export default function RootLayout({
       className={`${display.variable} ${body.variable}`}
     >
       <head>
-
+        {/* Before first paint, so nothing flashes: motion only when the visitor allows it. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion')",
+          }}
+        />
         <script
           id="ld-graph"
           type="application/ld+json"
@@ -183,6 +185,7 @@ export default function RootLayout({
           <Suspense fallback={null}>{children}</Suspense>
         </main>
         <Footer />
+        <Scroll />
         <Analytics />
         <Clarity />
         <WebMcp />

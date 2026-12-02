@@ -16,7 +16,7 @@ export function ListingRatings({
         {listing.ratings.map((r) => (
           <li key={r.platform}>
             <a href={r.url} target="_blank" rel="noopener noreferrer" className="group block">
-              <span className="numeral block text-4xl leading-none">{formatScore(r)}</span>
+              <span className="numeral block text-4xl leading-none text-gold">{formatScore(r)}</span>
               <span className="link">
                 {r.platform}, {r.reviews} reviews
               </span>
@@ -58,7 +58,7 @@ export function GuestReviews({
             className="card w-[86%] shrink-0 snap-start sm:w-[46%] lg:w-[31%]"
           >
             <figure className="flex h-full flex-col">
-              <blockquote className="grow text-lg">“{v.text}”</blockquote>
+              <blockquote className="grow">“{v.text}”</blockquote>
               <figcaption className="mt-5 text-sm">
                 <span className="font-bold">{v.author}</span>
                 {v.from && <span>, {v.from}</span>}

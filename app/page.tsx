@@ -11,19 +11,33 @@ import { Nearby } from "@/components/site/nearby";
 import { FaqList } from "@/components/site/faq-list";
 import { ListingRatings, GuestReviews } from "@/components/sections/listing-ratings";
 
+import { GUIDES } from "@/data/guides";
+
 const SPACES = [
-  ["room_02_img_02", "Bedroom with a king bed, blue cushions and a mosquito net", "Bedroom one"],
-  ["new_img_6329", "Second bedroom with a king bed and green cushions", "Bedroom two"],
-  ["room_02_img_04_bathroom", "Bathroom with patterned blue tiles and a hot shower", "Bathroom"],
-  ["kitchen_img_02", "Kitchen with a stove, fridge and dining table", "Kitchen"],
-  ["villa_outside_02", "Covered terrace with a dining table", "Terrace"],
-  ["garden_img_03", "Stone path through the garden to the villa", "Garden"],
+  ["room_02_img_02", "Bedroom with a king bed, blue cushions and a mosquito net", "Bedroom one", "King bed, air conditioning, own bathroom"],
+  ["new_img_6329", "Second bedroom with a king bed and green cushions", "Bedroom two", "King bed, air conditioning, own bathroom"],
+  ["villa_outside_01", "Wooden chairs on the balcony, looking through palms to the lagoon", "Balcony", "Chairs over the lagoon, shaded all day"],
+  ["kitchen_img_02", "Kitchen with a stove, fridge and dining table", "Kitchen", "Stove, fridge and a table for four"],
+  ["villa_outside_02", "Covered terrace with a dining table", "Terrace", "Where dinner is served"],
+  ["garden_img_03", "Stone path through the garden to the villa", "Garden", "Palms, a stone path, the family dog"],
 ] as const;
+
+const STATEMENT =
+  "A family home on a quiet lagoon in Tangalle. You take the whole upper floor: two bedrooms, two bathrooms, a kitchen and a wide balcony over the water. The family live downstairs and cook when you ask.";
+
+const km = (slug: string) => GUIDES.find((g) => g.slug === slug)?.distanceKm;
 
 export default async function HomePage() {
   const listing = await getListingData();
   const booking = listing.ratings[0];
   const beachMetres = Math.round((PROPERTY.location.nearest_beach_distance_ft * 0.3048) / 50) * 50;
+  const words = STATEMENT.split(" ");
+
+  const DAY = [
+    ["new_photo_2025_11_16_10_46_39_2", "Kayaks under mangrove branches on Tangalle lagoon", "Morning", "Kayak the mangroves", `The lagoon channels are ${km("tangalle-lagoon-kayaking")} km from the gate. The family books the kayak.`, "/guides/tangalle-lagoon-kayaking", "Read the kayak guide"],
+    ["beach_img_01", "Swimmers in the sheltered bay at Goyambokka Beach", "Afternoon", "Swim in a sheltered bay", `The sea is ${beachMetres} m away. Goyambokka Beach, the calm one, is ${km("goyambokka-beach")} km by road.`, "/guides/goyambokka-beach", "Read the beach guide"],
+    ["with_guests_05_dinning", "Guests at the terrace table with grilled fish, prawns and rice", "Evening", "Dinner on the terrace", "Rice and curry and grilled fish from the harbour, cooked by the family when you ask.", "/stays", "See the house"],
+  ] as const;
 
   return (
     <>
@@ -32,185 +46,200 @@ export default async function HomePage() {
         faq={FAQ_ITEMS.map((f) => ({ q: f.question, a: f.answer }))}
       />
 
-      {/* First screen: the place name, then the photograph rises over it. */}
-      <section className="hero">
-        <div className="hero-pin">
-          <h1 className="contents">
-            <span className="hero-row wrap settle">
-              <span>Lake View Villa</span>
-              <span className="sr-only"> Tangalle, </span>
-              <span>on the lagoon</span>
-            </span>
-            <span className="display hero-big" aria-hidden="true">
-              Tangalle
+      {/* First screen: the house at night, the name, one action. */}
+      <section className="hero" data-p="exit">
+        <div className="hero-photo">
+          <Image
+            src="/villa/optimized/villa_img_02.webp"
+            alt="Lake View Villa lit at night, two floors with a long balcony behind palms"
+            fill
+            priority
+            data-keep
+            sizes="100vw"
+          />
+        </div>
+        <div className="wrap hero-copy">
+          <p className="tag">Tangalle · Sri Lanka</p>
+          <h1 className="mt-6">
+            <span>Lake View Villa</span>
+            <span>
+              <em>Tangalle</em>
             </span>
           </h1>
-          <div className="hero-photo">
-            <Image
-              src="/villa/optimized/villa_outside_01.webp"
-              alt="Wooden chairs on the villa balcony, looking through palms to the lagoon"
-              fill
-              priority
-              sizes="100vw"
-            />
-          </div>
-          <p className="hero-end display text-[clamp(1.75rem,4vw,3.5rem)]">
-            Two bedrooms above the water, <em>one family</em> downstairs
+          <p className="lede mt-6">
+            Two bedrooms above a quiet lagoon, {beachMetres} m from the sea. One family hosts you.
           </p>
-          <Link href="#dates" className="btn btn-book hero-cta max-md:hidden">
-            Check dates
-          </Link>
-        </div>
-      </section>
-
-      {/* Across the fold: the dates, and the house in five figures. */}
-      <section className="band pb-[clamp(3rem,7vw,6rem)]">
-        <div className="wrap">
-          <div className="card lift">
-            <EnquiryBar />
-            <ul className="mt-8 grid grid-cols-2 gap-x-6 gap-y-6 border-t border-(--line) pt-8 sm:grid-cols-3 lg:grid-cols-5">
-              {[
-                ["2", "bedrooms, king beds"],
-                ["2", "bathrooms"],
-                [`${beachMetres} m`, "to the sea"],
-                [`${PROPERTY.wifi.speed_mbps}`, "Mbps Wi-Fi"],
-              ].map(([n, t]) => (
-                <li key={t}>
-                  <span className="numeral block text-5xl leading-none text-numeral">{n}</span>
-                  <span className="soft mt-2 block text-sm">{t}</span>
-                </li>
-              ))}
-              <li>
-                <a href={booking.url} target="_blank" rel="noopener noreferrer" className="block">
-                  <span className="numeral block text-5xl leading-none text-numeral">
-                    {booking.score}
-                    <span className="text-2xl">/{booking.scale}</span>
-                  </span>
-                  <span className="link mt-2 inline-block text-sm">
-                    {booking.platform}, {booking.reviews} reviews
-                  </span>
-                </a>
-              </li>
-            </ul>
+          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+            <Link href="#dates" className="btn btn-book max-md:hidden">
+              Check dates
+            </Link>
+            <a href={booking.url} target="_blank" rel="noopener noreferrer" className="link">
+              {booking.score}/{booking.scale} on {booking.platform}, {booking.reviews} reviews
+            </a>
           </div>
-        </div>
-      </section>
-
-      {/* The rooms: the page scroll carries the row sideways. */}
-      <section className="band rail pb-[clamp(3rem,7vw,6rem)]" aria-labelledby="rooms-heading">
-        <div className="rail-pin">
-          <div className="wrap planks items-end pb-10">
-            <div className="col-span-12 lg:col-span-7">
-              <p className="eyebrow">The house</p>
-              <h2 id="rooms-heading" className="mt-4">
-                The whole upper floor <em>is yours</em>
-              </h2>
-            </div>
-            <div className="col-span-12 lg:col-span-5">
-              <p className="soft">
-                A family home on a quiet lagoon. You take the upper floor: two air-conditioned
-                bedrooms, two bathrooms, a kitchen and a wide balcony over the water. The family
-                live downstairs and cook when you ask.
-              </p>
-              <div className="mt-5 flex flex-wrap gap-3">
-                <Link href="/stays" className="btn">See the rooms</Link>
-                <Link href="/gallery" className="btn">Open the gallery</Link>
-              </div>
-            </div>
-          </div>
-          <ul className="rail-track" tabIndex={0} aria-label="Rooms and spaces">
-            {SPACES.map(([name, alt, plate]) => (
-              <li key={name} className="relative overflow-hidden rounded-(--radius)">
-                <Image src={`/villa/optimized/${name}.webp`} alt={alt} fill sizes="(min-width: 1024px) 40vw, 78vw" className="object-cover" />
-                <span className="plate">{plate}</span>
+          <ul className="figures mt-10 max-w-3xl">
+            {[
+              ["2", "Bedrooms, king beds"],
+              ["2", "Bathrooms"],
+              [`${beachMetres} m`, "To the sea"],
+              [`${PROPERTY.wifi.speed_mbps}`, "Mbps Wi-Fi"],
+            ].map(([n, t]) => (
+              <li key={t}>
+                <span className="numeral">{n}</span>
+                <small>{t}</small>
               </li>
             ))}
           </ul>
         </div>
       </section>
 
+      {/* Across the fold: the dates. */}
+      <div className="wrap">
+        <div className="card lift">
+          <EnquiryBar />
+        </div>
+      </div>
+
+      {/* What it is, lit word by word. */}
+      <section className="sec wrap">
+        <p className="eyebrow">The house</p>
+        <p className="words mt-8 max-w-[22ch] sm:max-w-none" data-p style={{ "--n": words.length } as React.CSSProperties}>
+          {words.map((w, i) => (
+            <span key={i} style={{ "--i": i } as React.CSSProperties}>
+              {w}{" "}
+            </span>
+          ))}
+        </p>
+      </section>
+
+      {/* The rooms: numbered panels, one open at a time. */}
+      <section className="wrap pb-[clamp(4.5rem,10vw,9rem)]" aria-labelledby="rooms-heading">
+        <div className="flex flex-wrap items-end justify-between gap-6" data-in>
+          <h2 id="rooms-heading">
+            The upper floor <em>is yours</em>
+          </h2>
+          <div className="flex flex-wrap gap-3">
+            <Link href="/stays" className="btn">See the rooms</Link>
+            <Link href="/gallery" className="btn">Open the gallery</Link>
+          </div>
+        </div>
+        <ul className="panels mt-10" data-in>
+          {SPACES.map(([name, alt, title, text], i) => (
+            <li key={name}>
+              <Image src={`/villa/optimized/${name}.webp`} alt={alt} fill sizes="(min-width: 1024px) 50vw, 78vw" />
+              <Link href="/stays">
+                <span className="numeral" aria-hidden="true">0{i + 1}</span>
+                <span>
+                  <h3>{title}</h3>
+                  <p>{text}</p>
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {/* A day here: the screen holds while three scenes pass. */}
+      <section className="day" data-p aria-label="A day at the villa">
+        <div className="day-pin">
+          {DAY.map(([name, alt, when, title, text, href, cta], i) => (
+            <div key={name} className="day-scene" style={{ "--i": i } as React.CSSProperties}>
+              <Image src={`/villa/optimized/${name}.webp`} alt={alt} fill sizes="100vw" />
+              <div className="wrap">
+                <p className="numeral">0{i + 1} / 03 · {when}</p>
+                <h2 className="mt-4">{title}</h2>
+                <p className="lede mt-5">{text}</p>
+                <Link href={href} className="btn mt-7">{cta}</Link>
+              </div>
+            </div>
+          ))}
+          <span className="day-bar" aria-hidden="true" />
+        </div>
+      </section>
+
       {/* Proof, in guests' own words. */}
       <section className="sec">
-        <div className="wrap">
+        <div className="wrap" data-in>
+          <p className="eyebrow mb-6">Reviews</p>
           <GuestReviews listing={listing} />
           <ListingRatings listing={listing} className="mt-10" />
         </div>
       </section>
 
       {/* Around the villa. */}
-      <section className="wrap planks pb-[clamp(4.5rem,10vw,9rem)]">
-        <div className="col-span-12 lg:col-span-5">
-          <div className="lg:sticky lg:top-24">
-            <p className="eyebrow">Nearby</p>
-            <h2 className="mt-4">
-              Beaches, turtles, <em>temples</em>
-            </h2>
-            <p className="lede soft mt-6">
-              Distances are by road from our gate. The family can book a driver, a kayak or a safari
-              jeep for any of these.
-            </p>
-            <Photo
-              name="new_photo_2025_11_16_10_46_39_2"
-              alt="Kayaks under mangrove branches on Tangalle lagoon"
-              sizes="(min-width: 1024px) 40vw, 100vw"
-              className="mt-8 aspect-[4/3]"
-            />
+      <section className="band sec">
+        <div className="wrap planks">
+          <div className="col-span-12 lg:col-span-5">
+            <div className="lg:sticky lg:top-28">
+              <p className="eyebrow">Nearby</p>
+              <h2 className="mt-6">
+                Beaches, turtles, <em>temples</em>
+              </h2>
+              <p className="lede soft mt-6">
+                Distances are by road from our gate. The family can book a driver, a kayak or a
+                safari jeep for any of these.
+              </p>
+              <Link href="/guides" className="btn mt-8">Read all twelve guides</Link>
+            </div>
           </div>
-        </div>
-        <div className="col-span-12 lg:col-span-6 lg:col-start-7">
-          <Nearby limit={8} />
-          <Link href="/guides" className="btn mt-8">Read all twelve guides</Link>
+          <div className="col-span-12 lg:col-span-6 lg:col-start-7">
+            <Nearby limit={8} />
+          </div>
         </div>
       </section>
 
-      {/* The hosts: a statement that inks itself in as it is read. */}
-      <section className="band sec">
-        <div className="wrap planks items-center">
-          <div className="col-span-12 lg:col-span-6">
-            <p className="eyebrow">The family</p>
-            <p className="display mt-6 text-[clamp(1.75rem,3.6vw,3.25rem)] leading-[1.12]">
-              <span className="ink-fill">
-                You are met by the people who built the house. Rice and curry, grilled fish from the
-                harbour and fruit from the garden come to your table when you ask, and you pay in
-                cash when you leave.
-              </span>
-            </p>
-            <Link href="/visit" className="btn mt-10">Find the villa</Link>
-          </div>
-          <Photo
-            name="with_guests_01"
-            alt="The host family with two guests and the family dog in the garden"
-            sizes="(min-width: 1024px) 42vw, 100vw"
-            className="col-span-12 aspect-[4/5] lg:col-span-5 lg:col-start-8"
-          />
+      {/* The hosts. */}
+      <section className="sec wrap planks items-center">
+        <Photo
+          name="with_guests_01"
+          alt="The host family with two guests and the family dog in the garden"
+          sizes="(min-width: 1024px) 50vw, 100vw"
+          className="col-span-12 aspect-[4/3] lg:col-span-6"
+        />
+        <div className="col-span-12 lg:col-span-5 lg:col-start-8" data-in>
+          <p className="eyebrow">The family</p>
+          <h2 className="mt-6 text-[clamp(1.75rem,3.6vw,3.25rem)]">
+            Met by the people who <em>built the house</em>
+          </h2>
+          <p className="lede soft mt-6">
+            Rice and curry, grilled fish from the harbour and fruit from the garden come to your
+            table when you ask. You pay in cash when you leave.
+          </p>
+          <Link href="/visit" className="btn mt-8">Find the villa</Link>
         </div>
       </section>
 
       {/* Questions. */}
-      <section className="sec wrap planks">
-        <div className="col-span-12 lg:col-span-4">
-          <p className="eyebrow">Questions</p>
-          <h2 className="mt-4">
-            Before <em>you ask</em>
-          </h2>
-        </div>
-        <div className="col-span-12 lg:col-span-7 lg:col-start-6">
-          <FaqList items={FAQ_ITEMS.slice(0, 6)} />
-          <Link href="/faq" className="btn mt-8">Read every answer</Link>
+      <section className="band sec">
+        <div className="wrap planks">
+          <div className="col-span-12 lg:col-span-4">
+            <p className="eyebrow">Questions</p>
+            <h2 className="mt-6">
+              Before <em>you ask</em>
+            </h2>
+            <Link href="/faq" className="btn mt-8">Read every answer</Link>
+          </div>
+          <div className="col-span-12 lg:col-span-7 lg:col-start-6">
+            <FaqList items={FAQ_ITEMS.slice(0, 6)} />
+          </div>
         </div>
       </section>
 
-      {/* Close: the address slides past, and the dates once more. */}
-      <section className="band sec overflow-clip">
-        <p className="display slide-x text-[clamp(3.5rem,10vw,10rem)] leading-none whitespace-nowrap" aria-hidden="true">
-          Kadurupokuna South, <em>Tangalle</em>
+      {/* Close: the place name passes behind, and the dates once more. */}
+      <section className="sec overflow-clip" data-p>
+        <p className="display ghost" aria-hidden="true">
+          Tangalle · Sri Lanka
         </p>
-        <div className="wrap mt-12">
-          <p className="lede">
+        <div className="wrap relative -mt-[clamp(1.5rem,6vw,6rem)]">
+          <h2>
+            Ask for <em>your dates</em>
+          </h2>
+          <p className="lede soft mt-6">
             Kadurupokuna South,{" "}
             <a className="link" href={GOOGLE_LISTING_URL} target="_blank" rel="noopener noreferrer">
               Tangalle, on Google Maps
             </a>
+            . The family answers on WhatsApp.
           </p>
           <div className="card mt-8 max-w-5xl">
             <EnquiryBar id="dates-close" />

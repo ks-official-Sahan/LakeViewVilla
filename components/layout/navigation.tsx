@@ -23,7 +23,7 @@ export function Navigation() {
       key={n.href}
       href={n.href}
       aria-current={path.startsWith(n.href) ? "page" : undefined}
-      className="link bg-size-[0%_1.5px] py-1 font-semibold hover:bg-size-[100%_1.5px] aria-[current]:bg-size-[100%_1.5px]"
+      className="rounded-full px-4 py-2 text-[0.9375rem] font-medium transition-colors hover:bg-ivory/10 aria-[current]:text-gold"
     >
       {n.label}
     </Link>
@@ -33,17 +33,20 @@ export function Navigation() {
     <>
       <a
         href="#content"
-        className="btn sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:bg-paper focus:text-inkwell"
+        className="btn sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:bg-gold focus:text-night"
       >
         Skip to content
       </a>
-      <header className="sticky top-0 z-40 bg-(--ground)">
-        <div className="wrap flex min-h-16 items-center justify-between gap-6">
-          <Link href="/" className="display text-[1.25rem] leading-none whitespace-nowrap sm:text-[1.6rem]" aria-label="Lake View Villa Tangalle, home">
+      <header className="sticky top-0 z-40 h-(--head) bg-linear-to-b from-night/95 via-night/70 to-transparent">
+        <div className="wrap flex h-full items-center justify-between gap-4">
+          <Link href="/" className="display text-[1.05rem] leading-none whitespace-nowrap sm:text-[1.25rem]" aria-label="Lake View Villa Tangalle, home">
             Lake View Villa
-            <em className="ml-2">Tangalle</em>
+            <em className="mt-1 block text-[0.6em] font-bold tracking-[0.32em]">Tangalle</em>
           </Link>
-          <nav aria-label="Primary" className="hidden items-center gap-7 lg:flex">
+          <nav
+            aria-label="Primary"
+            className="hidden items-center rounded-full border border-(--line) bg-night/60 p-1 backdrop-blur-xl lg:flex"
+          >
             {links}
           </nav>
           <div className="flex items-center gap-3">
@@ -51,12 +54,12 @@ export function Navigation() {
               Check dates
             </Link>
             <details className="relative lg:hidden">
-              <summary className="btn" aria-label="Menu">
+              <summary className="btn bg-night/60 backdrop-blur-xl" aria-label="Menu">
                 Menu
               </summary>
               <nav
                 aria-label="Primary"
-                className="absolute right-0 mt-2 flex w-56 flex-col gap-3 card p-5 shadow-[0_18px_40px_-16px_rgb(31_42_36/0.5)]"
+                className="card absolute right-0 mt-2 flex w-56 flex-col gap-1 bg-raise p-3"
               >
                 {links}
               </nav>
@@ -65,7 +68,7 @@ export function Navigation() {
         </div>
       </header>
       {/* Phones: the booking action stays under the thumb. */}
-      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-(--line) bg-(--ground) p-3 md:hidden">
+      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-(--line) bg-night/85 p-3 backdrop-blur-xl md:hidden">
         <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className="btn btn-book w-full">
           Check dates on WhatsApp
         </a>
