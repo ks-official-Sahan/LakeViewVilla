@@ -1,5 +1,5 @@
 // Tell IndexNow search engines (Bing, Yandex, Seznam, Naver) which URLs changed.
-// Run after a production deploy:  node scripts/indexnow.mjs
+// Runs automatically after each production deploy (.github/workflows/indexnow.yml).
 // The key is public by design: it must match public/<key>.txt on the live site.
 const HOST = "lakeviewtangalle.com";
 const KEY = "a9c015a2597948a6a9c161135d6aa179";
