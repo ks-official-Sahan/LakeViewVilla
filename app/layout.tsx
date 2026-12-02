@@ -1,6 +1,6 @@
 import type React from "react";
 import type { Metadata, Viewport } from "next";
-import { Anybody, Big_Shoulders_Stencil, Hanken_Grotesk } from "next/font/google";
+import { Playfair, Hanken_Grotesk } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { Suspense } from "react";
 import "./globals.css";
@@ -27,18 +27,13 @@ if (
   throw new Error("NEXT_PUBLIC_WHATSAPP is required for production builds");
 }
 
-const hull = Anybody({
+// Optical size is automatic: the larger the type, the finer its hairlines.
+const display = Playfair({
   subsets: ["latin"],
+  style: ["normal", "italic"],
   display: "swap",
-  variable: "--font-hull",
-  axes: ["wdth"],
-});
-
-const numeral = Big_Shoulders_Stencil({
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-numeral",
-  weight: "700",
+  variable: "--font-display-face",
+  axes: ["opsz", "wdth"],
 });
 
 const body = Hanken_Grotesk({
@@ -124,8 +119,8 @@ export const viewport: Viewport = {
   initialScale: 1,
   maximumScale: 5,
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#0b5c6e" },
-    { media: "(prefers-color-scheme: dark)", color: "#06323c" },
+    { media: "(prefers-color-scheme: light)", color: "#f3ead9" },
+    { media: "(prefers-color-scheme: dark)", color: "#111c17" },
   ],
 };
 
@@ -138,7 +133,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${hull.variable} ${numeral.variable} ${body.variable}`}
+      className={`${display.variable} ${body.variable}`}
     >
       <head>
 

@@ -1,25 +1,21 @@
-/* Harbour Paint: the colours of Tangalle's fishing boats. See DESIGN.md. */
+/* Lagoon at first light: warm sand, mangrove green, fired clay. See DESIGN.md.
+   Motion is CSS scroll-driven animation only; without support the page is still. */
 @import "tailwindcss";
 
 @theme {
-  /* One ramp of hull blue carries tone in both themes. */
-  --color-hull-950: #04252d;
-  --color-hull-900: #06323c;
-  --color-hull-800: #08424f;
-  --color-hull: #0b5c6e;
-  --color-hull-500: #2f7f90;
-  --color-hull-300: #9cc3cc;
-  --color-hull-100: #dcebee;
-  --color-salt: #f2f4f1;
-  --color-pitch: #14201f;
-  /* Red does one job: the booking action. */
-  --color-keel: #c8321f;
-  --color-keel-deep: #a52616;
-  --color-numeral: #f2b705;
+  --color-sand: #f3ead9;
+  --color-paper: #fbf6ec;
+  --color-mangrove: #1b3a30;
+  --color-mangrove-deep: #12261f;
+  --color-night: #111c17;
+  --color-inkwell: #1f2a24;
+  /* Clay does one job: the booking action. */
+  --color-clay: #b24a26;
+  --color-clay-deep: #8f3819;
+  --color-brass: #e2b560;
 
   --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-hull), var(--font-body), sans-serif;
-  --font-stencil: var(--font-numeral), var(--font-body), sans-serif;
+  --font-display: var(--font-display-face), "Didot", "Bodoni MT", Georgia, serif;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 
@@ -28,32 +24,43 @@
   --color-foreground: var(--ink);
   --color-border: var(--line);
   --color-muted-foreground: var(--ink-soft);
-  --color-primary: var(--color-keel);
+  --color-primary: var(--color-clay);
   --color-primary-foreground: #fff;
+}
+
+/* inline, so the utility reads --accent where it is used: clay on sand, brass on mangrove. */
+@theme inline {
+  --color-numeral: var(--accent);
 }
 
 :root {
   color-scheme: light dark;
-  --ground: var(--color-hull);
-  --ink: var(--color-salt);
-  --ink-soft: #c5dde2;
-  --line: rgb(242 244 241 / 0.24);
-  --band: var(--color-salt);
-  --band-ink: var(--color-pitch);
-  --band-soft: #47605f;
-  --band-line: rgb(20 32 31 / 0.16);
+  --ground: var(--color-sand);
+  --ink: var(--color-inkwell);
+  --ink-soft: #55635a;
+  --line: rgb(31 42 36 / 0.18);
+  --accent: var(--color-clay);
+  --card: var(--color-paper);
+  --band: var(--color-mangrove);
+  --band-ink: var(--color-sand);
+  --band-soft: #b9c9bd;
+  --band-line: rgb(243 234 217 / 0.22);
   --plank: clamp(1rem, 2vw, 1.5rem);
+  --head: 4rem; /* sticky header */
+  --bar: 0px; /* phone booking bar */
+  --radius: 22px;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --ground: var(--color-hull-900);
-    --ink: #e3e9e6; /* not pure white */
-    --ink-soft: #a9c6cc;
-    --band: var(--color-hull-950);
-    --band-ink: #e3e9e6;
-    --band-soft: #a9c6cc;
-    --band-line: rgb(242 244 241 / 0.16);
+    --ground: var(--color-night);
+    --ink: #ebe3d3; /* not pure white */
+    --ink-soft: #a9b5ab;
+    --line: rgb(235 227 211 / 0.18);
+    --accent: var(--color-brass);
+    --card: #1a2a23;
+    --band: #0b1410;
+    --band-ink: #ebe3d3;
   }
   img:not([data-keep]) {
     filter: brightness(0.86);
@@ -64,6 +71,7 @@
 html {
   -webkit-text-size-adjust: 100%;
   scroll-padding-top: 5rem;
+  scrollbar-color: var(--ink-soft) transparent;
 }
 
 body {
@@ -75,18 +83,14 @@ body {
 }
 
 ::selection {
-  background: var(--color-numeral);
-  color: var(--color-pitch);
+  background: var(--color-brass);
+  color: var(--color-inkwell);
 }
 
 :focus-visible {
-  outline: 3px solid var(--color-numeral);
+  outline: 3px solid var(--accent);
   outline-offset: 3px;
   border-radius: 4px;
-}
-
-html {
-  scrollbar-color: var(--color-hull-500) var(--color-hull-900);
 }
 
 /* ------------------------------ layout ------------------------------ */
@@ -95,7 +99,6 @@ html {
   margin-inline: auto;
 }
 
-/* Whole-plank grid: children span whole columns only. */
 .planks {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -103,53 +106,83 @@ html {
 }
 
 .sec {
-  padding-block: clamp(4rem, 9vw, 8rem);
+  padding-block: clamp(4.5rem, 10vw, 9rem);
 }
 
-/* The salt-white gunwale band. */
+/* Surfaces re-point the ink, so everything inside follows. */
 .band {
   background: var(--band);
   color: var(--band-ink);
   --ink: var(--band-ink);
   --ink-soft: var(--band-soft);
   --line: var(--band-line);
+  --accent: var(--color-brass);
+}
+
+.card {
+  background: var(--card);
+  color: var(--ink);
+  border-radius: var(--radius);
+  padding: clamp(1.25rem, 3vw, 2.25rem);
+}
+
+/* Light theme only: a paper card on the dark band takes dark ink again. */
+@media (prefers-color-scheme: light) {
+  .band .card {
+    --ink: var(--color-inkwell);
+    --ink-soft: #55635a;
+    --line: rgb(31 42 36 / 0.18);
+    --accent: var(--color-clay);
+  }
 }
 
 /* ------------------------------- type ------------------------------- */
-.hull-name,
+.display,
 h1,
 h2 {
   font-family: var(--font-display);
-  font-stretch: 135%;
-  font-weight: 800;
-  text-transform: uppercase;
-  line-height: 0.98;
-  letter-spacing: -0.01em;
+  font-stretch: 87.5%;
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
   text-wrap: balance;
 }
 
 h1 {
-  font-size: clamp(1.75rem, 6.4vw, 5.75rem);
+  font-size: clamp(2.5rem, 7vw, 6.5rem);
 }
 
 h2 {
-  font-size: clamp(1.75rem, 4vw, 3.5rem);
+  font-size: clamp(2.25rem, 5vw, 4.5rem);
+}
+
+h1 em,
+h2 em,
+.display em {
+  font-stretch: 100%;
+  color: var(--accent);
 }
 
 h3 {
   font-family: var(--font-display);
-  font-stretch: 120%;
-  font-weight: 700;
-  font-size: 1.25rem;
+  font-size: 1.5rem;
   line-height: 1.2;
 }
 
 .numeral {
-  font-family: var(--font-stencil);
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0.02em;
+  font-family: var(--font-display);
+  font-stretch: 87.5%;
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+/* Small capitals over a section: one word, never a sentence. */
+.eyebrow {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
+  color: var(--ink-soft);
 }
 
 .lede {
@@ -170,7 +203,6 @@ h3 {
   color: var(--ink-soft);
 }
 
-/* Links in running text: the underline draws on hover. */
 .link {
   background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
   padding-bottom: 2px;
@@ -186,11 +218,11 @@ h3 {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
+  gap: 0.75rem;
   min-height: 48px;
   padding: 0 24px;
   border-radius: 999px;
-  border: 2px solid currentColor;
+  border: 1.5px solid currentColor;
   font-size: 17px;
   font-weight: 600;
   line-height: 1;
@@ -211,21 +243,46 @@ h3 {
   color: var(--band);
 }
 
+.card .btn:hover {
+  color: var(--card);
+}
+
 .btn:active {
   transform: translateY(2px) scale(0.98);
 }
 
-.btn-book {
-  background: var(--color-keel);
-  border-color: var(--color-keel);
+.btn-book,
+.card .btn-book {
+  background: var(--color-clay);
+  border-color: var(--color-clay);
   color: #fff;
-  box-shadow: 0 6px 14px -6px rgb(20 32 31 / 0.55);
+  padding-right: 8px;
+  box-shadow: 0 10px 22px -12px rgb(31 42 36 / 0.7);
+}
+
+/* The arrow chip turns to point onward on hover. */
+.btn-book::after {
+  content: "";
+  width: 34px;
+  height: 34px;
+  flex: none;
+  border-radius: 50%;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b24a26' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17 17 7M9 7h8v8'/%3E%3C/svg%3E")
+      center / 16px no-repeat,
+    #fff;
+  transition: rotate 0.35s var(--ease-out-expo);
+}
+
+.btn-book:hover::after {
+  rotate: 45deg;
 }
 
 .btn-book:hover,
-.band .btn-book:hover {
-  background: var(--color-keel-deep);
-  border-color: var(--color-keel-deep);
+.band .btn-book:hover,
+.card .btn-book:hover {
+  background: var(--color-clay-deep);
+  border-color: var(--color-clay-deep);
   color: #fff;
 }
 
@@ -233,8 +290,8 @@ h3 {
 .photo {
   position: relative;
   overflow: hidden;
-  border-radius: 6px;
-  background: var(--color-hull-800);
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--ink) 12%, transparent);
 }
 
 .photo img {
@@ -250,20 +307,16 @@ a:hover > .photo img,
   transform: scale(1.03);
 }
 
-/* A name painted on the hull: sits on the photograph, never under it. */
 .plate {
   position: absolute;
   left: 0.75rem;
   bottom: 0.75rem;
-  padding: 0.35rem 0.7rem;
-  border-radius: 4px;
-  background: var(--color-salt);
-  color: var(--color-pitch);
-  font-family: var(--font-stencil);
-  font-weight: 700;
-  font-size: 0.95rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  background: var(--color-paper);
+  color: var(--color-inkwell);
+  font-size: 0.875rem;
+  font-weight: 600;
 }
 
 /* ------------------------------ fields ------------------------------ */
@@ -285,8 +338,8 @@ a:hover > .photo img,
   min-height: 48px;
   width: 100%;
   padding: 0 0.875rem;
-  border: 2px solid var(--band-line);
-  border-radius: 8px;
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
   background: transparent;
   color: inherit;
   font: inherit;
@@ -296,17 +349,16 @@ a:hover > .photo img,
 
 .field input:hover,
 .field select:hover {
-  border-color: var(--color-hull-500);
+  border-color: var(--ink-soft);
 }
 
 .field input:focus-visible,
 .field select:focus-visible {
   outline: none;
-  border-color: var(--color-hull);
-  box-shadow: 0 0 0 3px var(--color-numeral);
+  border-color: var(--ink);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 45%, transparent);
 }
 
-/* Rows of a registration list: distance, name, detail. */
 .rows > * {
   border-top: 1px solid var(--line);
 }
@@ -332,38 +384,279 @@ details[open] .chev {
   transform: rotate(45deg);
 }
 
-/* ------------------------------ motion ------------------------------ */
-/* The one authored moment: hero photographs slide off the beach once. */
-@keyframes launch {
-  from {
-    clip-path: inset(0 100% 0 0);
-  }
-  to {
-    clip-path: inset(0 0 0 0);
-  }
+/* ------------------------------- hero ------------------------------- */
+/* The place name set large; the photograph rises over it as you scroll. */
+.hero-pin {
+  position: relative;
+  height: calc(100svh - var(--head) - var(--bar));
+  min-height: 30rem;
+  overflow: clip;
+  --hs: 0.82; /* the photograph's size before it grows */
 }
 
+.hero-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: clamp(0.5rem, 2svh, 1.5rem);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.25rem, 2.6vw, 2.5rem);
+  line-height: 1.1;
+}
+
+.hero-big {
+  position: absolute;
+  inset-inline: 0;
+  bottom: calc(var(--hs) * 100% - 0.2em);
+  font-size: min(18.5vw, 30svh);
+  line-height: 0.8;
+  letter-spacing: -0.03em;
+  text-align: center;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.hero-photo {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  transform-origin: 50% 100%;
+  transform: scale(var(--hs));
+  border-radius: calc(var(--radius) / var(--hs)) calc(var(--radius) / var(--hs)) 0 0;
+  will-change: transform;
+}
+
+.hero-photo img {
+  object-fit: cover;
+}
+
+.hero-cta {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(1rem, 4svh, 2.5rem);
+  translate: -50% 0;
+}
+
+.hero-end {
+  display: none;
+}
+
+/* The card that sits across the fold. */
+.lift {
+  position: relative;
+  z-index: 2;
+  margin-top: clamp(-5rem, -7vw, -2.5rem);
+}
+
+/* ------------------------------- rail ------------------------------- */
+/* Rooms in a row. Swiped on phones; on wide screens the page scroll moves it. */
+.rail-track {
+  display: flex;
+  gap: var(--plank);
+  padding-inline: max(clamp(1rem, 4vw, 3rem), calc((100vw - 84rem) / 2));
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.rail-track > * {
+  flex: none;
+  width: min(78vw, 34rem);
+  aspect-ratio: 4 / 3;
+  scroll-snap-align: center;
+}
+
+/* ------------------------------ motion ------------------------------ */
 @keyframes settle {
   from {
     transform: translateY(0.6em);
     opacity: 0;
   }
-  to {
-    transform: none;
-    opacity: 1;
+}
+
+@keyframes grow {
+  from {
+    transform: scale(var(--hs));
+    opacity: 0;
   }
 }
 
-.launch {
-  animation: launch 0.9s var(--ease-out-expo) both;
-}
-
-.launch-2 {
-  animation: launch 0.9s 0.12s var(--ease-out-expo) both;
-}
-
 .settle {
-  animation: settle 0.6s 0.1s var(--ease-out-expo) both;
+  animation: settle 0.7s 0.1s var(--ease-out-expo) both;
+}
+
+.hero-photo {
+  animation: grow 1s var(--ease-out-expo) backwards;
+}
+
+@keyframes hero-rise {
+  to {
+    transform: none;
+    border-radius: 0;
+  }
+}
+
+@keyframes hero-sink {
+  to {
+    translate: 0 18%;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    translate: 0 1rem;
+  }
+}
+
+@keyframes rail {
+  to {
+    transform: translateX(calc(-100% + 100vw));
+  }
+}
+
+@keyframes drift {
+  from {
+    translate: 0 -5%;
+  }
+  to {
+    translate: 0 5%;
+  }
+}
+
+@keyframes unveil {
+  from {
+    clip-path: inset(10% 7% round var(--radius));
+  }
+  to {
+    clip-path: inset(0 round var(--radius));
+  }
+}
+
+@keyframes ink-fill {
+  to {
+    background-position-x: 0;
+  }
+}
+
+@keyframes slide-x {
+  from {
+    translate: 6% 0;
+  }
+  to {
+    translate: -42% 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    /* Hero: one extra screen of scroll while the photograph fills the frame. */
+    .hero {
+      height: calc(190svh - var(--head) - var(--bar));
+    }
+
+    .hero-pin {
+      position: sticky;
+      top: var(--head);
+    }
+
+    .hero-photo {
+      animation: hero-rise linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 90svh;
+    }
+
+    .hero-big {
+      animation: hero-sink linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 90svh;
+    }
+
+    .hero-end {
+      display: block;
+      position: absolute;
+      inset: auto 0 0;
+      padding: 9rem clamp(1rem, 4vw, 3rem) clamp(6.5rem, 16svh, 9rem);
+      background: linear-gradient(to top, rgb(17 28 23 / 0.86) 35%, transparent);
+      color: var(--color-sand);
+      --accent: var(--color-brass);
+      text-align: center;
+      animation: fade-in linear both;
+      animation-timeline: scroll(root);
+      animation-range: 62svh 90svh;
+    }
+
+    /* Photographs open as they enter and drift inside their frames. */
+    div.photo:not(.hero-photo) {
+      animation: unveil linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 32%;
+    }
+
+    div.photo:not(.hero-photo) > img {
+      scale: 1.12;
+      animation: drift linear both;
+      animation-timeline: view();
+    }
+
+    /* A statement that inks itself in, line by line. */
+    .ink-fill {
+      background: linear-gradient(to right, var(--ink) 50%, color-mix(in srgb, var(--ink) 24%, transparent) 50%) 100% 0 / 200% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: ink-fill linear both;
+      animation-timeline: view();
+      animation-range: entry 30% cover 58%;
+    }
+
+    .slide-x {
+      animation: slide-x linear both;
+      animation-timeline: view();
+    }
+  }
+
+  /* Wide screens: the section pins and the page scroll carries the rail sideways. */
+  @supports (animation-timeline: view()) {
+    @media (min-width: 64rem) and (min-height: 40rem) {
+      .rail {
+        height: 270svh;
+        view-timeline: --rail block;
+        view-timeline-inset: var(--head) 0;
+      }
+
+      .rail-pin {
+        position: sticky;
+        top: var(--head);
+        height: calc(100svh - var(--head));
+        overflow: clip;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      .rail-track {
+        width: max-content;
+        overflow: visible;
+        animation: rail linear both;
+        animation-timeline: --rail;
+        animation-range: contain 0% contain 100%;
+      }
+
+      .rail-track > * {
+        width: auto;
+        height: min(50svh, 30rem);
+      }
+    }
+  }
+}
+
+@media (forced-colors: active) {
+  .ink-fill {
+    background: none;
+    color: CanvasText;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -376,10 +669,20 @@ details[open] .chev {
   }
 }
 
+@media (min-width: 48rem) {
+  .hero-pin {
+    --hs: 0.6;
+  }
+}
+
 /* Room for the fixed booking bar on phones. */
 @media (max-width: 47.99rem) {
+  :root {
+    --bar: 72px;
+  }
+
   body {
-    padding-bottom: 72px;
+    padding-bottom: var(--bar);
   }
 }
 }

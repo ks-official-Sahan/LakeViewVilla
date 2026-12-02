@@ -15,7 +15,7 @@ export function Footer() {
     <footer className="border-t border-(--line)">
       <div className="wrap planks py-16">
         <div className="col-span-12 md:col-span-5">
-          <p className="hull-name text-3xl">Lake View Villa</p>
+          <p className="display text-4xl">Lake View Villa</p>
           <p className="numeral mt-1 text-xl text-numeral">Tangalle · Sri Lanka</p>
           <address className="soft mt-6 not-italic">
             Julgahawalagoda, Kadurupokuna South

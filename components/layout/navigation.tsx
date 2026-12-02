@@ -23,7 +23,7 @@ export function Navigation() {
       key={n.href}
       href={n.href}
       aria-current={path.startsWith(n.href) ? "page" : undefined}
-      className="link aria-[current]:bg-size-[100%_3px] py-1 font-semibold"
+      className="link bg-size-[0%_1.5px] py-1 font-semibold hover:bg-size-[100%_1.5px] aria-[current]:bg-size-[100%_1.5px]"
     >
       {n.label}
     </Link>
@@ -33,15 +33,15 @@ export function Navigation() {
     <>
       <a
         href="#content"
-        className="btn sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:bg-salt focus:text-pitch"
+        className="btn sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:bg-paper focus:text-inkwell"
       >
         Skip to content
       </a>
-      <header className="sticky top-0 z-40 border-b border-(--line) bg-(--ground)">
+      <header className="sticky top-0 z-40 bg-(--ground)">
         <div className="wrap flex min-h-16 items-center justify-between gap-6">
-          <Link href="/" className="hull-name text-[1.2rem] leading-none" aria-label="Lake View Villa Tangalle, home">
+          <Link href="/" className="display text-[1.25rem] leading-none whitespace-nowrap sm:text-[1.6rem]" aria-label="Lake View Villa Tangalle, home">
             Lake View Villa
-            <span className="numeral ml-2 text-numeral">Tangalle</span>
+            <em className="ml-2">Tangalle</em>
           </Link>
           <nav aria-label="Primary" className="hidden items-center gap-7 lg:flex">
             {links}
@@ -56,7 +56,7 @@ export function Navigation() {
               </summary>
               <nav
                 aria-label="Primary"
-                className="absolute right-0 mt-2 flex w-56 flex-col gap-3 rounded-lg bg-salt p-5 text-pitch shadow-[0_12px_28px_-10px_rgb(4_37_45/0.6)]"
+                className="absolute right-0 mt-2 flex w-56 flex-col gap-3 card p-5 shadow-[0_18px_40px_-16px_rgb(31_42_36/0.5)]"
               >
                 {links}
               </nav>

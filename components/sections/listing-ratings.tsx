@@ -1,5 +1,5 @@
 // Listing ratings and guest review quotes. No hooks, so both render on the
-// server. Colours come from the surrounding ground (hull or band).
+// server. Colours come from the surrounding surface.
 import { RATINGS_AS_OF, formatScore } from "@/data/ratings";
 import type { ListingData } from "@/lib/google-reviews";
 
@@ -43,7 +43,9 @@ export function GuestReviews({
   if (!listing.reviews.length) return null;
   return (
     <section aria-labelledby="guest-reviews-heading" className={className}>
-      <h2 id="guest-reviews-heading">What guests wrote</h2>
+      <h2 id="guest-reviews-heading">
+        What guests <em>wrote</em>
+      </h2>
       {/* A scroll-snap row: swipe, drag the scrollbar or use the arrow keys. No script. */}
       <ul
         tabIndex={0}
@@ -53,10 +55,10 @@ export function GuestReviews({
         {listing.reviews.map((v) => (
           <li
             key={`${v.platform}-${v.author}`}
-            className="w-[86%] shrink-0 snap-start border-t-2 border-(--ink) pt-5 sm:w-[46%] lg:w-[31%]"
+            className="card w-[86%] shrink-0 snap-start sm:w-[46%] lg:w-[31%]"
           >
             <figure className="flex h-full flex-col">
-              <blockquote className="grow">“{v.text}”</blockquote>
+              <blockquote className="grow text-lg">“{v.text}”</blockquote>
               <figcaption className="mt-5 text-sm">
                 <span className="font-bold">{v.author}</span>
                 {v.from && <span>, {v.from}</span>}
