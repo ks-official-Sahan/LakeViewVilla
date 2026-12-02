@@ -2,7 +2,6 @@
 
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
-import Lenis from "lenis";
 
 const clamp = (n: number) => Math.min(1, Math.max(0, n));
 
@@ -16,8 +15,18 @@ export function Scroll() {
 
   useEffect(() => {
     if (!document.documentElement.classList.contains("motion")) return;
-    const lenis = new Lenis({ autoRaf: true, anchors: true });
-    return () => lenis.destroy();
+    // Smooth wheel scrolling is for mice and trackpads; touch screens already scroll smoothly.
+    // Loaded after the page is ready, so it never competes with the first paint.
+    if (!matchMedia("(pointer: fine)").matches) return;
+    let lenis: { destroy(): void } | undefined;
+    let gone = false;
+    import("lenis").then(({ default: Lenis }) => {
+      if (!gone) lenis = new Lenis({ autoRaf: true, anchors: true });
+    });
+    return () => {
+      gone = true;
+      lenis?.destroy();
+    };
   }, []);
 
   useEffect(() => {
@@ -33,8 +42,9 @@ export function Scroll() {
       { rootMargin: "0px 0px -8% 0px" }
     );
     // Only what starts below the screen is hidden, so the first screen never flashes.
-    for (const el of document.querySelectorAll(RISE)) {
-      if (el.getBoundingClientRect().top < innerHeight) continue;
+    // Measure all, then mark all: mixing the two makes the browser lay the page out once per element.
+    const below = [...document.querySelectorAll(RISE)].filter((el) => el.getBoundingClientRect().top >= innerHeight);
+    for (const el of below) {
       el.classList.add("rise");
       seen.observe(el);
     }

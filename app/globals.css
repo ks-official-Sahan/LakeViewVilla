@@ -40,6 +40,7 @@
   --ink-soft: #565b58;
   --accent: #7a5c22; /* gold deep enough to read as text on ivory */
   --dim: 1;
+  --unlit: 0.62;
   --plank: clamp(1rem, 2vw, 1.5rem);
   --head: 4.5rem; /* sticky header */
   --bar: 0px; /* phone booking bar */
@@ -59,6 +60,7 @@
   --ink: var(--color-ivory); /* not pure white */
   --ink-soft: var(--color-ash);
   --accent: var(--color-gold);
+  --unlit: 0.42;
   --dim: 0.9; /* bright photographs blaze on a dark page */
 }
 
@@ -770,7 +772,8 @@
 
   /* Each word lights as the paragraph crosses the middle of the screen. */
   .motion .words > span {
-    opacity: clamp(0.16, calc((var(--p) - 0.22) * 3 * var(--n) - var(--i)), 1);
+    /* The unlit floor keeps 3:1 contrast for large text in both themes. */
+    opacity: clamp(var(--unlit), calc((var(--p) - 0.22) * 3 * var(--n) - var(--i)), 1);
   }
 
   .motion .day {

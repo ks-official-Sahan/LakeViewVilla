@@ -5,8 +5,28 @@ const withBundleAnalyzer = bundleAnalyzer({
   enabled: process.env.ANALYZE === "true",
 });
 
-// Sent with every response. No Content-Security-Policy yet: one that allows the
-// analytics in use (GTM, Clarity, Vercel) has to be written and tested first.
+const dev = process.env.NODE_ENV !== "production";
+
+// Content-Security-Policy. Pages are static, so inline scripts cannot carry a nonce and
+// 'unsafe-inline' stays; the policy still blocks unknown script hosts, plugins, framing
+// and form posts elsewhere. A new analytics tag in GTM needs its host added here.
+const CSP = [
+  "default-src 'self'",
+  "base-uri 'self'",
+  "object-src 'none'",
+  "frame-ancestors 'self'",
+  "form-action 'self'",
+  "img-src 'self' data: blob: https:",
+  "font-src 'self' data:",
+  "style-src 'self' 'unsafe-inline'",
+  "media-src 'self' blob: https://lakeviewtangalle.com",
+  "worker-src 'self' blob:",
+  `script-src 'self' 'unsafe-inline'${dev ? " 'unsafe-eval'" : ""} https://*.googletagmanager.com https://*.google-analytics.com https://*.clarity.ms https://connect.facebook.net https://va.vercel-scripts.com https://googleads.g.doubleclick.net https://www.googleadservices.com`,
+  `connect-src 'self'${dev ? " ws:" : ""} https://*.googletagmanager.com https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://*.clarity.ms https://c.bing.com https://*.doubleclick.net https://www.google.com https://www.facebook.com https://vitals.vercel-insights.com`,
+  "frame-src https://www.google.com https://www.googletagmanager.com https://td.doubleclick.net https://www.facebook.com",
+].join("; ");
+
+// Sent with every response.
 const securityHeaders = [
   { key: "Strict-Transport-Security", value: "max-age=63072000" },
   { key: "X-Content-Type-Options", value: "nosniff" },
@@ -14,6 +34,7 @@ const securityHeaders = [
   { key: "X-Frame-Options", value: "SAMEORIGIN" },
   { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), fullscreen=(self)" },
   { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
+  { key: "Content-Security-Policy", value: CSP },
 ];
 
 const nextConfig = {

@@ -2,7 +2,6 @@ import type React from "react";
 import type { Metadata, Viewport } from "next";
 import { Montserrat, Inter } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
-import { Suspense } from "react";
 import "./globals.css";
 
 import { Navigation } from "@/components/layout/navigation";
@@ -178,7 +177,7 @@ export default function RootLayout({
         ) : null}
         <Navigation />
         <main id="content">
-          <Suspense fallback={null}>{children}</Suspense>
+          {children}
         </main>
         <Footer />
         <Scroll />
