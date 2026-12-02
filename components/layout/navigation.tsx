@@ -13,6 +13,7 @@ import {
   MapPin,
   HelpCircle,
   Code,
+  Compass,
 } from "lucide-react";
 import ThemeSwitch from "../theme/theme-switch";
 import Image from "next/image";
@@ -22,6 +23,7 @@ const NAV_ITEMS = [
   { href: "/gallery", label: "Gallery", icon: ImageIcon },
   { href: "/stays", label: "Stays", icon: Bed },
   { href: "/visit", label: "Visit", icon: MapPin },
+  { href: "/guides", label: "Guides", icon: Compass },
   { href: "/faq", label: "FAQ", icon: HelpCircle },
   // { href: "/developer", label: "Developer", icon: Code },
 ];

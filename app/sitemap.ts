@@ -1,6 +1,7 @@
 import { MetadataRoute } from "next";
 import { SITE_URL } from "@/data/site";
 import { PROPERTY } from "@/data/property";
+import { GUIDES } from "@/data/guides";
 
 // No lastModified: stamping every URL with the request time tells crawlers
 // nothing, and Google ignores sitemaps whose dates prove unreliable.
@@ -13,6 +14,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE_URL}/gallery`, priority: 0.8, images },
     { url: `${SITE_URL}/faq`, priority: 0.8 },
     { url: `${SITE_URL}/visit`, priority: 0.8 },
+    { url: `${SITE_URL}/guides`, priority: 0.8 },
+    ...GUIDES.map((g) => ({
+      url: `${SITE_URL}/guides/${g.slug}`,
+      priority: 0.7,
+      images: [`${SITE_URL}${g.image}`],
+    })),
     { url: `${SITE_URL}/developer`, priority: 0.3 },
   ];
 }

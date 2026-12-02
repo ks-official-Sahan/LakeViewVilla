@@ -176,12 +176,13 @@ export default function RootLayout({
             __html: serializeJsonLd({
               "@context": "https://schema.org",
               "@type": "SiteNavigationElement",
-              name: ["Home", "Gallery", "Stays", "Visit", "FAQ", "Developer"],
+              name: ["Home", "Gallery", "Stays", "Visit", "Guides", "FAQ", "Developer"],
               url: [
                 SITE_CONFIG.primaryDomain,
                 `${SITE_CONFIG.primaryDomain}/gallery`,
                 `${SITE_CONFIG.primaryDomain}/stays`,
                 `${SITE_CONFIG.primaryDomain}/visit`,
+                `${SITE_CONFIG.primaryDomain}/guides`,
                 `${SITE_CONFIG.primaryDomain}/faq`,
                 `${SITE_CONFIG.primaryDomain}/developer`,
               ],

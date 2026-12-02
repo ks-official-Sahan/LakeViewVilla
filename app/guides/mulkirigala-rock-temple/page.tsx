@@ -1,0 +1,7 @@
+import { GuidePage, guideMetadata } from "@/components/guide-page";
+
+export const metadata = guideMetadata("mulkirigala-rock-temple");
+
+export default function Page() {
+  return <GuidePage slug="mulkirigala-rock-temple" />;
+}

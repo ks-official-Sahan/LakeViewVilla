@@ -132,6 +132,11 @@ export function Footer() {
             </h4>
             <ul className="mt-4 grid grid-cols-2 gap-2 text-slate-400">
               <li>
+                <Link href="/guides" className="hover:text-white transition-colors">
+                  Local guides
+                </Link>
+              </li>
+              <li>
                 <a href="#" className="hover:text-white transition-colors">
                   Villa
                 </a>
