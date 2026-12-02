@@ -19,6 +19,8 @@ import { SITE_CONFIG } from "@/data/site";
 import { serializeJsonLd } from "@/lib/utils";
 
 import { GTM } from "@/components/analytics/GTM";
+import { Clarity } from "@/components/analytics/Clarity";
+import { WebMcp } from "@/components/web-mcp";
 import MarketingPixels from "@/components/analytics/marketing-pixels";
 import { MantineProvider } from "@mantine/core";
 import { theme } from "@/config/mantine-theme";
@@ -234,6 +236,8 @@ export default function RootLayout({
               <ExpandableCTA />
               {/* Analytics & tracking components (client-side) */}
               <Analytics />
+              <Clarity />
+              <WebMcp />
               <WebVitals />
               <MarketingPixels />
             </AudioProvider>
