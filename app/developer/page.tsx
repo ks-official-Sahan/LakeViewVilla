@@ -6,7 +6,7 @@ import { serializeJsonLd } from "@/lib/utils";
 import DevClient from "./client";
 
 export const metadata: Metadata = {
-  title: "Developer – Sahan | Hyper-Luxury Full-Stack Engineer",
+  title: { absolute: "Developer – Sahan | Hyper-Luxury Full-Stack Engineer" },
   description:
     "Sahan Sachintha – premium full-stack engineer crafting immersive, high-performance apps with Next.js, TypeScript, GSAP & Framer Motion.",
   alternates: { canonical: "/developer" },
@@ -17,14 +17,14 @@ export const metadata: Metadata = {
     url: `${SITE_URL}/developer`,
     siteName: "Lake View Villa – Developer",
     images: [
-      { url: "/og.jpg", width: 1200, height: 630, alt: "Sahan – Developer" },
+      { url: "/developer/og", width: 1200, height: 630, alt: "Sahan – Developer" },
     ],
     type: "profile",
   },
   twitter: {
     card: "summary_large_image",
     title: "Developer – Sahan",
-    images: ["/og.jpg"],
+    images: ["/developer/og"],
   },
   robots: { index: true, follow: true },
 };

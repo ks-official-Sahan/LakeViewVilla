@@ -53,7 +53,7 @@ export function siteGraph() {
           "@type": "ContactPoint",
           telephone: PHONE,
           contactType: "customer service",
-          availableLanguage: ["English", "Sinhala"],
+          availableLanguage: PROPERTY.activities_services.languages_spoken,
           areaServed: "LK",
         },
       },
