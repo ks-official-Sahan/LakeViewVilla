@@ -15,10 +15,10 @@ export function Nearby({ limit }: { limit?: number }) {
             <span className="numeral text-3xl leading-none text-numeral">
               {g.distanceKm}
               <span className="ml-1 text-base">km</span>
-            </span>
+            </span>{" "}
             <span className="text-lg font-semibold">
               <span className="link">{g.place}</span>
-            </span>
+            </span>{" "}
             <span className="soft col-start-2 text-sm sm:col-start-3">{g.drive}</span>
           </Link>
         </li>

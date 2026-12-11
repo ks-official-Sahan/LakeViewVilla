@@ -17,3 +17,7 @@ export function serializeJsonLd(data: unknown): string {
     .replace(/\u2028/g, "\\\\u2028")
     .replace(/\u2029/g, "\\\\u2029");
 }
+
+/** "2026-12-11" as "December 2026". */
+export const monthYear = (iso: string) =>
+  new Date(iso).toLocaleDateString("en-GB", { month: "long", year: "numeric", timeZone: "UTC" });

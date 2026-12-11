@@ -1,262 +1,136 @@
-// Unified, typed JSON-LD helpers using schema-dts
-import type {
-  WithContext,
-  WebSite,
-  Organization,
-  BreadcrumbList,
-  FAQPage,
-  HowTo,
-  ItemList,
-  Product,
-  Offer,
-  VideoObject,
-} from "schema-dts";
+// JSON-LD for the whole site: the site, the organisation and the villa, as one graph.
+// The root layout renders it once; pages add only their own breadcrumb, questions and article.
+import type { BreadcrumbList, WithContext } from "schema-dts";
 import { SITE_CONFIG, siteConfig } from "@/data/site";
 import { PROPERTY } from "@/data/property";
 import { GOOGLE_LISTING_URL } from "@/data/ratings";
-
 import { PHONE } from "@/lib/enquiry";
 
-// ---------- Core Schemas ----------
-// export function webSiteSchema(): WithContext<WebSite> {
-export function webSiteSchema() {
-  return {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    "@id": `${siteConfig.url}/#website`,
-    url: siteConfig.url,
-    name: siteConfig.name,
-    description: siteConfig.description,
-  };
-}
+export const ORGANIZATION_ID = `${siteConfig.url}/#organization`;
 
-export function organizationSchema(): WithContext<Organization> {
-  return {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    "@id": `${siteConfig.url}/#organization`,
-    name: siteConfig.name,
-    alternateName: "Lake View Homestay Tangalle",
-    url: siteConfig.url,
-    logo: `${siteConfig.url}/apple-icon.png`,
-    sameAs: SITE_CONFIG.sameAs, // NEW
-    contactPoint: {
-      "@type": "ContactPoint",
-      telephone: PHONE,
-      contactType: "customer service",
-      availableLanguage: ["English", "Sinhala"],
-      areaServed: "LK",
-    },
-  };
-}
+// Some booking sites list the villa under this name.
+const ALSO_KNOWN_AS = "Lake View Homestay Tangalle";
 
-export function vacationRentalSchema() {
-  const images = [
-    `${siteConfig.url}/villa/optimized/villa_img_02.webp`,
-    `${siteConfig.url}/villa/optimized/drone_view_villa.webp`,
-    `${siteConfig.url}/villa/optimized/room_01_img_01.webp`,
-    `${siteConfig.url}/villa/optimized/room_02_img_01.webp`,
-    `${siteConfig.url}/villa/optimized/kitchen_img_01.webp`,
-    `${siteConfig.url}/villa/optimized/garden_img_01.webp`,
-    `${siteConfig.url}/villa/optimized/lake_img_01.webp`,
-    `${siteConfig.url}/villa/optimized/with_guests_04_dinning.webp`
-  ];
+// Every profile of the villa elsewhere, so search engines read them as one place.
+const SAME_AS = [GOOGLE_LISTING_URL, ...SITE_CONFIG.sameAs];
 
-  const maxGuests = PROPERTY.occupancy.max_guests;
-  const bedrooms = PROPERTY.occupancy.bedrooms;
-  const bathrooms = PROPERTY.occupancy.bathrooms;
+const photo = (name: string) => `${siteConfig.url}/villa/optimized/${name}.webp`;
 
-  const stableId = `${siteConfig.url}-vacation-rental-1`;
+// Names are the ones Google's vacation-rental markup accepts; it ignores any other.
+// Only what the pages state: no television, dryer or beach access is claimed.
+const amenity = (name: string, value: boolean | string = true) => ({
+  "@type": "LocationFeatureSpecification",
+  name,
+  value,
+});
+
+export function siteGraph() {
+  const o = PROPERTY.occupancy;
+  const guests = { "@type": "QuantitativeValue", value: o.max_guests, unitCode: "C62" };
 
   return {
     "@context": "https://schema.org",
-    "@type": "VacationRental",
-    additionalType: "LodgingBusiness",
-    "@id": `${siteConfig.url}/#vacationRental`,
-    name: SITE_CONFIG.name,
-    // Some booking sites list the villa under this name.
-    alternateName: "Lake View Homestay Tangalle",
-    description: siteConfig.description,
-    url: siteConfig.url,
-    image: images,
-    identifier: [
-      stableId,
+    "@graph": [
       {
-        "@type": "PropertyValue",
-        name: "listingId",
-        value: stableId,
+        "@type": "WebSite",
+        "@id": `${siteConfig.url}/#website`,
+        url: siteConfig.url,
+        name: siteConfig.name,
+        alternateName: ALSO_KNOWN_AS,
+        description: siteConfig.description,
+        inLanguage: "en",
+        publisher: { "@id": ORGANIZATION_ID },
+      },
+      {
+        "@type": "Organization",
+        "@id": ORGANIZATION_ID,
+        name: siteConfig.name,
+        alternateName: ALSO_KNOWN_AS,
+        url: siteConfig.url,
+        logo: `${siteConfig.url}/apple-icon.png`,
+        sameAs: SAME_AS,
+        contactPoint: {
+          "@type": "ContactPoint",
+          telephone: PHONE,
+          contactType: "customer service",
+          availableLanguage: ["English", "Sinhala"],
+          areaServed: "LK",
+        },
+      },
+      {
+        "@type": "VacationRental",
+        "@id": `${siteConfig.url}/#vacationRental`,
+        additionalType: "Villa",
+        name: SITE_CONFIG.name,
+        alternateName: ALSO_KNOWN_AS,
+        description: siteConfig.description,
+        url: siteConfig.url,
+        // Google asks for eight or more, with a bedroom, a bathroom and a shared space among them.
+        image: [
+          "villa_img_02",
+          "drone_view_villa",
+          "room_01_img_01",
+          "room_02_img_01",
+          "room_01_img_04_bathroom",
+          "kitchen_img_01",
+          "garden_img_01",
+          "lake_img_01",
+          "with_guests_04_dinning",
+        ].map(photo),
+        // Never change: it is how Google tells this listing from any other.
+        identifier: `${siteConfig.url}-vacation-rental-1`,
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: SITE_CONFIG.addressStreet,
+          addressLocality: PROPERTY.address.city,
+          addressRegion: SITE_CONFIG.addressRegion,
+          postalCode: SITE_CONFIG.postalCode,
+          addressCountry: "LK",
+        },
+        geo: {
+          "@type": "GeoCoordinates",
+          latitude: SITE_CONFIG.coordinates.lat,
+          longitude: SITE_CONFIG.coordinates.lng,
+        },
+        telephone: PHONE,
+        hasMap: GOOGLE_LISTING_URL,
+        priceRange: "$$",
+        // No checkinTime: check-in is 24 hours by arrangement, not a fixed time.
+        checkoutTime: "11:00:00+05:30",
+        knowsLanguage: ["en"],
+        parentOrganization: { "@id": ORGANIZATION_ID },
+        sameAs: SAME_AS,
+        containsPlace: {
+          "@type": "Accommodation",
+          additionalType: "EntirePlace",
+          name: "The upper floor",
+          occupancy: guests,
+          numberOfBedrooms: o.bedrooms,
+          numberOfBathroomsTotal: o.bathrooms,
+          bed: [{ "@type": "BedDetails", typeOfBed: "King", numberOfBeds: o.bedrooms }],
+          amenityFeature: [
+            amenity("ac"),
+            amenity("wifi"),
+            amenity("internetType", "Free"),
+            amenity("kitchen"),
+            amenity("balcony"),
+            amenity("patio"),
+            amenity("washerDryer"),
+            amenity("parkingType", "Free"),
+            amenity("airportShuttle"),
+            amenity("childFriendly"),
+            amenity("crib"),
+            amenity("petsAllowed"),
+            amenity("smokingAllowed", false),
+            amenity("pool", false),
+          ],
+        },
       },
     ],
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: SITE_CONFIG.addressStreet,
-      addressLocality: PROPERTY.address.city,
-      addressRegion: SITE_CONFIG.addressRegion,
-      postalCode: SITE_CONFIG.postalCode,
-      addressCountry: "LK",
-    },
-    geo: {
-      "@type": "GeoCoordinates",
-      latitude: SITE_CONFIG.coordinates.lat,
-      longitude: SITE_CONFIG.coordinates.lng,
-    },
-    telephone: PHONE,
-    hasMap: GOOGLE_LISTING_URL,
-    priceRange: "$$",
-    // No checkinTime: check-in is 24 hours by arrangement, not a fixed time.
-    checkoutTime: "11:00:00+05:30",
-    occupancy: {
-      "@type": "QuantitativeValue",
-      value: maxGuests,
-      unitCode: "C62",
-    },
-    containsPlace: {
-      "@type": "Accommodation",
-      name: "Entire villa",
-      occupancy: {
-        "@type": "QuantitativeValue",
-        value: maxGuests,
-        unitCode: "C62",
-      },
-      numberOfBedrooms: bedrooms,
-      numberOfBathroomsTotal: bathrooms,
-      numberOfRooms: bedrooms + bathrooms + 2,
-      bed: [
-        {
-          "@type": "BedDetails",
-          typeOfBed: "King",
-          numberOfBeds: 2,
-        },
-      ],
-      amenityFeature: [
-        {
-          "@type": "LocationFeatureSpecification",
-          name: "Free WiFi",
-          value: true,
-        },
-        {
-          "@type": "LocationFeatureSpecification",
-          name: "Air conditioning",
-          value: true,
-        },
-        {
-          "@type": "LocationFeatureSpecification",
-          name: "Kitchen",
-          value: true,
-        },
-        {
-          "@type": "LocationFeatureSpecification",
-          name: "Washer",
-          value: true,
-        },
-        {
-          "@type": "LocationFeatureSpecification",
-          name: "Dryer",
-          value: true,
-        },
-        {
-          "@type": "LocationFeatureSpecification",
-          name: "Free private parking on site",
-          value: true,
-        },
-        {
-          "@type": "LocationFeatureSpecification",
-          name: "Balcony",
-          value: true,
-        },
-        {
-          "@type": "LocationFeatureSpecification",
-          name: "Terrace",
-          value: true,
-        },
-        {
-          "@type": "LocationFeatureSpecification",
-          name: "Garden",
-          value: true,
-        },
-        {
-          "@type": "LocationFeatureSpecification",
-          name: "Lake view",
-          value: true,
-        },
-        {
-          "@type": "LocationFeatureSpecification",
-          name: "Television",
-          value: true,
-        },
-      ],
-    },
-    amenityFeature: [
-      {
-        "@type": "LocationFeatureSpecification",
-        name: "Free WiFi",
-        value: true,
-      },
-      {
-        "@type": "LocationFeatureSpecification",
-        name: "Free private parking on site",
-        value: true,
-      },
-      {
-        "@type": "LocationFeatureSpecification",
-        name: "Air conditioning",
-        value: true,
-      },
-      {
-        "@type": "LocationFeatureSpecification",
-        name: "Kitchen",
-        value: true,
-      },
-      {
-        "@type": "LocationFeatureSpecification",
-        name: "Balcony",
-        value: true,
-      },
-      {
-        "@type": "LocationFeatureSpecification",
-        name: "Terrace",
-        value: true,
-      },
-      {
-        "@type": "LocationFeatureSpecification",
-        name: "Garden",
-        value: true,
-      },
-      {
-        "@type": "LocationFeatureSpecification",
-        name: "Lake view",
-        value: true,
-      },
-      {
-        "@type": "LocationFeatureSpecification",
-        name: "Family rooms",
-        value: true,
-      },
-      {
-        "@type": "LocationFeatureSpecification",
-        name: "Airport shuttle (additional charge)",
-        value: true,
-      },
-      {
-        "@type": "LocationFeatureSpecification",
-        name: "Laundry facilities",
-        value: true,
-      },
-      {
-        "@type": "LocationFeatureSpecification",
-        name: "Breakfast available",
-        value: true,
-      },
-    ],
-    numberOfRooms: bedrooms,
-    maximumAttendeeCapacity: maxGuests,
-    sameAs: SITE_CONFIG.sameAs,
   } as const;
 }
 
-export function breadcrumbSchema(
-  items: Array<{ name: string; url: string }>
-): WithContext<BreadcrumbList> {
+export function breadcrumbSchema(items: Array<{ name: string; url: string }>): WithContext<BreadcrumbList> {
   return {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -267,88 +141,4 @@ export function breadcrumbSchema(
       item: item.url,
     })),
   };
-}
-
-export function faqSchema(
-  faqs: Array<{ question: string; answer: string }>
-): WithContext<FAQPage> {
-  return {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: faqs.map((faq) => ({
-      "@type": "Question",
-      name: faq.question,
-      acceptedAnswer: { "@type": "Answer", text: faq.answer },
-    })),
-  };
-}
-
-export function howToSchema(
-  steps: Array<{ name: string; text: string }>
-): WithContext<HowTo> {
-  return {
-    "@context": "https://schema.org",
-    "@type": "HowTo",
-    name: "How to Visit Lake View Villa Tangalle",
-    step: steps.map((s, i) => ({
-      "@type": "HowToStep",
-      position: i + 1,
-      name: s.name,
-      text: s.text,
-    })),
-  };
-}
-
-// Multiple offers rendered correctly as an ItemList of Product+Offer
-export function offersSchema(
-  offers: Array<{
-    name: string;
-    price: string;
-    description: string;
-    priceCurrency?: string;
-  }>
-): WithContext<ItemList> {
-  return {
-    "@context": "https://schema.org",
-    "@type": "ItemList",
-    itemListElement: offers.map((o, i) => ({
-      "@type": "ListItem",
-      position: i + 1,
-      item: {
-        "@type": "Product" as Product["@type"],
-        name: o.name,
-        description: o.description,
-        offers: {
-          "@type": "Offer" as Offer["@type"],
-          price: o.price,
-          priceCurrency: o.priceCurrency ?? "USD",
-          availability: "https://schema.org/InStock",
-        },
-      },
-    })),
-  };
-}
-
-export function videoObjectSchema(
-  videoUrl: string,
-  thumbnailUrl: string,
-  uploadDate = "2024-01-15"
-): WithContext<VideoObject> {
-  return {
-    "@context": "https://schema.org",
-    "@type": "VideoObject",
-    name: "Lake View Villa Tangalle - Virtual Tour",
-    description: "Experience the serene beauty of Lake View Villa Tangalle",
-    thumbnailUrl,
-    contentUrl: videoUrl,
-    uploadDate,
-  };
-}
-
-// ---------- Optional: one Graph to rule them all ----------
-export function siteGraph() {
-  return {
-    "@context": "https://schema.org",
-    "@graph": [webSiteSchema(), organizationSchema(), vacationRentalSchema()],
-  } as const;
 }

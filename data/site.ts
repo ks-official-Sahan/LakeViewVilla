@@ -25,7 +25,10 @@ export const SITE_CONFIG = {
   postalCode: "82200",
   // NEW: sameAs graph for Organization/LodgingBusiness
   sameAs: [
-    ...new Set(Object.values(LISTINGS).flatMap((l) => [l.url, l.share])),
+    // The listings themselves, not the short share links.
+    LISTINGS.booking.url,
+    LISTINGS.airbnb.url,
+    LISTINGS.instagram.url,
     "https://www.facebook.com/p/Lake-view-Homestay-Tangalle-100064155182720/",
     "https://www.tripadvisor.com/Hotel_Review-g304142-d24052834-Reviews-Lake_View_Villa_tangalle-Tangalle_Southern_Province.html",
     "https://www.agoda.com/lake-view-h30642043/hotel/tangalle-lk.html",
@@ -37,7 +40,7 @@ export const siteConfig = {
   name: SITE_CONFIG.name,
   url: SITE_CONFIG.primaryDomain,
   description:
-    "Book your Sri Lankan getaway today. Experience tranquility at Lake View Villa Tangalle. Private villa on a serene lagoon with panoramic views, A/C bedrooms, fast Wi-Fi.",
+    "Lake View Villa Tangalle is a family-hosted villa on a quiet lagoon in Tangalle, Sri Lanka. Guests take the whole upper floor: two air-conditioned king bedrooms, two bathrooms, a kitchen and a balcony over the water. Sleeps four.",
 } as const;
 
 export const SEO_CONFIG = {

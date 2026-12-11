@@ -1,7 +1,8 @@
 import { SITE_URL, SITE_CONFIG } from "@/data/site";
-import type { Metadata } from "next";
+import { pageMeta } from "@/lib/metadata";
+import Link from "next/link";
 import SeoJsonLd from "@/components/SeoJsonLd";
-import { DIRECTIONS, PROPERTY } from "@/data/content";
+import { DIRECTIONS, PROPERTY, TOWN } from "@/data/content";
 import { GOOGLE_LISTING_URL } from "@/data/ratings";
 import { PHONE, PHONE_TEXT, enquiryLink } from "@/lib/enquiry";
 import { Photo } from "@/components/site/photo";
@@ -11,26 +12,12 @@ const TITLE = "Directions & Map — Find Us in Tangalle";
 const DESCRIPTION =
   "Directions to Lake View Villa Tangalle, our map location near Goyambokka Beach, and how to contact us by WhatsApp, phone or email.";
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
   title: TITLE,
   description: DESCRIPTION,
-  alternates: { canonical: "/visit" },
-  openGraph: {
-    title: `${TITLE} | Lake View Villa`,
-    description: DESCRIPTION,
-    url: `${SITE_URL}/visit`,
-    type: "website",
-    images: [
-      { url: "/villa/optimized/drone_view_villa.webp", width: 1200, height: 630, alt: "Lake View Villa Tangalle" },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: `${TITLE} | Lake View Villa`,
-    description: DESCRIPTION,
-    images: ["/villa/optimized/drone_view_villa.webp"],
-  },
-};
+  path: "/visit",
+  keywords: ["Lake View Villa Tangalle location", "Lake View Villa Tangalle map", "Kadurupokuna Tangalle", "how to find the villa"],
+});
 
 const PIN = enquiryLink({ about: "directions" });
 
@@ -79,6 +66,9 @@ export default function Page() {
               <a href={GOOGLE_LISTING_URL} target="_blank" rel="noopener noreferrer" className="btn">
                 Open Google Maps
               </a>
+              <Link href="/getting-to-tangalle" className="btn">
+                How to get to Tangalle
+              </Link>
             </div>
             <ul className="mt-10 space-y-2">
               <li>
@@ -114,6 +104,18 @@ export default function Page() {
           </p>
         </div>
         <div className="col-span-12 lg:col-span-7 lg:col-start-6">
+          <ul className="rows mb-12">
+            {TOWN.map(([place, km, time]) => (
+              <li key={place} className="grid grid-cols-[5.5rem_1fr] items-baseline gap-x-4 py-4 sm:grid-cols-[7rem_1fr_auto]">
+                <span className="numeral text-3xl leading-none text-numeral">
+                  {km}
+                  <span className="ml-1 text-base">km</span>
+                </span>{" "}
+                <span className="text-lg font-semibold">{place}</span>{" "}
+                <span className="soft col-start-2 text-sm sm:col-start-3">{time}</span>
+              </li>
+            ))}
+          </ul>
           <Nearby />
         </div>
       </section>

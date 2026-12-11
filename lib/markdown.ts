@@ -2,7 +2,8 @@
 // "Accept: text/markdown" (see proxy.ts). Built from the same data as the
 // HTML pages so the two cannot drift apart.
 import { PHONE_TEXT, enquiryLink } from "@/lib/enquiry";
-import { FAQ_ITEMS, DIRECTIONS } from "@/data/copy";
+import { FAQ_ITEMS, DIRECTIONS, TOWN } from "@/data/copy";
+import { ARTICLES } from "@/data/articles";
 import { GUIDES } from "@/data/guides";
 import { PROPERTY } from "@/data/property";
 import { GOOGLE_LISTING_URL, LISTING_RATINGS, RATINGS_AS_OF, formatScore } from "@/data/ratings";
@@ -67,6 +68,10 @@ function visit() {
 
 ${DIRECTIONS.map((d, i) => `${i + 1}. ${d}`).join("\n")}
 
+## In town
+
+${TOWN.map(([place, km, time]) => `- ${place}: ${km} km, ${time}`).join("\n")}
+
 ## Nearby
 
 ${GUIDES.map((g) => `- [${g.place}](${SITE_URL}/guides/${g.slug}): ${g.distanceKm} km, ${g.drive}`).join("\n")}`;
@@ -101,6 +106,22 @@ ${g.tips.map((t) => `- ${t}`).join("\n")}
 
 ${g.faq.map((f) => `### ${f.q}\n\n${f.a}`).join("\n\n")}
 
+${book}`;
+}
+
+function article(slug: string) {
+  const a = ARTICLES.find((x) => x.slug === slug);
+  if (!a) return null;
+  return `# ${a.heading}
+
+${a.intro}
+
+${a.sections.map((s) => `## ${s.heading}\n\n${s.body.join("\n\n")}`).join("\n\n")}
+
+## Common questions
+
+${a.faq.map((f) => `### ${f.q}\n\n${f.a}`).join("\n\n")}
+${a.sources ? `\n## Sources\n\n${a.sources.map((s) => `- [${s.name}](${s.url})`).join("\n")}\n` : ""}
 ${book}`;
 }
 
@@ -146,7 +167,7 @@ Rates vary by dates and length of stay. The family answers on WhatsApp: [${PHONE
 - [Find us](${SITE_URL}/visit): map, directions and contact
 - [Questions](${SITE_URL}/faq): answers on booking, meals, transport and the area
 - [Guides](${SITE_URL}/guides): ${GUIDES.length} places to visit from the villa
-- [Villas in Tangalle](${SITE_URL}/villas-in-tangalle): the four areas to stay in and how to choose
+${ARTICLES.map((a) => `- [${a.label}](${SITE_URL}/${a.slug}): ${a.description}`).join("\n")}
 
 ## Guides
 
@@ -169,5 +190,5 @@ export function markdownFor(path: string): string | null {
   if (p === "/visit") return visit();
   if (p === "/guides") return guides();
   if (p.startsWith("/guides/")) return guide(p.slice("/guides/".length));
-  return null;
+  return article(p.slice(1));
 }

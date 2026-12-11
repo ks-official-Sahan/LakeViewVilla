@@ -1,5 +1,5 @@
 import { SITE_URL } from "@/data/site";
-import type { Metadata } from "next";
+import { pageMeta } from "@/lib/metadata";
 import Image from "next/image";
 import { PROPERTY } from "@/data/content";
 import { breadcrumbSchema } from "@/lib/seo";
@@ -8,31 +8,12 @@ import { serializeJsonLd } from "@/lib/utils";
 const DESCRIPTION =
   "View Tangalle villa photos of Lake View Villa Tangalle. Explore images of our serene lagoon views, comfortable A/C rooms, and beautiful natural surroundings.";
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
   title: "Tangalle Villa Photos — Gallery",
   description: DESCRIPTION,
-  alternates: { canonical: "/gallery" },
-  openGraph: {
-    title: "Tangalle Villa Photos — Gallery | Lake View Villa Tangalle",
-    description: DESCRIPTION,
-    url: `${SITE_URL}/gallery`,
-    type: "website",
-    images: [
-      {
-        url: "/villa/optimized/drone_view_villa.webp",
-        width: 1200,
-        height: 630,
-        alt: "Aerial view of the lagoon and villa at sunrise",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Tangalle Villa Photos — Gallery | Lake View Villa Tangalle",
-    description: DESCRIPTION,
-    images: ["/villa/optimized/drone_view_villa.webp"],
-  },
-};
+  path: "/gallery",
+  keywords: ["Tangalle villa photos", "Lake View Villa Tangalle photos", "villa Tangalle lagoon photos"],
+});
 
 // Alt text from what the file name says the photograph shows.
 const SUBJECTS: [RegExp, string][] = [
@@ -68,12 +49,31 @@ export default function Page() {
           ),
         }}
       />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: serializeJsonLd({
+            "@context": "https://schema.org",
+            "@type": "ImageGallery",
+            name: "Lake View Villa Tangalle in photographs",
+            url: `${SITE_URL}/gallery`,
+            image: images.map((src) => ({
+              "@type": "ImageObject",
+              contentUrl: `${SITE_URL}${src}`,
+              caption: alt(src),
+              creditText: PROPERTY.name,
+            })),
+          }),
+        }}
+      />
       <section className="wrap pt-10 pb-[clamp(4rem,9vw,8rem)]">
         <div className="planks">
           <h1 className="settle col-span-12 text-[clamp(1.75rem,4.6vw,4.25rem)] lg:col-span-8">The villa in photographs</h1>
           <p className="lede soft col-span-12 self-end lg:col-span-4">
             <span className="numeral text-numeral">{images.length}</span> photographs, all taken
-            here by us and our guests. Select one to open it full size.
+            here by us and our guests: the two bedrooms and their bathrooms, the kitchen, the
+            balcony and terrace, the garden and the lagoon, with a few of the beach, the kayaks and
+            dinner with guests. Select one to open it full size.
           </p>
         </div>
         {/* CSS columns keep each photograph's own shape; no script. */}

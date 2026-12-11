@@ -1,10 +1,11 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import SeoJsonLd from "@/components/SeoJsonLd";
-import { GUIDES } from "@/data/guides";
-import { SITE_URL } from "@/data/site";
-import { serializeJsonLd } from "@/lib/utils";
+import { GUIDES, GUIDES_PUBLISHED, GUIDES_UPDATED } from "@/data/guides";
+import { SITE_CONFIG, SITE_URL } from "@/data/site";
+import { ORGANIZATION_ID } from "@/lib/seo";
+import { SHARE_IMAGE, pageMeta } from "@/lib/metadata";
+import { monthYear, serializeJsonLd } from "@/lib/utils";
 import { enquiryLink } from "@/lib/enquiry";
 import PHOTOS from "@/data/guide-photos.json";
 
@@ -31,30 +32,33 @@ const find = (slug: string) => {
   return g;
 };
 
-export function guideMetadata(slug: string): Metadata {
+export function guideMetadata(slug: string) {
   const g = find(slug);
   const { lead } = picturesOf(g);
-  const image = lead?.file ?? "/og";
-  return {
-    // The site name is added only where the whole title still fits a search result (60 characters).
-    title: g.title.length > 43 ? { absolute: g.title } : g.title,
+  return pageMeta({
+    title: g.title,
     description: g.description,
-    alternates: { canonical: `/guides/${g.slug}` },
-    openGraph: {
-      type: "article",
-      title: g.title,
-      description: g.description,
-      url: `/guides/${g.slug}`,
-      images: [{ url: image, alt: lead?.alt ?? g.title }],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: g.title,
-      description: g.description,
-      images: [image],
-    },
-  };
+    path: `/guides/${g.slug}`,
+    keywords: [g.place, `${g.place} from Tangalle`, `how to get to ${g.place}`, "things to do in Tangalle"],
+    image: lead ? { url: lead.file, alt: lead.alt } : SHARE_IMAGE,
+    type: "article",
+  });
 }
+
+// A photograph for the Article markup, with the credit its licence asks for; our own carry the villa's name.
+const imageLd = (p: { file: string; alt: string } & Partial<Credit>) => ({
+  "@type": "ImageObject",
+  contentUrl: `${SITE_URL}${p.file}`,
+  caption: p.alt,
+  ...(p.author
+    ? {
+        creator: { "@type": "Person", name: p.author },
+        creditText: `${p.author}, ${p.license}`,
+        license: p.licenseUrl,
+        acquireLicensePage: p.source,
+      }
+    : { creditText: SITE_CONFIG.name }),
+});
 
 export function GuidePage({ slug }: { slug: string }) {
   const g = find(slug);
@@ -81,11 +85,13 @@ export function GuidePage({ slug }: { slug: string }) {
             "@type": "Article",
             headline: g.title,
             description: g.description,
-            ...(lead && { image: [lead, ...more].map((p) => `${SITE_URL}${p.file}`) }),
+            ...(lead && { image: [lead, ...more].map(imageLd) }),
+            datePublished: GUIDES_PUBLISHED,
+            dateModified: GUIDES_UPDATED,
             mainEntityOfPage: url,
             about: { "@type": "TouristAttraction", name: g.place },
-            author: { "@id": `${SITE_URL}/#organization` },
-            publisher: { "@id": `${SITE_URL}/#organization` },
+            author: { "@id": ORGANIZATION_ID },
+            publisher: { "@id": ORGANIZATION_ID },
           }),
         }}
       />
@@ -100,6 +106,9 @@ export function GuidePage({ slug }: { slug: string }) {
               / <span aria-current="page">{g.place}</span>
             </nav>
             <h1 className="mt-6 text-[clamp(1.6rem,3.4vw,3rem)]">{g.title}</h1>
+            <p className="soft mt-4 text-sm">
+              Lake View Villa Tangalle. Updated <time dateTime={GUIDES_UPDATED}>{monthYear(GUIDES_UPDATED)}</time>.
+            </p>
           </div>
           <p className="col-span-12 self-end lg:col-span-4">
             <span className="numeral block text-7xl leading-none text-numeral">
@@ -223,7 +232,7 @@ export function GuidePage({ slug }: { slug: string }) {
             {GUIDES.filter((x) => x.slug !== g.slug).map((x) => (
               <li key={x.slug} className="break-inside-avoid">
                 <Link href={`/guides/${x.slug}`} className="flex items-baseline gap-4 py-3">
-                  <span className="numeral w-28 text-2xl whitespace-nowrap text-numeral">{x.distanceKm} km</span>
+                  <span className="numeral w-28 text-2xl whitespace-nowrap text-numeral">{x.distanceKm} km</span>{" "}
                   <span className="link font-semibold">{x.place}</span>
                 </Link>
               </li>

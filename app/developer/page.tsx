@@ -17,14 +17,14 @@ export const metadata: Metadata = {
     url: `${SITE_URL}/developer`,
     siteName: "Lake View Villa – Developer",
     images: [
-      { url: "/og", width: 1200, height: 630, alt: "Sahan – Developer" },
+      { url: "/og.jpg", width: 1200, height: 630, alt: "Sahan – Developer" },
     ],
     type: "profile",
   },
   twitter: {
     card: "summary_large_image",
     title: "Developer – Sahan",
-    images: ["/og"],
+    images: ["/og.jpg"],
   },
   robots: { index: true, follow: true },
 };
@@ -51,7 +51,7 @@ export default function DeveloperPage() {
     url: `${base}/developer`,
     about: { "@id": `${base}/developer#person` },
     breadcrumb: { "@id": `${base}#website` },
-    primaryImageOfPage: `${base}/og`,
+    primaryImageOfPage: `${base}/og.jpg`,
   };
   const breadcrumb = [
     { name: "Home", url: base },

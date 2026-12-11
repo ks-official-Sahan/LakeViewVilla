@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { SITE_URL } from "@/data/site";
@@ -12,6 +13,23 @@ import { FaqList } from "@/components/site/faq-list";
 import { ListingRatings, GuestReviews } from "@/components/sections/listing-ratings";
 
 import { GUIDES } from "@/data/guides";
+
+// The title and description are the site's own (app/layout.tsx).
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+  keywords: [
+    "Lake View Villa Tangalle",
+    "Lake View Tangalle",
+    "Lake View Homestay Tangalle",
+    "Tangalle villa",
+    "Tangalle lagoon villa",
+    "private villa Tangalle",
+    "family villa Tangalle",
+    "villa near Goyambokka Beach",
+    "Tangalle homestay",
+    "where to stay in Tangalle",
+  ],
+};
 
 const SPACES = [
   ["room_02_img_02", "Bedroom with a king bed, blue cushions and a mosquito net", "Bedroom one", "King bed, air conditioning, own bathroom"],
@@ -61,7 +79,7 @@ export default async function HomePage() {
         <div className="wrap hero-copy">
           <p className="tag">Tangalle · Sri Lanka</p>
           <h1>
-            <span>Lake View Villa</span>
+            <span>Lake View Villa</span>{" "}
             <span>
               <em>Tangalle</em>
             </span>

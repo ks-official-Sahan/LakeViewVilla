@@ -14,5 +14,6 @@ export function proxy(req: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/", "/stays", "/faq", "/visit", "/guides", "/guides/:slug"],
+  // The articles are named one by one: a matcher must be written out, it cannot read data/articles.ts.
+  matcher: ["/", "/stays", "/faq", "/visit", "/guides", "/guides/:slug", "/villas-in-tangalle", "/getting-to-tangalle"],
 };

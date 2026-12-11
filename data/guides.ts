@@ -1,6 +1,10 @@
 // Guides to places near the villa. Distances and drive times are by road
 // from the villa's map pin, read from Google Maps in December 2026.
 // A new guide also needs a three-line app/guides/<slug>/page.tsx.
+// When the guides were first published and last checked. Bump GUIDES_UPDATED when a guide changes.
+export const GUIDES_PUBLISHED = "2026-12-02";
+export const GUIDES_UPDATED = "2026-12-11";
+
 export type Guide = {
   slug: string;
   place: string;
@@ -207,7 +211,7 @@ export const GUIDES: Guide[] = [
     place: "Hiriketiya Beach",
     title: "Hiriketiya Beach near Tangalle: A Visitor's Guide",
     description:
-      "Hiriketiya is a horseshoe-shaped surf bay 12.9 km from Lake View Villa Tangalle. Surf for beginners and experienced riders, the best season and how to get there.",
+      "Hiriketiya is a horseshoe-shaped surf bay 12.9 km from Lake View Villa Tangalle. Surf for beginners and experts, the best season and how to get there.",
     image: "/images/optimized/hiriketiya.webp",
     imageAlt: "Horseshoe-shaped Hiriketiya Bay near Dikwella",
     distanceKm: 12.9,
@@ -246,6 +250,10 @@ export const GUIDES: Guide[] = [
         q: "Is Hiriketiya good for beginner surfers?",
         a: "Yes. Hiriketiya has a gentle beach break in the middle of the bay that suits beginners, with board hire and surf schools on the sand. The main season runs from about November to April.",
       },
+      {
+        q: "Tangalle or Hiriketiya: which is better to stay in?",
+        a: "Hiriketiya is one small, lively surf bay with cafés, surf schools and yoga. Tangalle is quieter and more spread out, with long beaches, sheltered coves, a lagoon and turtle nesting at Rekawa. Stay at Hiriketiya to surf every day; stay in Tangalle for quiet, and visit Hiriketiya for a day: it is 12.9 km away.",
+      },
     ],
   },
   {
@@ -253,7 +261,7 @@ export const GUIDES: Guide[] = [
     place: "Yala National Park",
     title: "Tangalle to Yala National Park: Safari Day Trip Guide",
     description:
-      "Yala National Park is 92 km from Lake View Villa Tangalle, about 2 hours by road. How to plan a leopard safari day trip, when to leave and when the park closes.",
+      "Yala National Park is 92 km from Lake View Villa Tangalle, about 2 hours by road. How to plan a safari day trip, when to leave and when the park closes.",
     image: "/images/optimized/yala.webp",
     imageAlt: "Leopard in Yala National Park, Sri Lanka",
     distanceKm: 92.1,
@@ -298,7 +306,7 @@ export const GUIDES: Guide[] = [
     slug: "tangalle-lagoon-kayaking",
     mapQuery: "Tangalle Lagoon Kayaking, Sri Lanka",
     place: "Tangalle Lagoon",
-    title: "Tangalle Lagoon Kayak Tours: Wildlife, Best Time and How to Go",
+    title: "Tangalle Lagoon Kayaking: Wildlife, Best Time, How to Go",
     description:
       "Paddle through the mangroves of Tangalle Lagoon, 5 km from Lake View Villa Tangalle. What you will see, the best time of day and how to get there.",
     image: "/images/optimized/kayaking.webp",

@@ -1,5 +1,5 @@
 import { SITE_URL } from "@/data/site";
-import type { Metadata } from "next";
+import { pageMeta } from "@/lib/metadata";
 import { getListingData } from "@/lib/google-reviews";
 import SeoJsonLd from "@/components/SeoJsonLd";
 import { PROPERTY } from "@/data/content";
@@ -8,44 +8,20 @@ import { Photo } from "@/components/site/photo";
 import { ListingRatings, GuestReviews } from "@/components/sections/listing-ratings";
 
 const DESCRIPTION =
-  "Tangalle accommodation for up to four: the whole upper floor of Lake View Villa. Two air-conditioned king bedrooms, two bathrooms, a kitchen and a lagoon balcony.";
+  "Tangalle accommodation for up to four: the whole upper floor of Lake View Villa. Two air-conditioned king bedrooms, two bathrooms, kitchen, lagoon balcony.";
 
-export const metadata: Metadata = {
-  title: "Tangalle Accommodation: Two-Bedroom Lagoon Villa",
+export const metadata = pageMeta({
+  title: "Tangalle Lagoon Villa: 2 Bedrooms, Sleeps 4",
   description: DESCRIPTION,
+  path: "/stays",
   keywords: [
+    "villa Tangalle lagoon",
     "Tangalle accommodation",
-    "Tangalle rental",
-    "private room Tangalle",
-    "best places to stay in Tangalle",
-    "Tangalle villa",
-    "Tangalle lagoon stay",
-    "Sri Lanka villa",
-    "private villa",
-    "best rate WhatsApp",
+    "2 bedroom villa Tangalle",
+    "Tangalle villa with kitchen",
+    "family villa Tangalle",
   ],
-  alternates: { canonical: "/stays" },
-  openGraph: {
-    title: "Tangalle Accommodation: Two-Bedroom Lagoon Villa | Lake View Villa",
-    description: DESCRIPTION,
-    url: `${SITE_URL}/stays`,
-    type: "website",
-    images: [
-      {
-        url: "/villa/optimized/drone_view_villa.webp",
-        width: 1200,
-        height: 630,
-        alt: "Lake View Villa Tangalle — lagoon at sunrise",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Tangalle Accommodation: Two-Bedroom Lagoon Villa | Lake View Villa",
-    description: DESCRIPTION,
-    images: ["/villa/optimized/drone_view_villa.webp"],
-  },
-};
+});
 
 // Each space: two photographs and what is in it.
 const SPACES = [

@@ -1,22 +1,18 @@
-import type { Metadata } from "next";
+import { pageMeta } from "@/lib/metadata";
+import { GUIDES } from "@/data/guides";
+import { serializeJsonLd } from "@/lib/utils";
 import SeoJsonLd from "@/components/SeoJsonLd";
 import { SITE_URL } from "@/data/site";
 import { Photo } from "@/components/site/photo";
 import { Nearby } from "@/components/site/nearby";
 
-export const metadata: Metadata = {
-  title: "Things to Do in Tangalle — 12 Local Guides",
+export const metadata = pageMeta({
+  title: `Things to Do in Tangalle — ${GUIDES.length} Local Guides`,
   description:
     "Guides to the best places near Tangalle, with distances from Lake View Villa Tangalle: beaches, lagoon kayaking, turtles, temples, bird watching and safaris.",
-  alternates: { canonical: "/guides" },
-  openGraph: {
-    title: "Things to Do in Tangalle — 12 Local Guides | Lake View Villa Tangalle",
-    description:
-      "Beaches, turtles, temples and safaris near Tangalle, with distances and travel times from Lake View Villa Tangalle.",
-    url: "/guides",
-    images: ["/og"],
-  },
-};
+  path: "/guides",
+  keywords: ["things to do in Tangalle", "best things to do in Tangalle", "Tangalle day trips", "places to visit near Tangalle"],
+});
 
 export default function GuidesPage() {
   return (
@@ -26,6 +22,19 @@ export default function GuidesPage() {
           { name: "Home", url: `${SITE_URL}/` },
           { name: "Guides", url: `${SITE_URL}/guides` },
         ]}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: serializeJsonLd({
+            "@context": "https://schema.org",
+            "@type": "ItemList",
+            name: "Things to do in Tangalle",
+            itemListElement: [...GUIDES]
+              .sort((a, b) => a.distanceKm - b.distanceKm)
+              .map((g, i) => ({ "@type": "ListItem", position: i + 1, name: g.place, url: `${SITE_URL}/guides/${g.slug}` })),
+          }),
+        }}
       />
       <section className="wrap planks pt-10 pb-[clamp(4rem,9vw,8rem)]">
         <div className="col-span-12 lg:col-span-5">

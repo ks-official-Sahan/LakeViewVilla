@@ -3,12 +3,13 @@ import { PHONE, PHONE_TEXT } from "@/lib/enquiry";
 import { PROPERTY, SITE_CONFIG } from "@/data/content";
 import { LISTING_RATINGS } from "@/data/ratings";
 import { LISTINGS } from "@/data/listings";
+import { ARTICLES } from "@/data/articles";
 
 const PAGES = [
   ["/stays", "Stay"],
   ["/gallery", "Gallery"],
   ["/guides", "Guides"],
-  ["/villas-in-tangalle", "Villas in Tangalle"],
+  ...ARTICLES.map((a) => [`/${a.slug}`, a.label] as const),
   ["/visit", "Find us"],
   ["/faq", "Questions"],
 ] as const;

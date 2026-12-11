@@ -20,7 +20,7 @@ const NAMED_BOTS = [
 export function GET() {
   const body = [
     ...NAMED_BOTS.map((bot) => `User-Agent: ${bot}\nAllow: /\n`),
-    `User-Agent: *\n${CONTENT_SIGNAL}\nAllow: /\nDisallow: /api/\nDisallow: /search\n`,
+    `User-Agent: *\n${CONTENT_SIGNAL}\nAllow: /\nDisallow: /api/\n`,
     `Host: ${SITE_URL}\nSitemap: ${SITE_URL}/sitemap.xml\n`,
   ].join("\n");
 

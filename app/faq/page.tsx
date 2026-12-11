@@ -1,5 +1,5 @@
 import { SITE_URL } from "@/data/site";
-import type { Metadata } from "next";
+import { pageMeta } from "@/lib/metadata";
 import SeoJsonLd from "@/components/SeoJsonLd";
 import { FAQ_ITEMS } from "@/data/content";
 import { enquiryLink } from "@/lib/enquiry";
@@ -9,26 +9,18 @@ const TITLE = "Tangalle Villa FAQ — Bookings & Directions";
 const DESCRIPTION =
   "Read our Tangalle villa FAQ. Find direct answers about booking Tangalle stays, Lake View Villa directions, A/C rooms, and local Sri Lankan attractions.";
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
   title: TITLE,
   description: DESCRIPTION,
-  alternates: { canonical: "/faq" },
-  openGraph: {
-    title: `${TITLE} | Lake View Villa`,
-    description: DESCRIPTION,
-    url: `${SITE_URL}/faq`,
-    type: "website",
-    images: [
-      { url: "/villa/optimized/drone_view_villa.webp", width: 1200, height: 630, alt: "Lake View Villa Tangalle" },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: `${TITLE} | Lake View Villa`,
-    description: DESCRIPTION,
-    images: ["/villa/optimized/drone_view_villa.webp"],
-  },
-};
+  path: "/faq",
+  keywords: [
+    "Lake View Villa Tangalle questions",
+    "is Tangalle worth visiting",
+    "best time to visit Tangalle",
+    "how to get to Tangalle from Colombo",
+    "is there a train to Tangalle",
+  ],
+});
 
 const ASK = enquiryLink({ about: "question" });
 

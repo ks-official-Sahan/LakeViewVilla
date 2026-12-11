@@ -15,7 +15,7 @@ export const HIGHLIGHTS = [
 ] as const;
 
 // Each answer opens with the fact asked for, so a search engine or an assistant can quote the first sentence.
-// The last four answer what people search about Tangalle itself.
+// The last five answer what people search about Tangalle itself.
 export const FAQ_ITEMS = [
   {
     question: "Where is Lake View Villa Tangalle located?",
@@ -36,6 +36,21 @@ export const FAQ_ITEMS = [
     question: "Is Lake View Homestay Tangalle the same place?",
     answer:
       "Yes. Some booking sites list Lake View Villa Tangalle as Lake View Homestay or Lake View Home Stay. It is the same house and the same family, in Kadurupokuna South, Tangalle.",
+  },
+  {
+    question: "Does Lake View Villa Tangalle have a kitchen?",
+    answer:
+      "Yes. The upper floor has its own kitchen with a stove, a fridge, a kettle and a washing machine, and a dining table. You can cook for yourself or ask the family to cook.",
+  },
+  {
+    question: "Does Lake View Villa Tangalle have a swimming pool?",
+    answer:
+      `No. The villa is on a lagoon and has no pool. The sea is ${m} m away, and Goyambokka Beach, a sheltered bay for swimming, is 1.1 km by road.`,
+  },
+  {
+    question: "How far is Lake View Villa Tangalle from Tangalle town?",
+    answer:
+      "The villa is 3.3 km from Tangalle bus stand, about 7 minutes by tuk-tuk. The nearest supermarket, Keells, and Tangalle Base Hospital are each 2.6 km away.",
   },
   {
     question: "How many guests does the villa sleep?",
@@ -108,13 +123,25 @@ export const FAQ_ITEMS = [
   {
     question: "How do I get from Colombo to Tangalle?",
     answer:
-      "Tangalle is about 190 km from Colombo by road. The Southern Expressway runs to the Beliatta exit, 8 km from Tangalle, so the drive takes two and a half to three hours; from the international airport allow about three and a half. Expressway buses also run from Colombo to Tangalle.",
+      "Tangalle is about 185 km from Colombo by road, and 212 km from the international airport. The Southern Expressway runs to the Beliatta exit, about 10 km from Tangalle, so the drive takes two and a half to three hours from the city and three to three and a half from the airport. Expressway buses run from Makumbura, at Kottawa, to Tangalle.",
+  },
+  {
+    question: "Is there a train to Tangalle?",
+    answer:
+      "No. The nearest station is Beliatta, about 8 km from Tangalle, at the end of the coast line from Colombo. Trains from Colombo Fort take about four to five hours, and a tuk-tuk covers the rest.",
   },
 ] as const;
 
+// Road distances from the villa's map pin, read from Google Maps on 11 December 2026.
+export const TOWN = [
+  ["Keells supermarket", 2.6, "about 5 minutes by road"],
+  ["Tangalle Base Hospital", 2.6, "about 5 minutes by road"],
+  ["Tangalle bus stand", 3.3, "about 7 minutes by road"],
+] as const;
+
 export const DIRECTIONS = [
-  "From Tangalle town, head towards the lagoon area",
-  "Follow the coastal road for approximately 3km",
+  "From Tangalle bus stand, take the Matara road (A2) west, towards Goyambokka",
+  "The villa is 3.3 km from the bus stand, about 7 minutes by tuk-tuk",
   "Turn left at the Lake View Villa signboard",
   "Call or WhatsApp us for the exact pin location",
 ] as const;

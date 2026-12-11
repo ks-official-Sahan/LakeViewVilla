@@ -187,7 +187,7 @@ export default function DeveloperClient({
                     id="hero-title"
                     className="mt-4 text-center text-4xl font-extrabold leading-tight"
                   >
-                    <span className="text-gradient-primary">Hyper-Luxury</span>
+                    <span className="text-gradient-primary">Hyper-Luxury</span>{" "}
                     <br />
                     Developer
                   </h1>

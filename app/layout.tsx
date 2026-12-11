@@ -11,6 +11,7 @@ import { WebVitals } from "@/components/analytics/web-vitals";
 
 // ✅ New: unified, typed SEO helpers (replaces "@/lib/seo/structured-data")
 import { siteGraph } from "@/lib/seo";
+import { SHARE_IMAGE } from "@/lib/metadata";
 import { siteConfig, SEO_CONFIG } from "@/data/content";
 import { SITE_CONFIG } from "@/data/site";
 import { serializeJsonLd } from "@/lib/utils";
@@ -39,25 +40,7 @@ export const metadata: Metadata = {
     template: "%s | Lake View Villa",
   },
   description: "Lake View Villa Tangalle: a family-hosted villa on a quiet lagoon, 600 m from the sea. Two air-conditioned king bedrooms, sleeps four. Book on WhatsApp.",
-  keywords: [
-    "Lake View Villa Tangalle",
-    "Tangalle villa",
-    "private villa Tangalle",
-    "Tangalle lagoon villa",
-    "Tangalle accommodation",
-    "Tangalle villas",
-    "Tangalle homestay",
-    "best accommodation in Tangalle",
-    "Goyambokka guest house",
-    "things to do in Tangalle",
-    "where to stay in Tangalle",
-    "villa near Goyambokka Beach",
-    "family villa Tangalle",
-    "Tangalle vacation rental",
-    "Sri Lanka south coast villa",
-  ],
   metadataBase: new URL(siteConfig.url),
-  alternates: { canonical: "/" },
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "any", type: "image/x-icon" },
@@ -78,16 +61,14 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: siteConfig.url,
     siteName: siteConfig.name,
-    images: [
-      { url: "/og", width: 1200, height: 630, alt: "Lake View Villa Tangalle — Lagoon view" },
-    ],
+    images: [SHARE_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
     title: SEO_CONFIG.title,
     description:
       "A family-hosted villa on a quiet lagoon in Tangalle, 600 m from the sea. Two king bedrooms, sleeps four.",
-    images: ["/og"],
+    images: [SHARE_IMAGE.url],
   },
   robots: {
     index: true,
@@ -99,6 +80,14 @@ export const metadata: Metadata = {
       "max-image-preview": "large",
       "max-snippet": -1,
     },
+  },
+  category: "travel",
+  // Where the villa is, for the search engines and maps that read these tags.
+  other: {
+    "geo.region": "LK-3",
+    "geo.placename": "Tangalle",
+    "geo.position": `${SITE_CONFIG.coordinates.lat};${SITE_CONFIG.coordinates.lng}`,
+    ICBM: `${SITE_CONFIG.coordinates.lat}, ${SITE_CONFIG.coordinates.lng}`,
   },
   verification: {
     google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || "",
@@ -138,29 +127,6 @@ export default function RootLayout({
           id="ld-graph"
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: serializeJsonLd(graph) }}
-        />
-        <script
-          id="ld-nav"
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: serializeJsonLd({
-              "@context": "https://schema.org",
-              "@type": "SiteNavigationElement",
-              name: ["Home", "Gallery", "Stays", "Visit", "Guides", "FAQ", "Developer"],
-              url: [
-                SITE_CONFIG.primaryDomain,
-                `${SITE_CONFIG.primaryDomain}/gallery`,
-                `${SITE_CONFIG.primaryDomain}/stays`,
-                `${SITE_CONFIG.primaryDomain}/visit`,
-                `${SITE_CONFIG.primaryDomain}/guides`,
-                `${SITE_CONFIG.primaryDomain}/faq`,
-                `${SITE_CONFIG.primaryDomain}/developer`,
-              ],
-              parent: [SITE_CONFIG.primaryDomain],
-              position: 1,
-              isPartOf: SITE_CONFIG.primaryDomain,
-            }),
-          }}
         />
       </head>
       <body className="min-h-svh antialiased">
