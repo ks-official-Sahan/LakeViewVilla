@@ -146,6 +146,7 @@ Rates vary by dates and length of stay. The family answers on WhatsApp: [${PHONE
 - [Find us](${SITE_URL}/visit): map, directions and contact
 - [Questions](${SITE_URL}/faq): answers on booking, meals, transport and the area
 - [Guides](${SITE_URL}/guides): ${GUIDES.length} places to visit from the villa
+- [Villas in Tangalle](${SITE_URL}/villas-in-tangalle): the four areas to stay in and how to choose
 
 ## Guides
 

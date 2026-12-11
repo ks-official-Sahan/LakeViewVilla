@@ -36,6 +36,7 @@ export function organizationSchema(): WithContext<Organization> {
     "@type": "Organization",
     "@id": `${siteConfig.url}/#organization`,
     name: siteConfig.name,
+    alternateName: "Lake View Homestay Tangalle",
     url: siteConfig.url,
     logo: `${siteConfig.url}/apple-icon.png`,
     sameAs: SITE_CONFIG.sameAs, // NEW
@@ -73,6 +74,8 @@ export function vacationRentalSchema() {
     additionalType: "LodgingBusiness",
     "@id": `${siteConfig.url}/#vacationRental`,
     name: SITE_CONFIG.name,
+    // Some booking sites list the villa under this name.
+    alternateName: "Lake View Homestay Tangalle",
     description: siteConfig.description,
     url: siteConfig.url,
     image: images,

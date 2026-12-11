@@ -33,6 +33,11 @@ export const FAQ_ITEMS = [
       `You book the whole upper floor and share it with no other guests: ${o.bedrooms} bedrooms, ${o.bathrooms} bathrooms, a kitchen and a balcony over the lagoon. The host family lives on the ground floor.`,
   },
   {
+    question: "Is Lake View Homestay Tangalle the same place?",
+    answer:
+      "Yes. Some booking sites list Lake View Villa Tangalle as Lake View Homestay or Lake View Home Stay. It is the same house and the same family, in Kadurupokuna South, Tangalle.",
+  },
+  {
     question: "How many guests does the villa sleep?",
     answer:
       `The villa sleeps ${o.max_guests} guests in ${o.bedrooms} bedrooms. Each bedroom has a king bed, air conditioning and its own bathroom. A cot for a child under two is free on request.`,

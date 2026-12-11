@@ -14,6 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE_URL}/gallery`, priority: 0.8, images },
     { url: `${SITE_URL}/faq`, priority: 0.8 },
     { url: `${SITE_URL}/visit`, priority: 0.8 },
+    { url: `${SITE_URL}/villas-in-tangalle`, priority: 0.8 },
     { url: `${SITE_URL}/guides`, priority: 0.8 },
     ...GUIDES.map((g) => ({
       url: `${SITE_URL}/guides/${g.slug}`,

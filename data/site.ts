@@ -41,6 +41,6 @@ export const siteConfig = {
 } as const;
 
 export const SEO_CONFIG = {
-  title: "Private Lagoon Villa in Tangalle, Sri Lanka | Lake View Villa",
+  title: "Lake View Villa Tangalle | Private Lagoon Villa, Sri Lanka",
   description: siteConfig.description,
 } as const;

@@ -8,10 +8,10 @@ import { Photo } from "@/components/site/photo";
 import { ListingRatings, GuestReviews } from "@/components/sections/listing-ratings";
 
 const DESCRIPTION =
-  "Book Tangalle accommodation at Lake View Villa. Check rates and reserve your private room in Tangalle. Perfect for a serene lagoon getaway in Sri Lanka.";
+  "Tangalle accommodation for up to four: the whole upper floor of Lake View Villa. Two air-conditioned king bedrooms, two bathrooms, a kitchen and a lagoon balcony.";
 
 export const metadata: Metadata = {
-  title: "Tangalle Accommodation — Stays & Rates",
+  title: "Tangalle Accommodation: Two-Bedroom Lagoon Villa",
   description: DESCRIPTION,
   keywords: [
     "Tangalle accommodation",
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: "/stays" },
   openGraph: {
-    title: "Tangalle Accommodation — Stays & Rates | Lake View Villa",
+    title: "Tangalle Accommodation: Two-Bedroom Lagoon Villa | Lake View Villa",
     description: DESCRIPTION,
     url: `${SITE_URL}/stays`,
     type: "website",
@@ -41,8 +41,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Tangalle Accommodation — Stays & Rates | Lake View Villa",
-    description: "Book Tangalle accommodation at Lake View Villa. Check rates and reserve your private room in Tangalle.",
+    title: "Tangalle Accommodation: Two-Bedroom Lagoon Villa | Lake View Villa",
+    description: DESCRIPTION,
     images: ["/villa/optimized/drone_view_villa.webp"],
   },
 };

@@ -179,7 +179,10 @@ export default async function HomePage() {
                 Distances are by road from our gate. The family can book a driver, a kayak or a
                 safari jeep for any of these.
               </p>
-              <Link href="/guides" className="btn mt-8">Read all twelve guides</Link>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <Link href="/guides" className="btn">Read all twelve guides</Link>
+                <Link href="/villas-in-tangalle" className="btn">Where to stay in Tangalle</Link>
+              </div>
             </div>
           </div>
           <div className="col-span-12 lg:col-span-6 lg:col-start-7">

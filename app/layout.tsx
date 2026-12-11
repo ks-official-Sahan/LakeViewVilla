@@ -35,7 +35,7 @@ const body = Inter({
 
 export const metadata: Metadata = {
   title: {
-    default: "Private Lagoon Villa in Tangalle, Sri Lanka | Lake View Villa",
+    default: "Lake View Villa Tangalle | Private Lagoon Villa, Sri Lanka",
     template: "%s | Lake View Villa",
   },
   description: "Lake View Villa Tangalle: a family-hosted villa on a quiet lagoon, 600 m from the sea. Two air-conditioned king bedrooms, sleeps four. Book on WhatsApp.",
@@ -72,7 +72,7 @@ export const metadata: Metadata = {
   },
   manifest: "/site.webmanifest",
   openGraph: {
-    title: "Private Lagoon Villa in Tangalle, Sri Lanka | Lake View Villa",
+    title: "Lake View Villa Tangalle | Private Lagoon Villa, Sri Lanka",
     description: "A family-hosted villa on a quiet lagoon in Tangalle, 600 m from the sea. Two air-conditioned king bedrooms, a kitchen and a balcony over the water.",
     type: "website",
     locale: "en_US",

@@ -8,6 +8,7 @@ const PAGES = [
   ["/stays", "Stay"],
   ["/gallery", "Gallery"],
   ["/guides", "Guides"],
+  ["/villas-in-tangalle", "Villas in Tangalle"],
   ["/visit", "Find us"],
   ["/faq", "Questions"],
 ] as const;
