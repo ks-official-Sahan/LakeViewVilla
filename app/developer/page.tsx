@@ -5,9 +5,9 @@ import { serializeJsonLd } from "@/lib/utils";
 import DevClient from "./client";
 import { getGitHub } from "@/lib/github";
 
-const TITLE = "Sahan Sachintha – Full-Stack Engineer";
+const TITLE = "Sahan Sachintha – Full-Stack Software Engineer";
 const DESCRIPTION =
-  "Sahan Sachintha, the full-stack engineer who built the Lake View Villa site. Web apps with Next.js, TypeScript and React. Selected work, GitHub activity and contact.";
+  "Sahan Sachintha, the full-stack software engineer at Datalake Creative who built the Lake View Villa site. Web and mobile products with Next.js, React Native (Expo) and TypeScript. Selected work, GitHub activity and contact.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -37,14 +37,27 @@ export default async function DeveloperPage() {
     "@type": "Person",
     "@id": `${base}/developer#person`,
     name: "Sahan Sachintha",
-    jobTitle: "Full-Stack Engineer",
+    jobTitle: "Full-Stack Software Engineer",
     description: DESCRIPTION,
     url: `${base}/developer`,
     image: "https://github.com/ks-official-sahan.png",
-    knowsAbout: ["Next.js", "React", "TypeScript", "Node.js", "Web performance", "Technical SEO"],
+    knowsAbout: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Node.js",
+      "React Native",
+      "Flutter",
+      "PostgreSQL",
+      "Prisma",
+      "Docker",
+      "Web performance",
+      "Technical SEO",
+    ],
     sameAs: [
       "https://github.com/ks-official-sahan",
       "https://www.linkedin.com/in/sahan-sachintha",
+      "https://x.com/SahanSubasingha",
       "https://sahansachintha.com",
       "https://www.sahansachintha.com",
       "https://sahansachintha.vercel.app",

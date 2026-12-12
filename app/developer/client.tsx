@@ -86,9 +86,9 @@ export default function DeveloperClient({ initial }: { initial?: GH }) {
         <div className="col-span-12 lg:col-span-6">
           <h1 className="settle text-[clamp(2rem,5vw,4.5rem)]">Sahan Sachintha</h1>
           <p className="lede soft mt-8">
-            Full-stack engineer in Sri Lanka. I designed and built this site for Lake View
-            Villa, and I make web apps with Next.js, TypeScript and React, from the first
-            sketch to the deploy.
+            Full-stack software engineer at Datalake Creative, based in Sri Lanka and
+            available for remote work. I designed and built this site for Lake View Villa,
+            and I build web and mobile products, from the first sketch to production.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <a

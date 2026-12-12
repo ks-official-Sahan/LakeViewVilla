@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "CV – Sahan Sachintha",
   description:
-    "CV of Sahan Sachintha, full-stack engineer: Next.js, React, TypeScript and Node.js. Experience, projects, skills and contact.",
+    "CV of Sahan Sachintha, full-stack software engineer at Datalake Creative: Next.js, React, React Native, TypeScript and Node.js. Experience, projects, skills and contact.",
   alternates: { canonical: "/developer/cv" },
   robots: { index: true, follow: true },
 };

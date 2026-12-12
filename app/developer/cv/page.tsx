@@ -6,7 +6,8 @@ import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 
 // Content pulled/normalized from your PDF + GitHub profile
-const PROFILE = `Software Engineering undergraduate (BSc Hons) with a proven record delivering production-grade web, mobile, and desktop apps. Strengths in Next.js, React Native, NestJS, Prisma, Docker, WebSockets, CI/CD, and scalable system design.`;
+// Roles, dates and projects follow the portfolio at sahansachintha.vercel.app (about and works pages).
+const PROFILE = `Full-Stack Software Engineer at Datalake Creative Ltd (UK, remote), building web and mobile products from first sketch to production. Software Engineering undergraduate (BSc Hons) with a record of shipping Android, iOS, web, desktop and admin apps, client websites and POS and inventory systems. Strengths in Next.js, React Native, NestJS, Prisma, Docker, WebSockets, CI/CD, and scalable system design.`;
 
 export default function CVPage() {
   return (
@@ -35,7 +36,7 @@ export default function CVPage() {
               </p>
             </div>
             <div className="text-sm text-muted-foreground">
-              <p>Tangalle, Sri Lanka • Available Worldwide</p>
+              <p>Tangalle, Sri Lanka • Available for remote work</p>
               <p>
                 <a
                   className="underline underline-offset-4"
@@ -84,25 +85,56 @@ export default function CVPage() {
                 <ul className="space-y-5">
                   <li>
                     <p className="font-medium">
-                      Associate Software Engineer (Contract) — Quantum Cod
+                      Software Engineer — Datalake Creative Ltd
                     </p>
-                    <p className="text-xs opacity-70">May 2024 – Sep 2024</p>
+                    <p className="text-xs opacity-70">2025 – Present · Full-time · United Kingdom (Remote)</p>
                     <p className="mt-1 text-sm text-muted-foreground">
-                      Built high-performance web apps (MERN + Prisma),
-                      Dockerized environments, MVC; Java Swing/Windows Forms
-                      systems; cross-team collaboration.
+                      Take products from first commit to the app stores across Android, iOS, web and admin (Wizzie Words, Reaktu). Redis caching, database backup and sync with fallbacks, multi-factor auth, AI-assisted content tooling.
                     </p>
                   </li>
                   <li>
                     <p className="font-medium">
-                      Software Engineer / Co-founder — ImagineCoreX
+                      Software Engineer (Contract) — Evision IT PVT Ltd
                     </p>
-                    <p className="text-xs opacity-70">Sep 2023 – Aug 2025</p>
+                    <p className="text-xs opacity-70">2025 · Sri Lanka</p>
                     <p className="mt-1 text-sm text-muted-foreground">
-                      Led mobile (React Native, Expo, Supabase) and full-stack
-                      (NextJS, NestJS, Prisma, Docker) projects; end-to-end
-                      deployments & CI. Notables: Udocs, Wisebiz.io, Green
-                      Roamer, PPA Web, Ceynapp.
+                      Turned a finance workflow into a clickable demo (Financial Management System for Weeraman Associates), so stakeholders could judge the product by using it.
+                    </p>
+                  </li>
+                  <li>
+                    <p className="font-medium">
+                      Software Engineer (Contract) — CodyZea PVT Ltd
+                    </p>
+                    <p className="text-xs opacity-70">2024 · Sri Lanka</p>
+                    <p className="mt-1 text-sm text-muted-foreground">
+                      Led the team: planned client projects and steered them from kickoff to launch (Ceynap, Ceylonmoss, Luxury POS); ran mentoring programs for new recruits.
+                    </p>
+                  </li>
+                  <li>
+                    <p className="font-medium">
+                      Software Engineer (Part-time) — ImaginecoreX PVT Ltd
+                    </p>
+                    <p className="text-xs opacity-70">2024 · Sri Lanka</p>
+                    <p className="mt-1 text-sm text-muted-foreground">
+                      Part-time role alongside an internship, building web and mobile apps end to end with a team: uDocs (Expo, React Native, Supabase), DownSouth LMS (Next.js, NestJS, Prisma, Docker), Ascaorigin.
+                    </p>
+                  </li>
+                  <li>
+                    <p className="font-medium">
+                      Software Engineer (Contract) — Quantum Cod PVT Ltd
+                    </p>
+                    <p className="text-xs opacity-70">2023 · Sri Lanka</p>
+                    <p className="mt-1 text-sm text-muted-foreground">
+                      Built point-of-sale, inventory and reporting systems from scratch (Ceylon Harvest POS, D-Bone Inventory), plus company websites (Team Alpha Engineering, Serene Villa Hiriketiya).
+                    </p>
+                  </li>
+                  <li>
+                    <p className="font-medium">
+                      Full-Stack Developer — Freelance
+                    </p>
+                    <p className="text-xs opacity-70">2023 – Present · Remote</p>
+                    <p className="mt-1 text-sm text-muted-foreground">
+                      Websites for clients in the UAE and Sri Lanka built to turn visitors into enquiries and bookings: Valorem, QuestSide, Distress Properties in Dubai, Lake View Villa Tangalle.
                     </p>
                   </li>
                   <li>
@@ -124,10 +156,34 @@ export default function CVPage() {
                 </h3>
                 <ul className="space-y-2 text-sm">
                   <li>
+                    <a
+                      className="font-medium underline underline-offset-4"
+                      target="_blank"
+                      href="https://wizziewords.com"
+                      rel="noreferrer"
+                    >
+                      Wizzie Words
+                    </a>{" "}
+                    — dictionary app with a word of the day and vocabulary games;
+                    live on Google Play and the App Store (Datalake Creative).
+                  </li>
+                  <li>
+                    <a
+                      className="font-medium underline underline-offset-4"
+                      target="_blank"
+                      href="https://www.reaktu.com/"
+                      rel="noreferrer"
+                    >
+                      Reaktu
+                    </a>{" "}
+                    — topic-based social platform on Android, iOS and web, with an
+                    admin panel (Datalake Creative).
+                  </li>
+                  <li>
                     <span className="font-medium">
                       Lake View Villa Platform
                     </span>{" "}
-                    — immersive, accessible, high-performance site.
+                    — immersive, accessible, high-performance booking site.
                   </li>
                   <li>
                     <span className="font-medium">Green Roamer</span> — realtime
@@ -150,7 +206,8 @@ export default function CVPage() {
                       rel="noreferrer"
                     >
                       Green Roamer
-                    </a>
+                    </a>{" "}
+                    • PPA Web
                   </li>
                 </ul>
               </div>
@@ -161,10 +218,13 @@ export default function CVPage() {
               <div>
                 <h3 className="mb-2 text-lg font-semibold">Skills</h3>
                 <ul className="space-y-1 text-sm text-muted-foreground">
-                  <li>React, Next.js, TypeScript, React Native</li>
-                  <li>NestJS, Node.js, REST/WebSockets, Prisma</li>
-                  <li>Supabase, PostgreSQL, MySQL, MongoDB</li>
-                  <li>Docker, CI/CD (GitHub Actions)</li>
+                  <li>TypeScript, React, Next.js, Tailwind CSS</li>
+                  <li>React Native, Expo, Flutter</li>
+                  <li>Node.js, NestJS, Express, GraphQL, REST/WebSockets</li>
+                  <li>Python, Java</li>
+                  <li>Prisma, Supabase, PostgreSQL, MySQL, MongoDB, Redis</li>
+                  <li>Docker, AWS, Vercel, Cloudflare, CI/CD (GitHub Actions)</li>
+                  <li>Figma</li>
                 </ul>
               </div>
 
@@ -187,6 +247,16 @@ export default function CVPage() {
                       rel="noreferrer"
                     >
                       sahansachintha.vercel.app
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      className="underline underline-offset-4"
+                      href="https://www.linkedin.com/in/sahan-sachintha"
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      linkedin.com/in/sahan-sachintha
                     </a>
                   </li>
                   <li>

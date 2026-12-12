@@ -21,7 +21,7 @@ export async function GET() {
           SAHAN SACHINTHA
         </div>
         <div style={{ marginTop: 28, fontSize: 40, color: "#5a554d" }}>
-          Full-stack engineer · Next.js, TypeScript, React
+          Full-stack software engineer · Web and mobile
         </div>
         <div
           style={{
