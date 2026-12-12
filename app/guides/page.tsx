@@ -14,6 +14,8 @@ export const metadata = pageMeta({
   keywords: ["things to do in Tangalle", "best things to do in Tangalle", "Tangalle day trips", "places to visit near Tangalle"],
 });
 
+const km = (slug: string) => GUIDES.find((g) => g.slug === slug)!.distanceKm;
+
 export default function GuidesPage() {
   return (
     <>
@@ -42,6 +44,13 @@ export default function GuidesPage() {
           <p className="lede soft mt-8">
             Twelve places worth the trip from Lake View Villa Tangalle, nearest first, with the
             road distance and drive time from our gate.
+          </p>
+          <p className="soft mt-6">
+            The nearest swim is Goyambokka Beach, {km("goyambokka-beach")} km away. West along the
+            coast road, Hummanaya Blowhole, Blue Beach Island and the surf bay at Hiriketiya fit
+            into one half-day. East are the nesting turtles at Rekawa and the birds of Kalametiya.
+            Inland, Mulkirigala Rock Temple is a morning climb, and Yala and Udawalawe national
+            parks are safari day trips.
           </p>
           <Photo
             name="beach_img_01"
