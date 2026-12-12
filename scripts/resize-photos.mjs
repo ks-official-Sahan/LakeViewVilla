@@ -18,7 +18,8 @@ for (const dir of DIRS) {
       const dest = path.join(out, `${f.slice(0, -5)}-${w}.webp`);
       const done = await fs.stat(dest).then((s) => s.mtimeMs >= age, () => false);
       if (done) return;
-      await img.clone().resize({ width: w, withoutEnlargement: true }).webp({ quality: 72 }).toFile(dest);
+      // Big copies fill a screen at most once: a lower quality there saves the most bytes for the least loss.
+      await img.clone().resize({ width: w, withoutEnlargement: true }).webp({ quality: w >= 1280 ? 62 : 72 }).toFile(dest);
       made++;
     }));
   }

@@ -51,18 +51,24 @@ export function Pointer() {
     let cx = 0;
     let cy = 0;
     let frame = 0;
-    const tick = () => {
+    let last = 0;
+    const tick = (now: number) => {
+      // Same feel at 60 and 120 Hz: closes 1 - 1/e of the gap every 40 ms; a long gap (a hidden tab) jumps.
+      const k = last ? 1 - Math.exp(-Math.min(now - last, 100) / 40) : 0.35;
+      last = now;
       const dx = x - cx;
       const dy = y - cy;
-      cx += dx * 0.18;
-      cy += dy * 0.18;
+      cx += dx * k;
+      cy += dy * k;
       // Stretched along its path as far as it lags behind: the liquid part.
       const s = Math.min(Math.hypot(dx, dy) / 150, 0.45);
       el.style.transform = `translate(${cx}px,${cy}px) rotate(${Math.atan2(dy, dx)}rad) scale(${1 + s},${1 - s / 2})`;
       frame = Math.abs(dx) + Math.abs(dy) > 0.2 ? requestAnimationFrame(tick) : 0;
+      if (!frame) last = 0;
     };
     const over = (t: Element | null) => {
-      el.dataset.over = !t ? "" : t.closest(LENS) ? "photo" : t.closest(TEXT) ? "text" : t.closest(LINK) ? "link" : "";
+      const v = !t ? "" : t.closest(LENS) ? "photo" : t.closest(TEXT) ? "text" : t.closest(LINK) ? "link" : "";
+      if (el.dataset.over !== v) el.dataset.over = v;
     };
     addEventListener(
       "pointermove",

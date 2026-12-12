@@ -29,6 +29,7 @@ export function Drum({ photos }: { photos: readonly Photo[] }) {
     let hover = false;
     let seen = false;
     let drag: { x: number; from: number; t: number; card?: number; moved: boolean } | undefined;
+    let touched = 0; // the last time a hand moved it: the clock waits a while after that
 
     const cards = [...el.children] as HTMLElement[];
     // --d: each photograph's place from the front, wrapped round the ring (-n/2 to n/2).
@@ -47,8 +48,8 @@ export function Drum({ photos }: { photos: readonly Photo[] }) {
       const dt = Math.min((now - last) / 1000, 1 / 30);
       last = now;
       if (!drag) {
-        // A spring under critical damping: it swings past the photograph once, then settles.
-        vel += (150 * (target - pos) - 12 * vel) * dt;
+        // A spring just under critical damping (ratio 0.7): it lands with the slightest give, no wobble.
+        vel += (180 * (target - pos) - 19 * vel) * dt;
         pos += vel * dt;
       }
       paint();
@@ -71,7 +72,10 @@ export function Drum({ photos }: { photos: readonly Photo[] }) {
         frame = requestAnimationFrame(tick);
       }
     };
-    step.current = (by) => go(Math.round(target) + by);
+    step.current = (by) => {
+      touched = performance.now();
+      go(Math.round(target) + by);
+    };
     go(0);
 
     const ac = new AbortController();
@@ -84,6 +88,7 @@ export function Drum({ photos }: { photos: readonly Photo[] }) {
         const card = (e.target as Element).closest<HTMLElement>("[data-k]");
         drag = { x: e.clientX, from: pos, t: e.timeStamp, card: card ? Number(card.dataset.k) : undefined, moved: false };
         vel = 0; // a press catches it mid-turn
+        touched = performance.now();
         go(target);
       },
       on
@@ -103,11 +108,13 @@ export function Drum({ photos }: { photos: readonly Photo[] }) {
       },
       on
     );
-    const up = () => {
+    const up = (e: PointerEvent) => {
       if (!drag) return;
       const d = drag;
       drag = undefined;
+      touched = performance.now();
       if (d.moved) {
+        if (e.timeStamp - d.t > 80) vel = 0; // the hand stopped before letting go: no throw
         // Thrown: it carries on with the hand's speed, then lands on the nearest photograph.
         go(Math.round(pos + Math.max(-6, Math.min(6, vel * 0.3))));
       } else if (d.card !== undefined) {
@@ -125,7 +132,7 @@ export function Drum({ photos }: { photos: readonly Photo[] }) {
     const io = new IntersectionObserver(([e]) => (seen = e.isIntersecting));
     io.observe(el);
     const auto = setInterval(() => {
-      if (moving && seen && !hover && !drag && !document.hidden && el.dataset.paused !== "true") go(Math.round(target) + 1);
+      if (moving && seen && !hover && !drag && !document.hidden && el.dataset.paused !== "true" && performance.now() - touched > 5000) go(Math.round(target) + 1);
     }, 3000);
 
     return () => {
@@ -137,7 +144,15 @@ export function Drum({ photos }: { photos: readonly Photo[] }) {
   }, [photos]);
 
   return (
-    <div className="flex flex-col items-center gap-[clamp(0.75rem,2svh,1.5rem)]">
+    <div
+      className="flex flex-col items-center gap-[clamp(0.75rem,2svh,1.5rem)]"
+      onKeyDown={(e) => {
+        const by = e.key === "ArrowLeft" ? -1 : e.key === "ArrowRight" ? 1 : 0;
+        if (!by) return;
+        e.preventDefault();
+        step.current(by);
+      }}
+    >
       <div
         ref={ref}
         className="drum w-full"
