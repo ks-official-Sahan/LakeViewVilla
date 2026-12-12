@@ -1,24 +1,31 @@
 import Link from "next/link";
-import { PHONE, PHONE_TEXT } from "@/lib/enquiry";
-import { PROPERTY, SITE_CONFIG } from "@/data/content";
+import { PHONE, PHONE_TEXT, enquiryLink } from "@/lib/enquiry";
+import { PROPERTY } from "@/data/content";
 import { LISTING_RATINGS } from "@/data/ratings";
 import { LISTINGS } from "@/data/listings";
-import { ARTICLES } from "@/data/articles";
 
 const PAGES = [
   ["/stays", "Stay"],
   ["/gallery", "Gallery"],
   ["/guides", "Guides"],
-  ...ARTICLES.map((a) => [`/${a.slug}`, a.label] as const),
+  ["/blog", "Blog"],
   ["/visit", "Find us"],
   ["/faq", "Questions"],
 ] as const;
 
+const ELSEWHERE = [
+  ...LISTING_RATINGS.map((r) => [r.url, r.platform] as const),
+  [LISTINGS.instagram.url, "Instagram"] as const,
+];
+
+// Phones get 44px rows to tap; wider screens, with a pointer, keep the tighter list.
+const ROW = "flex min-h-11 items-center md:min-h-0 md:py-1";
+
 export function Footer() {
   return (
     <footer className="border-t border-(--line)">
-      <div className="wrap planks py-16">
-        <div className="col-span-12 md:col-span-5">
+      <div className="wrap planks gap-y-10 pt-14 pb-10 md:gap-y-12 md:pt-16">
+        <div className="col-span-12 lg:col-span-4">
           <p className="display text-3xl">Lake View Villa</p>
           <p className="eyebrow mt-3">Tangalle · Sri Lanka</p>
           <address className="soft mt-6 not-italic">
@@ -26,11 +33,28 @@ export function Footer() {
             <br />
             Tangalle, Southern Province
           </address>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <a
+              className="btn btn-book"
+              href={enquiryLink()}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Message us on WhatsApp
+            </a>
+            <a className="btn" href={`tel:${PHONE}`}>
+              <span className="numeral">{PHONE_TEXT}</span>
+            </a>
+          </div>
         </div>
-        <nav aria-label="Pages" className="col-span-6 md:col-span-2">
-          <ul className="space-y-2">
+
+        <nav aria-labelledby="footer-pages" className="col-span-6 md:col-span-4 lg:col-span-2 lg:col-start-6">
+          <h2 id="footer-pages" className="soft text-sm font-semibold">
+            The villa
+          </h2>
+          <ul className="mt-2 md:mt-3">
             {PAGES.map(([href, label]) => (
-              <li key={href}>
+              <li key={href} className={ROW}>
                 <Link className="link" href={href}>
                   {label}
                 </Link>
@@ -38,43 +62,37 @@ export function Footer() {
             ))}
           </ul>
         </nav>
-        <ul className="col-span-6 space-y-2 md:col-span-2">
-          {LISTING_RATINGS.map((r) => (
-            <li key={r.platform}>
-              <a className="link" href={r.url} target="_blank" rel="noopener noreferrer">
-                {r.platform}
-              </a>
-            </li>
-          ))}
-          <li>
-            <a
-              className="link"
-              href={LISTINGS.instagram.url}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Instagram
-            </a>
-          </li>
-        </ul>
-        <ul className="col-span-12 space-y-2 md:col-span-3">
-          <li>
-            <a className="link numeral text-xl" href={`tel:${PHONE}`}>
-              {PHONE_TEXT}
-            </a>
-          </li>
-          <li>
+
+        <div className="col-span-6 md:col-span-4 lg:col-span-2">
+          <h2 className="soft text-sm font-semibold">Book or follow</h2>
+          <ul className="mt-2 md:mt-3">
+            {ELSEWHERE.map(([href, label]) => (
+              <li key={label} className={ROW}>
+                <a className="link" href={href} target="_blank" rel="noopener noreferrer">
+                  {label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="col-span-12 md:col-span-4 lg:col-span-3">
+          <h2 className="soft text-sm font-semibold">Write to us</h2>
+          <p className={`${ROW} mt-2 md:mt-3`}>
             <a className="link break-all" href={`mailto:${PROPERTY.email}`}>
               {PROPERTY.email}
             </a>
-          </li>
-        </ul>
-        <p className="soft col-span-12 mt-8 text-sm">
-          Photographs of the villa are our own. Other photographs are credited on their pages.{" "}
-          <Link className="link" href="/developer">
-            Site by Sahan
-          </Link>
-        </p>
+          </p>
+        </div>
+
+        <div className="soft col-span-12 flex flex-col gap-2 border-t border-(--line) pt-6 text-sm md:flex-row md:items-center md:justify-between">
+          <p>Photographs of the villa are our own. Other photographs are credited on their pages.</p>
+          <p className={ROW}>
+            <Link className="link" href="/developer">
+              Site by Sahan
+            </Link>
+          </p>
+        </div>
       </div>
     </footer>
   );
