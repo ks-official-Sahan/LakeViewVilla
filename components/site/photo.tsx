@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { Img as Image } from "@/components/site/img";
 
 const SRC = (name: string) => `/villa/optimized/${name}.webp`;
 

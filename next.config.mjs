@@ -58,9 +58,8 @@ const nextConfig = {
 
   skipTrailingSlashRedirect: true,
   images: {
-    // Vercel's resizer is metered (its quota ran out and answered 402), so photos are resized at build.
-    loader: "custom",
-    loaderFile: "./lib/image-loader.mjs",
+    // Vercel's resizer is primary. It is metered and answered 402 once its quota ran out, so
+    // components/site/img.tsx falls back to the copies resized at build (lib/image-loader.mjs).
     deviceSizes: WIDTHS,
     imageSizes: [256],
     // Photos change only by a new file name, so the CDN keeps each resized copy for 31 days.

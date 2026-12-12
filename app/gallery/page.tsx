@@ -1,6 +1,6 @@
 import { SITE_URL } from "@/data/site";
 import { pageMeta } from "@/lib/metadata";
-import Image from "next/image";
+import { Img as Image } from "@/components/site/img";
 import { PROPERTY } from "@/data/content";
 import { breadcrumbSchema } from "@/lib/seo";
 import { serializeJsonLd } from "@/lib/utils";
