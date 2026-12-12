@@ -556,7 +556,7 @@
 
   .sea .foam {
     stroke: #fff;
-    stroke-width: 3;
+    stroke-width: 6;
   }
 
   .sea .lace {
@@ -567,8 +567,8 @@
 
   :root[data-theme="dark"] .sea .foam {
     stroke: color-mix(in srgb, #fff 35%, var(--sea));
-    stroke-width: 2;
-    opacity: 0.55;
+    stroke-width: 4;
+    opacity: 0.4;
   }
 
   /* Run-up quick and slowing, backwash slow; the wave thins out as it draws back. */

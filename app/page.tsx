@@ -97,14 +97,24 @@ export default async function HomePage() {
                 <stop offset="0" style={{ stopColor: "var(--sea)", stopOpacity: 0.34 }} />
                 <stop offset="1" style={{ stopColor: "var(--sea)", stopOpacity: 0.06 }} />
               </linearGradient>
+              {/* Foam from above: noise tears the line's edges, a second thresholded noise opens holes in it. Static, so it rasterises once. */}
+              <filter id="froth" x="-2%" y="-60%" width="104%" height="220%">
+                <feTurbulence type="fractalNoise" baseFrequency="0.015 0.11" numOctaves="3" seed="4" result="n" />
+                <feDisplacementMap in="SourceGraphic" in2="n" scale="12" xChannelSelector="R" yChannelSelector="G" result="d" />
+                <feTurbulence type="fractalNoise" baseFrequency="0.05 0.3" numOctaves="2" seed="9" />
+                <feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 9 -3.9" result="holes" />
+                <feComposite in="d" in2="holes" operator="in" />
+              </filter>
             </defs>
             <path d={`${SHORE[0]}V-200H-60Z`} fill="url(#deep)" transform="translate(0 -30)" />
           </svg>
           {SHORE.map((d, i) => (
             <svg key={i} viewBox="0 0 1440 400" preserveAspectRatio="none" style={{ "--i": i } as React.CSSProperties}>
               <path d={`${d}V-200H-60Z`} />
-              <path d={d} className="foam" />
-              <path d={d} className="lace" />
+              <g filter="url(#froth)">
+                <path d={d} className="foam" />
+                <path d={d} className="lace" />
+              </g>
             </svg>
           ))}
         </div>
