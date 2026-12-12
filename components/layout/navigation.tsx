@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type CSSProperties } from "react";
 import { usePathname } from "next/navigation";
 import { X } from "lucide-react";
 import { Fab } from "./fab";
@@ -18,6 +18,25 @@ export function Navigation() {
   const path = usePathname();
   const menu = useRef<HTMLDialogElement>(null);
   const close = () => menu.current?.close();
+  // Where a touch on the open menu began: a flick to the right closes it, like pushing it back.
+  const touch = useRef<{ x: number; y: number } | null>(null);
+  // The page is kept clipped to one screen ([data-pushed], globals.css) until it is back to full size.
+  const settle = useRef(0);
+  const open = () => {
+    const page = document.querySelector<HTMLElement>(".page");
+    clearTimeout(settle.current);
+    if (page) {
+      // The page steps aside about the middle of the screen, wherever it is scrolled to.
+      page.style.setProperty("--sy", `${scrollY}px`);
+      page.dataset.pushed = "";
+    }
+    menu.current?.showModal();
+  };
+  const closed = () => {
+    const page = document.querySelector<HTMLElement>(".page");
+    const moving = document.documentElement.classList.contains("motion");
+    settle.current = window.setTimeout(() => page && delete page.dataset.pushed, moving ? 700 : 0);
+  };
   // A new page closes the menu, whichever way it was reached.
   useEffect(() => {
     menu.current?.close();
@@ -31,13 +50,15 @@ export function Navigation() {
   }, []);
 
   const links = (className: string, onClick?: () => void) =>
-    NAV.map((n) => (
+    NAV.map((n, i) => (
       <Link
         key={n.href}
         href={n.href}
         aria-current={path.startsWith(n.href) ? "page" : undefined}
         className={className}
         onClick={onClick}
+        // Its place in the list, so the side menu's rows can follow one another in.
+        style={{ "--i": i } as CSSProperties}
       >
         {n.label}
       </Link>
@@ -51,7 +72,7 @@ export function Navigation() {
       >
         Skip to content
       </a>
-      <header className="sticky top-0 z-40 h-(--head) border-b border-(--line) bg-(--glass) backdrop-blur-md">
+      <header className="head sticky top-0 z-40 h-(--head) border-b border-(--line) bg-(--glass) backdrop-blur-md">
         <div className="wrap flex h-full items-center justify-between gap-2 sm:gap-4">
           <Link href="/" className="display py-2 text-[clamp(0.8rem,4.4vw,1.05rem)] leading-none whitespace-nowrap sm:text-[1.25rem]" >
             Lake View Villa{" "}
@@ -97,11 +118,7 @@ export function Navigation() {
               aria-label="Open the menu"
               aria-haspopup="dialog"
               aria-controls="menu"
-              onClick={() => {
-                // The page steps aside about the middle of the screen, wherever it is scrolled to.
-                document.querySelector<HTMLElement>(".page")?.style.setProperty("--sy", `${scrollY}px`);
-                menu.current?.showModal();
-              }}
+              onClick={open}
             >
               <svg viewBox="0 0 24 24" className="size-5" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
                 <path d="M4 8.5h16M4 15.5h16" />
@@ -121,6 +138,18 @@ export function Navigation() {
         aria-label="Menu"
         // A tap on the dimmed page beside the panel closes it.
         onClick={(e) => e.target === e.currentTarget && close()}
+        onClose={closed}
+        onTouchStart={(e) => {
+          touch.current = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+        }}
+        onTouchEnd={(e) => {
+          const t = touch.current;
+          touch.current = null;
+          if (!t) return;
+          const dx = e.changedTouches[0].clientX - t.x;
+          const dy = e.changedTouches[0].clientY - t.y;
+          if (dx > 48 && dx > Math.abs(dy) * 1.5) close();
+        }}
       >
         <div className="menu-in">
           <form method="dialog" className="flex justify-end">
@@ -129,7 +158,7 @@ export function Navigation() {
             </button>
           </form>
           <nav>{links("", close)}</nav>
-          <Link href="/#dates" className="btn btn-book w-full" onClick={close}>
+          <Link href="/#dates" className="btn btn-book w-full" onClick={close} style={{ "--i": NAV.length } as CSSProperties}>
             Check dates
           </Link>
         </div>

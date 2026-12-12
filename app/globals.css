@@ -670,15 +670,39 @@
     transform: rotate(45deg);
   }
 
+  /* ------------------------------- header ------------------------------- */
+  /*
+   * At the top of a page the header is clear, so the sea runs up behind it; once the page moves it
+   * frosts over, so text sliding beneath stays readable. Driven by the scroll position itself, no script.
+   * Browsers without scroll-driven animations keep the frosted header throughout.
+   */
+  @supports (animation-timeline: scroll()) {
+    .head {
+      animation: head-frost linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 4rem;
+    }
+
+    @keyframes head-frost {
+      from {
+        border-color: transparent;
+        background-color: transparent;
+        backdrop-filter: none;
+      }
+    }
+  }
+
   /* ------------------------------- hero ------------------------------- */
   .hero {
     display: flex;
     flex-direction: column;
     justify-content: center;
     gap: clamp(1.5rem, 4svh, 3rem);
+    /* Up under the clear header, so the sea starts at the top of the window. */
+    margin-top: calc(var(--head) * -1);
     /* Sized by the window's height as well as its width, so a short window still shows it all. */
-    min-height: calc(100svh - var(--head));
-    padding-block: clamp(1.5rem, 5svh, 3.5rem) clamp(3.5rem, 8svh, 6rem);
+    min-height: 100svh;
+    padding-block: calc(var(--head) + clamp(1.5rem, 5svh, 3.5rem)) clamp(3.5rem, 8svh, 6rem);
     overflow: clip;
     text-align: center;
   }
@@ -889,11 +913,14 @@
 
   /*
    * The side menu (components/layout/navigation.tsx): a modal dialog at the right edge. It pushes rather
-   * than covers: the page shrinks, steps left and dims, and the menu sits beside it on the band colour.
-   * The push is driven from :has(), so nothing about it is rendered on the server.
+   * than covers: the page shrinks to 86%, slides left and dims, and the menu is uncovered underneath it,
+   * on the band colour. The dialog itself is see-through, so the page's shadow falls across the menu.
+   * Everything is driven from :has() and [open], so nothing about it is rendered on the server.
    */
   :root {
-    --menu-w: min(19rem, 80vw);
+    --menu-w: min(19rem, 70vw);
+    /* A damped spring (about 4% overshoot), for moves that should feel thrown rather than timed. */
+    --spring: linear(0, 0.035, 0.123, 0.239, 0.367, 0.494, 0.611, 0.715, 0.803, 0.874, 0.929, 0.971, 1, 1.02, 1.032, 1.037, 1.038, 1.037, 1.033, 1.028, 1.024, 1.019, 1.014, 1.01, 1.007, 1.004, 1.002, 1.001, 1);
   }
 
   .menu {
@@ -906,16 +933,15 @@
     margin: 0;
     padding: 0;
     border: 0;
-    background: var(--band);
+    background: transparent;
     color: var(--ink);
+    overscroll-behavior: contain;
+    touch-action: pan-y;
   }
 
+  /* The dim lives on the page (.page::after), so it stops at the page's edge and the menu stays bright. */
   .menu::backdrop {
-    background: rgb(18 17 16 / 0.28);
-  }
-
-  [data-theme="dark"] .menu::backdrop {
-    background: rgb(0 0 0 / 0.5);
+    background: transparent;
   }
 
   .menu-in {
@@ -923,15 +949,16 @@
     flex-direction: column;
     height: 100%;
     overflow-y: auto;
-    /* The close button lands where the menu button was. */
+    /* The close button lands level with the menu button. */
     padding: max(calc((var(--head) - 3rem) / 2), env(safe-area-inset-top)) 1.25rem
       calc(1.25rem + env(safe-area-inset-bottom));
   }
 
+  /* The list sits low, in the thumb's reach, with the one action that matters last and nearest. */
   .menu nav {
     display: flex;
     flex-direction: column;
-    margin-block: 1.5rem;
+    margin-block: auto 1.5rem;
   }
 
   /* Large rows split by hairlines: easy to hit with a thumb, read as one list. */
@@ -948,18 +975,18 @@
     transition: color 0.2s ease-out, translate 0.2s ease-out;
   }
 
+  .menu nav a:first-child {
+    border-top: 1px solid var(--line);
+  }
+
   .menu nav a:hover,
-  .menu nav a:focus-visible {
+  .menu nav a:focus-visible,
+  .menu nav a:active {
     translate: 0.25rem 0;
   }
 
   .menu nav a[aria-current] {
     color: var(--accent);
-  }
-
-  /* The one action that matters, last and nearest the thumb. */
-  .menu .btn-book {
-    margin-top: auto;
   }
 
   html:has(.menu[open]) {
@@ -970,14 +997,67 @@
     background: var(--band);
   }
 
-  body:has(.menu[open]) .page {
-    transform-origin: 100% calc(var(--sy, 0px) + 50svh);
+  .page {
+    position: relative;
+  }
+
+  .page::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 60;
+    background: rgb(18 17 16 / 0.22);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  [data-theme="dark"] .page::after {
+    background: rgb(0 0 0 / 0.45);
+  }
+
+  /*
+   * Only the screenful in view is kept, as a card with round corners (--sy is the scroll position when the
+   * menu opened). [data-pushed] stays on until the page is back to full size, so the close is clipped too.
+   */
+  .page[data-pushed] {
+    clip-path: inset(var(--sy) 0 calc(100% - var(--sy) - 100dvh) round 1.75rem);
+  }
+
+  body:has(.menu[open]) .page,
+  body:has(.menu[open])::before {
     scale: 0.86;
     translate: calc(var(--menu-w) * -1) 0;
-    overflow: clip;
-    border-radius: 1.5rem;
+  }
+
+  body:has(.menu[open]) .page {
+    transform-origin: 100% calc(var(--sy, 0px) + 50dvh);
     background: var(--ground);
-    box-shadow: 0 24px 60px -12px rgb(0 0 0 / 0.35);
+  }
+
+  /* The card's shadow, cast on the band behind: the clip would cut a shadow drawn by the page itself. */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    border-radius: 1.75rem;
+    box-shadow: 0 30px 70px -16px rgb(0 0 0 / 0.4);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* Dark mode: a shadow vanishes, so the card's edge catches the light instead. */
+  [data-theme="dark"] body::before {
+    box-shadow: 0 0 0 1px rgb(255 255 255 / 0.1), 0 30px 70px -16px rgb(0 0 0 / 0.7);
+  }
+
+  body:has(.menu[open])::before {
+    opacity: 1;
+  }
+
+  body:has(.menu[open]) .page::after {
+    opacity: 1;
+    visibility: visible;
   }
 
   /* While the page is moved, the floating button would anchor to it: it waits for the menu to close. */
@@ -985,45 +1065,65 @@
     visibility: hidden;
   }
 
-  .motion .page {
+  /*
+   * Motion. Transitions, not keyframes, so a tap mid-way turns the move round from where it is.
+   * The page is thrown on a spring; the menu underneath drifts a little the same way (parallax) and its
+   * rows follow one after another.
+   */
+  .motion .page,
+  .motion body::before {
     transition:
-      scale 0.5s var(--ease-out-expo),
-      translate 0.5s var(--ease-out-expo),
-      border-radius 0.5s var(--ease-out-expo);
+      scale 0.7s var(--spring),
+      translate 0.7s var(--spring),
+      opacity 0.3s ease-out;
+  }
+
+  .motion .page::after {
+    transition:
+      opacity 0.35s ease-out,
+      visibility 0.35s allow-discrete;
   }
 
   .motion .menu {
     transition:
-      translate 0.5s var(--ease-out-expo),
+      translate 0.7s var(--spring),
       opacity 0.3s ease-out,
-      overlay 0.5s allow-discrete,
-      display 0.5s allow-discrete;
+      overlay 0.7s allow-discrete,
+      display 0.7s allow-discrete;
   }
 
   .motion .menu:not([open]) {
-    translate: 30% 0;
+    translate: 4rem 0;
     opacity: 0;
   }
 
-  .motion .menu::backdrop {
+  .motion .menu nav a,
+  .motion .menu .btn-book {
     transition:
-      background-color 0.4s ease-out,
-      overlay 0.5s allow-discrete,
-      display 0.5s allow-discrete;
+      color 0.2s ease-out,
+      translate 0.6s var(--spring) calc(var(--i, 0) * 40ms + 60ms),
+      opacity 0.4s ease-out calc(var(--i, 0) * 40ms + 60ms);
   }
 
-  .motion .menu:not([open])::backdrop {
-    background-color: transparent;
+  .motion .menu[open] nav a:is(:hover, :focus-visible, :active) {
+    transition-delay: 0s;
+  }
+
+  .motion .menu:not([open]) :is(nav a, .btn-book) {
+    translate: 1.5rem 0;
+    opacity: 0;
+    transition-delay: 0s;
   }
 
   @starting-style {
     .motion .menu[open] {
-      translate: 30% 0;
+      translate: 4rem 0;
       opacity: 0;
     }
 
-    .motion .menu[open]::backdrop {
-      background-color: transparent;
+    .motion .menu[open] :is(nav a, .btn-book) {
+      translate: 1.5rem 0;
+      opacity: 0;
     }
   }
 
