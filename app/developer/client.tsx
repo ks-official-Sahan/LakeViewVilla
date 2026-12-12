@@ -1,93 +1,76 @@
 "use client";
 
 import useSWR from "swr";
-import * as React from "react";
 import Link from "next/link";
-import {
-  motion,
-  useReducedMotion,
-  useScroll,
-  useTransform,
-} from "framer-motion";
-import {
-  Mail,
-  ExternalLink,
-  ShieldCheck,
-  Globe,
-  MapPin,
-  Calendar,
-  Activity,
-  Star,
-  GitFork,
-  Zap,
-} from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { Progress } from "@/components/ui/progress";
-import { Separator } from "@/components/ui/separator";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { MagicCard } from "@/components/ui/magic-card";
-import { Spotlight } from "@/components/ui/spotlight";
-import { ErrorBoundary } from "@/components/error-boundary";
-import FloatingAudioSwitch from "@/components/FloatingAudioSwitch";
-import { AudioProvider } from "@/context/AudioContext";
-import Particals from "@/components/ui2/Particles";
+import { ArrowUpRight, Mail } from "lucide-react";
 import {
   IconBrandGithub,
   IconBrandLinkedin,
   IconBrandWhatsapp,
 } from "@tabler/icons-react";
 
+type Repo = {
+  id: number;
+  name: string;
+  html_url: string;
+  description?: string | null;
+  updated_at: string;
+  stargazers_count: number;
+  language?: string | null;
+};
+
 type GH = {
   user?: {
     login: string;
     name?: string;
     html_url: string;
-    avatar_url: string;
     bio?: string;
     followers: number;
-    following: number;
     public_repos: number;
-    location?: string;
   };
-  repos?: any[];
-  pinned?: any[];
+  repos?: Repo[];
+  pinned?: Repo[];
   events?: {
     id: string;
     type: string;
     repo: { name: string; url: string };
     created_at: string;
   }[];
-  ts?: number;
-  error?: boolean;
 };
 
 type Status = {
-  results: {
-    label: string;
-    url: string;
-    ok: boolean;
-    status: number;
-    latency: number;
-  }[];
-  best?: { url: string };
-  ts?: number;
+  results: { label: string; url: string; ok: boolean; latency: number }[];
 };
+
+const PORTFOLIO = "https://sahansachintha.vercel.app";
+const GITHUB = "https://github.com/ks-official-sahan";
+const EMAIL = "mailto:ks.official.sahan@gmail.com";
+const WHATSAPP =
+  "https://wa.me/94768701148?text=Hello%20Sahan.%20I%20want%20to%20contact%20you.%20I%20saw%20your%20portfolio%20from%20lake%20view%20villa.";
 
 const fetcher = (u: string) => fetch(u).then((r) => r.json());
 
-export default function DeveloperClient({
-  initial,
-  statusInitial,
-}: {
-  initial: GH | null;
-  statusInitial: Status | null;
-}) {
-  const prefersReducedMotion = useReducedMotion();
+// Fixed locale and zone so every visitor sees the same date.
+const day = (iso: string) =>
+  new Date(iso).toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    timeZone: "UTC",
+  });
 
-  // SWR tuned for stability + UX
-  const { data: gh } = useSWR<GH>("/api/dev/github", fetcher, {
-    fallbackData: initial ?? undefined,
+const EVENT_LABEL: Record<string, string> = {
+  PushEvent: "Pushed to",
+  CreateEvent: "Created",
+  PullRequestEvent: "Pull request in",
+  IssuesEvent: "Issue in",
+  WatchEvent: "Starred",
+  ForkEvent: "Forked",
+  ReleaseEvent: "Released",
+};
+
+export default function DeveloperClient() {
+  const { data: gh, error } = useSWR<GH>("/api/dev/github", fetcher, {
     refreshInterval: 60_000,
     keepPreviousData: true,
     revalidateOnFocus: false,
@@ -95,7 +78,6 @@ export default function DeveloperClient({
   });
 
   const { data: status } = useSWR<Status>("/api/dev/status", fetcher, {
-    fallbackData: statusInitial ?? undefined,
     refreshInterval: 30_000,
     keepPreviousData: true,
     revalidateOnFocus: false,
@@ -103,458 +85,143 @@ export default function DeveloperClient({
   });
 
   const user = gh?.user;
-  const pinned = gh?.pinned ?? [];
-  const repos = gh?.repos ?? [];
-  const events = gh?.events ?? [];
+  const work = (gh?.pinned?.length ? gh.pinned : gh?.repos ?? []).slice(0, 6);
+  const events = (gh?.events ?? []).slice(0, 8);
 
-  // Status selector (pick best latency; user can override)
-  const [target, setTarget] = React.useState<string | null>(null);
-  const best = React.useMemo(() => {
-    if (target) return target;
-    const ok = (status?.results || []).filter((r) => r.ok);
-    if (!ok.length) return status?.best?.url || "https://sahansachintha.com";
-    const fastest = ok.reduce((a, b) => (a.latency < b.latency ? a : b));
-    return fastest.url;
-  }, [status, target]);
+  // The fastest address that answers; the .vercel.app one when none do.
+  const up = (status?.results ?? []).filter((r) => r.ok);
+  const best = up.length
+    ? up.reduce((a, b) => (a.latency < b.latency ? a : b))
+    : null;
+  const portfolio = best?.url ?? PORTFOLIO;
 
-  // BG parallax
-  const ref = React.useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start", "end"],
-  });
-  const y = useTransform(scrollYProgress, [0, 1], ["0%", "40%"]);
-
-  const socials = [
-    {
-      name: "GitHub",
-      icon: IconBrandGithub,
-      href: user?.html_url || "https://github.com/ks-official-sahan",
-    },
+  const contacts = [
+    { name: "GitHub", href: user?.html_url ?? GITHUB, Icon: IconBrandGithub },
     {
       name: "LinkedIn",
-      icon: IconBrandLinkedin,
       href: "https://www.linkedin.com/in/sahan-sachintha",
+      Icon: IconBrandLinkedin,
     },
-    { name: "Email", icon: Mail, href: "mailto:ks.official.sahan@gmail.com" },
-    {
-      name: "WhatsApp",
-      icon: IconBrandWhatsapp,
-      href: "https://wa.me/94768701148?text=Hello%20Sahan.%20I%20want%20to%20contact%20you.%20I%20saw%20your%20portfolio%20from%20lake%20view%20villa.",
-    },
+    { name: "Email", href: EMAIL, Icon: Mail },
+    { name: "WhatsApp", href: WHATSAPP, Icon: IconBrandWhatsapp },
   ];
 
   return (
-    <ErrorBoundary>
-      <AudioProvider>
-        <Particals />
-        <Particals />
-        <div ref={ref} className="relative min-h-screen isolate">
-          {/* Cinematic Aurora / Grid background */}
-          <motion.div
-            aria-hidden
-            className="fixed inset-0 -z-10"
-            style={prefersReducedMotion ? undefined : { y }}
-          >
-            <div className="absolute inset-0 animate-aurora bg-[radial-gradient(800px_400px_at_12%_10%,color-mix(in_oklab,theme(colors.primary.DEFAULT)_18%,transparent),transparent_60%),radial-gradient(900px_500px_at_80%_70%,color-mix(in_oklab,theme(colors.accent.DEFAULT)_14%,transparent),transparent_60%),linear-gradient(180deg,theme(colors.background),color-mix(in_oklab,theme(colors.background)_82%,black_18%))]" />
-            <div className="absolute inset-0 opacity-[.08] bg-grid-small-[hsl(var(--border))]" />
-            <Spotlight
-              className="top-28 left-10 md:left-40"
-              fill="rgba(56,189,248,0.35)"
-            />
-          </motion.div>
+    <>
+      <section className="wrap planks pt-10 pb-[clamp(4rem,9vw,8rem)]">
+        <div className="col-span-12 lg:col-span-6">
+          <h1 className="settle text-[clamp(2rem,5vw,4.5rem)]">Sahan Sachintha</h1>
+          <p className="lede soft mt-8">
+            Full-stack engineer in Sri Lanka. I designed and built this site for Lake View
+            Villa, and I make web apps with Next.js, TypeScript and React, from the first
+            sketch to the deploy.
+          </p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <a
+              href={portfolio}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-book"
+            >
+              See my portfolio
+            </a>
+            <Link href="/developer/cv" className="btn">
+              Read my CV
+            </Link>
+          </div>
+          <p className="soft mt-6 text-sm" aria-live="polite">
+            {best
+              ? `${new URL(best.url).host} is up, answering in ${Math.round(best.latency)} ms.`
+              : `Portfolio at ${new URL(PORTFOLIO).host}.`}
+          </p>
+        </div>
 
-          {/* ===== HERO  (split, glass, cinematic) ===== */}
-          <section
-            className="safe-top pt-16 md:pt-24 pb-10 md:pb-14"
-            aria-labelledby="hero-title"
-          >
-            <div className="mx-auto max-w-7xl px-4 sm:px-6 grid lg:grid-cols-[420px,1fr] gap-8 items-stretch">
-              {/* Portrait / vertical card */}
-              <MagicCard className="relative bg-card/70 backdrop-blur-xl border border-border rounded-3xl p-5 overflow-hidden">
-                <div className="absolute inset-x-0 -top-20 h-40 blur-2xl opacity-60 bg-gradient-to-r from-primary/40 via-accent/30 to-secondary/40" />
-                <div className="relative flex flex-col items-center">
-                  <Avatar className="h-32 w-32 ring-4 ring-primary/25 shadow-2xl">
-                    <AvatarImage
-                      src={user?.avatar_url}
-                      alt={`${user?.name || "Sahan"} avatar`}
-                    />
-                    <AvatarFallback className="text-3xl font-bold">
-                      SS
-                    </AvatarFallback>
-                  </Avatar>
-                  <h1
-                    id="hero-title"
-                    className="mt-4 text-center text-4xl font-extrabold leading-tight"
-                  >
-                    <span className="text-gradient-primary">Hyper-Luxury</span>{" "}
-                    <br />
-                    Developer
-                  </h1>
-                  <p className="mt-3 text-center text-muted-foreground">
-                    {user?.name || "Sahan Sachintha"} — Full-Stack Engineer
-                  </p>
-
-                  {/* Status selector (industrial-grade, accessible) */}
-                  <div className="mt-6 w-full">
-                    <label htmlFor="status" className="sr-only">
-                      Prefer a live portfolio endpoint
-                    </label>
-                    <div
-                      role="radiogroup"
-                      aria-label="Choose live portfolio endpoint"
-                      className="grid grid-cols-2 gap-2"
-                    >
-                      {(status?.results || []).map((r) => {
-                        const active = (target || best) === r.url;
-                        const ok = r.ok;
-                        return (
-                          <button
-                            key={r.url}
-                            role="radio"
-                            aria-checked={active}
-                            onClick={() => setTarget(r.url)}
-                            title={`${r.url} • ${
-                              ok ? `${Math.round(r.latency)}ms` : "Down"
-                            }`}
-                            className={`group rounded-xl border px-3 py-2 text-left transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 ${
-                              active
-                                ? "border-primary/50 bg-primary/10"
-                                : "border-border bg-card/60 hover:bg-card/80"
-                            } ${
-                              ok ? "text-foreground" : "opacity-60 line-through"
-                            }`}
-                          >
-                            <div className="flex items-center gap-2">
-                              <span
-                                className={`size-2 rounded-full ${
-                                  ok ? "bg-emerald-500" : "bg-red-500"
-                                }`}
-                                aria-hidden
-                              />
-                              <span className="text-xs font-medium">
-                                {r.label}
-                              </span>
-                              <span className="ml-auto text-xs opacity-70">
-                                {ok
-                                  ? `${Math.max(
-                                      1,
-                                      Math.min(9999, Math.round(r.latency))
-                                    )}ms`
-                                  : "Down"}
-                              </span>
-                            </div>
-                          </button>
-                        );
-                      })}
-                    </div>
-                    <p className="mt-2 text-xs text-muted-foreground">
-                      Smart default: fastest OK endpoint. You can override
-                      above.
-                    </p>
-                  </div>
-
-                  <div className="mt-5 grid grid-cols-3 gap-2 w-full">
-                    <Badge variant="secondary" className="justify-center">
-                      <MapPin className="mr-1.5 h-4 w-4" />{" "}
-                      {user?.location || "Sri Lanka"}
-                    </Badge>
-                    <Badge variant="secondary" className="justify-center">
-                      <Calendar className="mr-1.5 h-4 w-4" /> 5+ Years
-                    </Badge>
-                    <Badge variant="secondary" className="justify-center">
-                      <Globe className="mr-1.5 h-4 w-4" /> Worldwide
-                    </Badge>
-                  </div>
-                </div>
-              </MagicCard>
-
-              {/* Right column – value prop + CTAs */}
-              <MagicCard className="relative bg-card/70 backdrop-blur-xl border border-border rounded-3xl overflow-hidden">
-                <div className="absolute inset-0 pointer-events-none [mask-image:linear-gradient(180deg,black,transparent)]">
-                  <div className="absolute -top-24 left-1/2 -translate-x-1/2 h-72 w-[110%] rounded-full bg-gradient-to-r from-primary/25 via-accent/25 to-secondary/25 blur-2xl" />
-                </div>
-
-                <div className="relative p-8 md:p-10">
-                  <p className="text-lg md:text-xl text-muted-foreground md:max-w-prose lg:max-w-full">
-                    I design and engineer premium, **future-proof** products
-                    with <strong>Next.js</strong>, <strong>TypeScript</strong>,{" "}
-                    <strong>GSAP</strong>, <strong>Framer Motion</strong>,
-                    realtime stacks, robust CI/CD, <strong>SEO</strong> and
-                    meticulous attention to motion, a11y, and performance.
-                  </p>
-
-                  <div className="mt-6 flex flex-wrap gap-3 justify-center items-center">
-                    <Button
-                      size="lg"
-                      className="shadow-lg"
-                      asChild
-                      data-magnetic
-                    >
-                      <Link
-                        href={best}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label="View portfolio"
-                      >
-                        <ShieldCheck className="mr-2 h-5 w-5" />
-                        View Portfolio
-                        <ExternalLink className="ml-2 h-4 w-4" />
-                      </Link>
-                    </Button>
-
-                    {socials.map((s) => (
-                      <Button
-                        key={s.name}
-                        size="lg"
-                        variant="outline"
-                        asChild
-                        data-magnetic
-                      >
-                        <Link
-                          href={s.href}
-                          target={s.name !== "Email" ? "_blank" : undefined}
-                          rel="noopener noreferrer"
-                          aria-label={s.name}
-                        >
-                          <s.icon className="mr-2 h-5 w-5" />
-                          {s.name}
-                          {s.name !== "Email" && (
-                            <ExternalLink className="ml-2 h-4 w-4" />
-                          )}
-                        </Link>
-                      </Button>
-                    ))}
-
-                    <Button size="lg" variant="secondary" asChild>
-                      <Link
-                        href="/developer/cv"
-                        aria-label="Open print-ready CV mode"
-                      >
-                        <Zap className="mr-2 h-5 w-5" /> CV Mode
-                      </Link>
-                    </Button>
-                  </div>
-
-                  {/* KPIs */}
-                  <div className="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-4">
-                    <Stat label="Followers" value={user?.followers} />
-                    <Stat label="Public Repos" value={user?.public_repos} />
-                    <Stat label="Following" value={user?.following} />
-                    <Stat
-                      label="Synced"
-                      value={
-                        gh?.ts ? new Date(gh.ts).toLocaleTimeString() : "—"
-                      }
-                    />
-                  </div>
-                </div>
-              </MagicCard>
-            </div>
-          </section>
-
-          {/* ===== Flagship Work ===== */}
-          <Section
-            title="Flagship Work"
-            subtitle="Curated repositories that embody my standards"
-            className="bg-[linear-gradient(180deg,transparent,rgba(255,255,255,0.06)_20%,transparent_60%)] dark:bg-[linear-gradient(180deg,transparent,rgba(0,0,0,0.18)_20%,transparent_60%)]"
-          >
-            <div className="mt-8 grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
-              {(pinned.length ? pinned : repos.slice(0, 6)).map((r: any) => (
-                <RepoCard key={r.id} r={r} />
-              ))}
-              {!pinned.length && !repos.length && <SkeletonCard />}
-            </div>
-          </Section>
-
-          {/* ===== Recent Activity ===== */}
-          <Section title="Recent Activity" subtitle="Freshly updated codebases">
-            <div className="mt-8 grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
-              {(gh?.repos || []).map((r: any) => (
-                <RepoCard key={r.id} r={r} />
-              ))}
-              {!gh?.repos?.length && <SkeletonCard />}
-            </div>
-          </Section>
-
-          {/* ===== Live GitHub Feed ===== */}
-          <Section
-            title="Live GitHub Feed"
-            subtitle="Public events in near-realtime"
-          >
-            <div className="mt-8 space-y-4">
-              {(events || []).slice(0, 10).map((e: any) => (
-                <MagicCard
-                  key={e.id}
-                  className="p-4 flex items-center gap-3 bg-card/70 backdrop-blur-xl border border-border"
-                >
-                  <Activity className="h-4 w-4 text-primary" aria-hidden />
-                  <div className="text-sm leading-relaxed">
-                    <span className="font-medium">
-                      {e.type.replace("Event", "")}
-                    </span>{" "}
-                    on{" "}
-                    <a
-                      href={e.repo.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="underline underline-offset-4 decoration-dotted"
-                    >
-                      {e.repo.name}
-                    </a>{" "}
-                    •{" "}
-                    <span className="opacity-70">
-                      {new Date(e.created_at).toLocaleString()}
-                    </span>
-                  </div>
-                </MagicCard>
-              ))}
-              {!events?.length && (
-                <div
-                  className="h-10 rounded-xl bg-muted/40 animate-pulse"
+        <ul className="rows col-span-12 mt-12 lg:col-span-5 lg:col-start-8 lg:mt-2">
+          {contacts.map(({ name, href, Icon }) => (
+            <li key={name}>
+              <a
+                href={href}
+                target={href.startsWith("mailto:") ? undefined : "_blank"}
+                rel="noopener noreferrer"
+                className="group flex min-h-14 items-center gap-4 transition-colors duration-200 hover:text-(--accent)"
+              >
+                <Icon className="size-5 shrink-0" aria-hidden />
+                <span className="flex-1">{name}</span>
+                <ArrowUpRight
+                  className="size-4 shrink-0 opacity-50 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                   aria-hidden
                 />
-              )}
-            </div>
-          </Section>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
 
-          {/* ===== CTA ===== */}
-          <section className="py-16" aria-labelledby="cta">
-            <div className="max-w-5xl mx-auto px-4 sm:px-6">
-              <MagicCard className="p-8 md:p-10 text-center bg-card/80 backdrop-blur-xl border border-border shadow-2xl">
-                <h2
-                  id="cta"
-                  className="text-3xl md:text-4xl font-extrabold text-shadow-ambient"
-                >
-                  Let’s build something premium
-                </h2>
-                <p className="mt-3 text-muted-foreground max-w-2xl mx-auto">
-                  Design-driven engineering for products that must feel
-                  extraordinary—delivered with world-class performance.
+      <section className="band">
+        <div className="wrap planks sec">
+          <div className="col-span-12 lg:col-span-4">
+            <h2 className="text-[clamp(1.5rem,3vw,2.5rem)]">Selected work</h2>
+            <p className="soft mt-4">
+              {user
+                ? `${user.public_repos} public repositories on GitHub, ${user.followers} followers.`
+                : "Public repositories on GitHub."}
+            </p>
+          </div>
+          <ol className="rows col-span-12 mt-10 lg:col-span-7 lg:col-start-6 lg:mt-0">
+            {work.map((r) => (
+              <li key={r.id} className="py-5">
+                <h3 className="text-lg">
+                  <a
+                    className="link link-hover inline-flex min-h-11 items-center md:min-h-0"
+                    href={r.html_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {r.name}
+                  </a>
+                </h3>
+                {r.description ? <p className="soft mt-1">{r.description}</p> : null}
+                <p className="soft mt-1 text-sm">
+                  {[r.language, `updated ${day(r.updated_at)}`].filter(Boolean).join(" · ")}
                 </p>
-                <div className="mt-6 flex flex-wrap justify-center gap-4">
-                  <Button size="lg" className="shadow-lg" asChild>
-                    <Link
-                      href={
-                        user?.html_url || "https://github.com/ks-official-sahan"
-                      }
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      <IconBrandGithub className="mr-2 h-5 w-5" /> GitHub{" "}
-                      <ExternalLink className="ml-2 h-4 w-4" />
-                    </Link>
-                  </Button>
-                  <Button variant="outline" size="lg" asChild>
-                    <Link href="mailto:ks.official.sahan@gmail.com">
-                      <Mail className="mr-2 h-5 w-5" /> Contact
-                    </Link>
-                  </Button>
-                  <Button variant="secondary" size="lg" asChild>
-                    <Link href={best} target="_blank" rel="noopener noreferrer">
-                      <Globe className="mr-2 h-5 w-5" /> Portfolio{" "}
-                      <ExternalLink className="ml-2 h-4 w-4" />
-                    </Link>
-                  </Button>
-                </div>
-                <Separator className="my-6" />
-                <p className="text-sm text-muted-foreground">
-                  Response within 24h • Mon–Fri • GMT+5:30
-                </p>
-              </MagicCard>
-            </div>
-          </section>
-
-          {/* Floating audio switch preserved */}
-          <FloatingAudioSwitch />
+              </li>
+            ))}
+            {!work.length ? (
+              <li className="soft py-5">
+                {error ? "GitHub did not answer. Try again shortly." : "Loading repositories…"}
+              </li>
+            ) : null}
+          </ol>
         </div>
-      </AudioProvider>
-    </ErrorBoundary>
-  );
-}
+      </section>
 
-/* ---------------- small pieces ---------------- */
-
-function Section({
-  title,
-  subtitle,
-  className,
-  children,
-}: {
-  title: string;
-  subtitle?: string;
-  className?: string;
-  children: React.ReactNode;
-}) {
-  const id = title.replace(/\s+/g, "-").toLowerCase();
-  return (
-    <section className={`py-14 ${className || ""}`} aria-labelledby={id}>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6">
-        <div className="text-center">
-          <h2
-            id={id}
-            className="text-3xl md:text-4xl font-extrabold tracking-tight"
-          >
-            {title}
-          </h2>
-          {subtitle && <p className="mt-2 text-muted-foreground">{subtitle}</p>}
+      <section className="wrap planks sec">
+        <div className="col-span-12 lg:col-span-4">
+          <h2 className="text-[clamp(1.5rem,3vw,2.5rem)]">Recent activity</h2>
+          <p className="soft mt-4">Public GitHub events, refreshed every minute.</p>
         </div>
-        {children}
-      </div>
-    </section>
-  );
-}
-
-function Stat({ label, value }: { label: string; value: any }) {
-  const display =
-    typeof value === "number" ? value.toLocaleString() : String(value ?? "—");
-  const pct =
-    typeof value === "number"
-      ? Math.max(6, Math.min(100, (value / 100) * 22))
-      : 0;
-  return (
-    <MagicCard className="p-4 text-center bg-card/70 backdrop-blur-xl border border-border">
-      <div className="text-xs text-muted-foreground">{label}</div>
-      <div className="mt-1 text-2xl font-extrabold">{display}</div>
-      <Progress value={pct} className="mt-2 h-1" />
-    </MagicCard>
-  );
-}
-
-function RepoCard({ r }: { r: any }) {
-  return (
-    <MagicCard className="group p-5 h-full bg-card/70 backdrop-blur-xl border border-border rounded-2xl hover:border-primary/40 transition">
-      <div className="flex items-start justify-between gap-3">
-        <Link
-          href={r.html_url}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="font-semibold underline decoration-dotted underline-offset-4 group-hover:text-primary transition-colors"
-        >
-          {r.name}
-        </Link>
-        <span className="text-xs opacity-70">{r.language || "—"}</span>
-      </div>
-      <p className="text-sm opacity-80 mt-2 line-clamp-3">
-        {r.description || "—"}
-      </p>
-      <div className="mt-3 flex items-center gap-4 text-xs opacity-80">
-        <span className="inline-flex items-center gap-1">
-          <Star className="h-3.5 w-3.5" /> {r.stargazers_count}
-        </span>
-        <span className="inline-flex items-center gap-1">
-          <GitFork className="h-3.5 w-3.5" /> {r.forks_count}
-        </span>
-        <span className="ml-auto">
-          Updated {new Date(r.updated_at).toLocaleDateString()}
-        </span>
-      </div>
-    </MagicCard>
-  );
-}
-
-function SkeletonCard() {
-  return (
-    <div className="h-36 rounded-2xl bg-muted/40 animate-pulse" aria-hidden />
+        <ol className="rows col-span-12 mt-10 lg:col-span-7 lg:col-start-6 lg:mt-0">
+          {events.map((e) => (
+            <li key={e.id} className="flex flex-wrap items-center gap-x-3 py-2">
+              <span className="soft">{EVENT_LABEL[e.type] ?? e.type.replace("Event", "")}</span>
+              <a
+                className="link link-hover inline-flex min-h-11 items-center"
+                href={`https://github.com/${e.repo.name}`}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {e.repo.name}
+              </a>
+              <time className="soft ml-auto text-sm" dateTime={e.created_at}>
+                {day(e.created_at)}
+              </time>
+            </li>
+          ))}
+          {!events.length ? (
+            <li className="soft py-4">{error ? "No activity to show." : "Loading activity…"}</li>
+          ) : null}
+        </ol>
+      </section>
+    </>
   );
 }
