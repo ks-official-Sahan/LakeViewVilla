@@ -117,7 +117,7 @@ export default async function HomePage() {
                   alt={alt}
                   fill
                   sizes={a > 0.7 ? "(max-width: 48rem) 180px, 320px" : a > 0.3 ? "(max-width: 48rem) 90px, 160px" : "100px"}
-                  priority={a >= 0.8}
+                  priority={a === 1}
                   {...(name === "villa_img_02" ? { "data-keep": true } : {})}
                 />
               </div>
