@@ -6,6 +6,7 @@
 # next.js
 /.next/
 /out/
+/public/w/
 
 # production
 /build
@@ -50,3 +51,5 @@ test-results/
 .impeccable/review/
 .impeccable/mocks/
 .playwright-mcp/
+
+graphify-out/

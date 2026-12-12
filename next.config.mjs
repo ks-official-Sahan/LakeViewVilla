@@ -1,4 +1,5 @@
 import bundleAnalyzer from "@next/bundle-analyzer";
+import { WIDTHS } from "./lib/image-loader.mjs";
 /** @type {import('next').NextConfig} */
 
 const withBundleAnalyzer = bundleAnalyzer({
@@ -57,8 +58,11 @@ const nextConfig = {
 
   skipTrailingSlashRedirect: true,
   images: {
-    // Vercel's image-resize quota is spent (every new resize answers 402), so photos go out as stored.
-    unoptimized: true,
+    // Vercel's resizer is metered (its quota ran out and answered 402), so photos are resized at build.
+    loader: "custom",
+    loaderFile: "./lib/image-loader.mjs",
+    deviceSizes: WIDTHS,
+    imageSizes: [256],
     // Photos change only by a new file name, so the CDN keeps each resized copy for 31 days.
     minimumCacheTTL: 2678400,
     remotePatterns: [
@@ -88,7 +92,7 @@ const nextConfig = {
       {
         // Photos and icons in public/. shortcut: file names carry no hash, so a replaced
         // file under the same name stays cached for a day; rename the file to change it at once.
-        source: "/:dir(villa|images)/:path*",
+        source: "/:dir(villa|images|w)/:path*",
         headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=2592000" }],
       },
       {

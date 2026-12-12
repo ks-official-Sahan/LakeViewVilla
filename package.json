@@ -3,6 +3,7 @@
   "version": "1.0.1",
   "private": true,
   "scripts": {
+    "prebuild": "node scripts/resize-photos.mjs",
     "build": "next build",
     "dev": "next dev",
     "lint": "next lint",
