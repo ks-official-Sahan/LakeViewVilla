@@ -1368,31 +1368,80 @@
   }
 
   /*
-   * Photographs and cards open like a genie from a bottle as they come up the screen.
-   * Only where the browser runs scroll timelines; components/motion/scroll.tsx leaves these out of .rise.
+   * Photographs and cards open like a genie from a bottle as they come up the screen: the top edge
+   * arrives pinched and tipped back, and the sides flare out like a trumpet as the rest rises.
+   * Photographs settle back a little as they leave under the header. Only where the browser runs
+   * scroll timelines; components/motion/scroll.tsx leaves these out of .rise.
+   * Mid-screen nothing is held (the entry fills backwards, the exit forwards), so hover and press stay free.
    */
   @supports (animation-timeline: view()) {
     @keyframes genie {
       from {
-        clip-path: polygon(8% 0, 92% 0, 66% 100%, 34% 100%);
-        transform: perspective(80rem) rotateX(14deg);
-        scale: 0.94 0.8;
-        opacity: 0.2;
+        /* Twelve points in every frame, or the outline snaps instead of flowing. */
+        clip-path: polygon(16% 0, 84% 0, 84.9% 12%, 88% 25%, 93.2% 38%, 100% 50%, 100% 100%, 0 100%, 0 50%, 6.8% 38%, 12% 25%, 15.1% 12%);
+        transform: perspective(80rem) rotateX(12deg);
+        translate: 0 3rem;
+        scale: 0.94;
+        opacity: 0;
+      }
+      40% {
+        opacity: 1;
       }
       to {
-        clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+        clip-path: polygon(0 0, 100% 0, 100% 12%, 100% 25%, 100% 38%, 100% 50%, 100% 100%, 0 100%, 0 50%, 0 38%, 0 25%, 0 12%);
         transform: none;
+        translate: none;
         scale: 1;
         opacity: 1;
       }
     }
 
+    /* Phones get the same rise without the outline: clip-path repaints on the main thread and drops frames there. */
+    @media (pointer: coarse) {
+      @keyframes genie {
+        from {
+          transform: perspective(80rem) rotateX(12deg);
+          translate: 0 3rem;
+          scale: 0.94;
+          opacity: 0;
+        }
+        40% {
+          opacity: 1;
+        }
+        to {
+          transform: none;
+          translate: none;
+          scale: 1;
+          opacity: 1;
+        }
+      }
+    }
+
+    @keyframes genie-out {
+      to {
+        scale: 0.97;
+        opacity: 0.5;
+      }
+    }
+
     .motion :is(.photo, .card):not(.lift, .hero *, .day *, .card *, .panels *) {
       transform-origin: 50% 100%;
-      animation: genie linear backwards;
+      /* The scroll is linear; the easing makes each piece arrive fast and land soft, like the hero. */
+      animation: genie cubic-bezier(0.33, 1, 0.68, 1) backwards;
       animation-timeline: view();
       /* A fixed stretch of scroll, so a card taller than the screen opens as fast as a short one. */
-      animation-range: entry 0% entry 20rem;
+      animation-range: entry 0% entry 22rem;
+    }
+
+    .motion .photo:not(.lift, .hero *, .day *, .card *, .panels *) {
+      animation:
+        genie cubic-bezier(0.33, 1, 0.68, 1) backwards,
+        genie-out linear forwards;
+      /* The exit is measured from the header's lower edge, not the top of the window. */
+      animation-timeline: view(), view(block var(--head) 0px);
+      animation-range:
+        entry 0% entry 22rem,
+        exit 0% exit 100%;
     }
   }
 
