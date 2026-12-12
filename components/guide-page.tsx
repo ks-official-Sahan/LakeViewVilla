@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import SeoJsonLd from "@/components/SeoJsonLd";
+import { PageHead } from "@/components/site/page-head";
 import { GUIDES, GUIDES_PUBLISHED, GUIDES_UPDATED } from "@/data/guides";
 import { SITE_CONFIG, SITE_URL } from "@/data/site";
 import { ORGANIZATION_ID } from "@/lib/seo";
@@ -97,26 +98,26 @@ export function GuidePage({ slug }: { slug: string }) {
       />
 
       <article>
-        <header className="wrap planks pt-10 pb-16">
-          <div className="col-span-12 lg:col-span-8">
-            <nav aria-label="Breadcrumb" className="soft text-sm">
-              <Link href="/guides" className="link">
-                Guides
-              </Link>{" "}
-              / <span aria-current="page">{g.place}</span>
-            </nav>
-            <h1 className="mt-6 text-[clamp(1.6rem,3.4vw,3rem)]">{g.title}</h1>
-            <p className="soft mt-4 text-sm">
-              Lake View Villa Tangalle. Updated <time dateTime={GUIDES_UPDATED}>{monthYear(GUIDES_UPDATED)}</time>.
+        <PageHead
+          long
+          trail={[{ href: "/guides", label: "Guides" }]}
+          here={g.place}
+          title={g.title}
+          aside={
+            <p>
+              <span className="numeral block text-5xl leading-none text-numeral">
+                {g.distanceKm}
+                <span className="ml-2 text-2xl">km</span>
+              </span>
+              <span className="soft">from our gate, {g.drive}</span>
             </p>
-          </div>
-          <p className="col-span-12 self-end lg:col-span-4">
-            <span className="numeral block text-7xl leading-none text-numeral">
-              {g.distanceKm}
-              <span className="ml-2 text-3xl">km</span>
-            </span>
-            <span className="soft">from our gate, {g.drive}</span>
+          }
+        >
+          <p className="soft text-sm">
+            Lake View Villa Tangalle. Updated <time dateTime={GUIDES_UPDATED}>{monthYear(GUIDES_UPDATED)}</time>.
           </p>
+        </PageHead>
+        <div className="wrap planks pb-16">
           {lead && (
             <div className="photo col-span-12 aspect-[16/9] lg:aspect-[21/9]">
               <Image src={lead.file} alt={lead.alt} fill priority fetchPriority="high" sizes="100vw" />
@@ -150,7 +151,7 @@ export function GuidePage({ slug }: { slug: string }) {
               .
             </p>
           )}
-        </header>
+        </div>
 
         <div className="band sec">
           <div className="wrap planks">

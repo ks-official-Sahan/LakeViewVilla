@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { PageHead } from "@/components/site/page-head";
 import SeoJsonLd from "@/components/SeoJsonLd";
 import { ARTICLES } from "@/data/articles";
 import { GUIDES } from "@/data/guides";
@@ -42,31 +43,35 @@ export default function BlogPage() {
           }),
         }}
       />
-      <section className="wrap planks pt-10 pb-[clamp(4rem,9vw,8rem)]">
-        <div className="col-span-12 lg:col-span-5">
-          <h1 className="settle text-[clamp(1.75rem,4.4vw,4rem)]">Tangalle travel blog</h1>
-          <p className="lede soft mt-8">
-            Planning notes from the family at Lake View Villa Tangalle: when to come, how to get
-            here, where to stay and what to do once you arrive.
-          </p>
-          <p className="soft mt-6">
-            For single places, beaches, temples and safaris, see the{" "}
-            <Link className="link" href="/guides">
-              {GUIDES.length} guides
-            </Link>
-            . For the rooms and rates, see{" "}
-            <Link className="link" href="/stays">
-              the stay
-            </Link>
-            .
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link href="/#dates" className="btn btn-book">
+      <PageHead
+        here="Blog"
+        title="Tangalle travel blog"
+        aside={
+          <>
+            <p className="soft">
+              For single places, beaches, temples and safaris, see the{" "}
+              <Link className="link" href="/guides">
+                {GUIDES.length} guides
+              </Link>
+              . For the rooms and rates, see{" "}
+              <Link className="link" href="/stays">
+                the stay
+              </Link>
+              .
+            </p>
+            <Link href="/#dates" className="btn btn-book mt-6">
               Ask about your dates
             </Link>
-          </div>
-        </div>
-        <ol className="rows col-span-12 mt-12 lg:col-span-6 lg:col-start-7 lg:mt-0">
+          </>
+        }
+      >
+        <p className="lede soft">
+          Planning notes from the family at Lake View Villa Tangalle: when to come, how to get
+          here, where to stay and what to do once you arrive.
+        </p>
+      </PageHead>
+      <section className="wrap planks pb-[clamp(4rem,9vw,8rem)]">
+        <ol className="rows col-span-12 lg:col-span-8">
           {posts.map((a) => (
             <li key={a.slug} className="py-6">
               <h2 className="text-[clamp(1.25rem,2vw,1.6rem)]">

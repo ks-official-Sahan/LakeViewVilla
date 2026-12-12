@@ -8,6 +8,7 @@ import { ORGANIZATION_ID } from "@/lib/seo";
 import { SHARE_IMAGE, pageMeta } from "@/lib/metadata";
 import { monthYear, serializeJsonLd } from "@/lib/utils";
 import { Photo } from "@/components/site/photo";
+import { PageHead } from "@/components/site/page-head";
 
 // Each article is its own static route (app/<slug>/page.tsx), like the guides.
 const find = (slug: string) => {
@@ -31,7 +32,8 @@ export function ArticlePage({ slug }: { slug: string }) {
       <SeoJsonLd
         breadcrumb={[
           { name: "Home", url: `${SITE_URL}/` },
-          { name: a.heading, url },
+          { name: "Blog", url: `${SITE_URL}/blog` },
+          { name: a.label, url },
         ]}
         faq={a.faqMarkup ? a.faq : undefined}
       />
@@ -54,15 +56,14 @@ export function ArticlePage({ slug }: { slug: string }) {
         }}
       />
       <article>
-        <header className="wrap planks pt-10 pb-16">
-          <div className="col-span-12 lg:col-span-8">
-            <h1 className="text-[clamp(1.6rem,3.4vw,3rem)]">{a.heading}</h1>
-            <p className="lede soft mt-8">{a.intro}</p>
-            <p className="soft mt-4 text-sm">
-              Lake View Villa Tangalle. Updated{" "}
-              <time dateTime={a.updated}>{monthYear(a.updated)}</time>.
-            </p>
-          </div>
+        <PageHead long trail={[{ href: "/blog", label: "Blog" }]} here={a.label} title={a.heading}>
+          <p className="lede soft">{a.intro}</p>
+          <p className="soft mt-4 text-sm">
+            Lake View Villa Tangalle. Updated{" "}
+            <time dateTime={a.updated}>{monthYear(a.updated)}</time>.
+          </p>
+        </PageHead>
+        <div className="wrap planks pb-16">
           <Photo
             name="drone_view_villa"
             alt="Lake View Villa Tangalle and the lagoon from above"
@@ -70,7 +71,7 @@ export function ArticlePage({ slug }: { slug: string }) {
             priority
             className="col-span-12 aspect-[16/9] lg:aspect-[21/9]"
           />
-        </header>
+        </div>
 
         <div className="band sec">
           <div className="wrap planks">

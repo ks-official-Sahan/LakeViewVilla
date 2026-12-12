@@ -270,6 +270,52 @@
     color: var(--accent);
   }
 
+  /* ---------------------------- page heads ---------------------------- */
+  /* Inner pages open with a trail, one commanding title, then the lede. */
+  .page-head {
+    padding-block: clamp(2rem, 5vw, 4.5rem) clamp(2.5rem, 5vw, 4.5rem);
+  }
+
+  .page-head h1 {
+    margin-top: clamp(1.25rem, 2.5vw, 2rem);
+    font-size: clamp(2.5rem, 6.4vw, 5.75rem);
+    max-width: 18ch;
+  }
+
+  .page-head-long h1 {
+    font-size: clamp(2rem, 4.6vw, 4.25rem);
+    max-width: 22ch;
+  }
+
+  .crumbs ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.5rem;
+    font-size: 0.875rem;
+    color: var(--ink-soft);
+  }
+
+  .crumbs li + li::before {
+    content: "/";
+    margin-right: 0.5rem;
+    opacity: 0.6;
+  }
+
+  /* A 44px hit area without pushing the trail apart. */
+  .crumbs a {
+    position: relative;
+  }
+
+  .crumbs a::after {
+    content: "";
+    position: absolute;
+    inset: -0.75rem -0.25rem;
+  }
+
+  .crumbs [aria-current] {
+    color: var(--ink);
+  }
+
   /* ------------------------------ buttons ----------------------------- */
   .btn {
     display: inline-flex;

@@ -5,6 +5,7 @@ import SeoJsonLd from "@/components/SeoJsonLd";
 import { PROPERTY } from "@/data/content";
 import { EnquiryBar } from "@/components/site/enquiry-bar";
 import { Photo } from "@/components/site/photo";
+import { PageHead } from "@/components/site/page-head";
 import { ListingRatings, GuestReviews } from "@/components/sections/listing-ratings";
 
 const DESCRIPTION =
@@ -81,13 +82,12 @@ export default async function Page() {
         ]}
       />
 
-      <section className="wrap planks pt-10 pb-12">
-        <h1 className="settle col-span-12 lg:col-span-8">A two-bedroom villa on Tangalle lagoon</h1>
-        <p className="lede soft col-span-12 self-end lg:col-span-4">
+      <PageHead here="Stays" title="A two-bedroom villa on Tangalle lagoon">
+        <p className="lede soft">
           The whole upper floor: two bedrooms, two bathrooms, a kitchen and a balcony over the
           water, for up to four. One booking takes all of it.
         </p>
-      </section>
+      </PageHead>
 
       <section className="band">
         <div className="wrap py-6">

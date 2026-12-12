@@ -6,6 +6,7 @@ import SeoJsonLd from "@/components/SeoJsonLd";
 import { SITE_URL } from "@/data/site";
 import { Photo } from "@/components/site/photo";
 import { Nearby } from "@/components/site/nearby";
+import { PageHead } from "@/components/site/page-head";
 
 export const metadata = pageMeta({
   title: `Things to Do in Tangalle — ${GUIDES.length} Local Guides`,
@@ -39,24 +40,30 @@ export default function GuidesPage() {
           }),
         }}
       />
-      <section className="wrap planks pt-10 pb-[clamp(4rem,9vw,8rem)]">
-        <div className="col-span-12 lg:col-span-5">
-          <h1 className="settle text-[clamp(1.75rem,4.4vw,4rem)]">Things to do in Tangalle</h1>
-          <p className="lede soft mt-8">
-            Twelve places worth the trip from Lake View Villa Tangalle, nearest first, with the
-            road distance and drive time from our gate.
+      <PageHead
+        here="Guides"
+        title="Things to do in Tangalle"
+        aside={
+          <p className="soft">
+            Planning the whole trip? The{" "}
+            <Link className="link" href="/blog">blog</Link> covers the best months to come, a
+            three-day itinerary and Tangalle with children.
           </p>
-          <p className="soft mt-6">
+        }
+      >
+        <p className="lede soft">
+          Twelve places worth the trip from Lake View Villa Tangalle, nearest first, with the road
+          distance and drive time from our gate.
+        </p>
+      </PageHead>
+      <section className="wrap planks pb-[clamp(4rem,9vw,8rem)]">
+        <div className="col-span-12 lg:col-span-5">
+          <p className="soft">
             The nearest swim is Goyambokka Beach, {km("goyambokka-beach")} km away. West along the
             coast road, Hummanaya Blowhole, Blue Beach Island and the surf bay at Hiriketiya fit
             into one half-day. East are the nesting turtles at Rekawa and the birds of Kalametiya.
             Inland, Mulkirigala Rock Temple is a morning climb, and Yala and Udawalawe national
             parks are safari day trips.
-          </p>
-          <p className="soft mt-6">
-            Planning the whole trip? The{" "}
-            <Link className="link" href="/blog">blog</Link> covers the best months to come, a
-            three-day itinerary and Tangalle with children.
           </p>
           <Photo
             name="beach_img_01"
@@ -72,7 +79,7 @@ export default function GuidesPage() {
             className="mt-(--plank) hidden aspect-[4/3] lg:block"
           />
         </div>
-        <div className="col-span-12 lg:col-span-6 lg:col-start-7">
+        <div className="order-first col-span-12 mb-12 lg:order-none lg:col-span-6 lg:col-start-7 lg:mb-0">
           <Nearby />
         </div>
       </section>

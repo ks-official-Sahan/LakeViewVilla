@@ -6,6 +6,7 @@ import { DIRECTIONS, PROPERTY, TOWN } from "@/data/content";
 import { GOOGLE_LISTING_URL } from "@/data/ratings";
 import { PHONE, PHONE_TEXT, enquiryLink } from "@/lib/enquiry";
 import { Photo } from "@/components/site/photo";
+import { PageHead } from "@/components/site/page-head";
 import { Nearby } from "@/components/site/nearby";
 
 const TITLE = "Directions & Map — Find Us in Tangalle";
@@ -31,13 +32,17 @@ export default function Page() {
         ]}
       />
 
-      <section className="wrap planks pt-10 pb-12">
-        <h1 className="settle col-span-12 lg:col-span-8">Find the villa in Tangalle</h1>
-        <address className="lede col-span-12 self-end not-italic lg:col-span-4">
+      <PageHead
+        here="Visit"
+        title="Find the villa in Tangalle"
+      >
+        <address className="lede not-italic">
           Julgahawalagoda, Kadurupokuna South
           <br />
           Tangalle, Sri Lanka
         </address>
+      </PageHead>
+      <div className="wrap planks pb-12">
         <Photo
           name="drone_view_villa"
           alt="The lagoon and coconut groves around the villa, seen from the air"
@@ -45,7 +50,7 @@ export default function Page() {
           priority
           className="launch col-span-12 aspect-[21/9]"
         />
-      </section>
+      </div>
 
       <section className="band sec">
         <div className="wrap planks">

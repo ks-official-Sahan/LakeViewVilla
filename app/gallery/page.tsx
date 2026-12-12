@@ -3,6 +3,7 @@ import { pageMeta } from "@/lib/metadata";
 import Image from "next/image";
 import { PROPERTY } from "@/data/content";
 import { breadcrumbSchema } from "@/lib/seo";
+import { PageHead } from "@/components/site/page-head";
 import { serializeJsonLd } from "@/lib/utils";
 
 const DESCRIPTION =
@@ -66,18 +67,26 @@ export default function Page() {
           }),
         }}
       />
-      <section className="wrap pt-10 pb-[clamp(4rem,9vw,8rem)]">
-        <div className="planks">
-          <h1 className="settle col-span-12 text-[clamp(1.75rem,4.6vw,4.25rem)] lg:col-span-8">The villa and Tangalle lagoon in photographs</h1>
-          <p className="lede soft col-span-12 self-end lg:col-span-4">
-            <span className="numeral text-numeral">{images.length}</span> photographs, all taken
-            here by us and our guests: the two bedrooms and their bathrooms, the kitchen, the
-            balcony and terrace, the garden and the lagoon, with a few of the beach, the kayaks and
-            dinner with guests. Select one to open it full size.
+      <PageHead
+        here="Gallery"
+        long
+        title="The villa and Tangalle lagoon in photographs"
+        aside={
+          <p className="soft">
+            <span className="numeral block text-6xl leading-none text-numeral">{images.length}</span>
+            photographs. Select one to open it full size.
           </p>
-        </div>
+        }
+      >
+        <p className="lede soft">
+          All taken here by us and our guests: the two bedrooms and their bathrooms, the kitchen,
+          the balcony and terrace, the garden and the lagoon, with a few of the beach, the kayaks
+          and dinner with guests.
+        </p>
+      </PageHead>
+      <section className="wrap pb-[clamp(4rem,9vw,8rem)]">
         {/* CSS columns keep each photograph's own shape; no script. */}
-        <ul className="mt-12 columns-2 gap-(--plank) md:columns-3 xl:columns-4">
+        <ul className="columns-2 gap-(--plank) md:columns-3 xl:columns-4">
           {images.map((src, i) => (
             <li key={src} className="mb-(--plank) break-inside-avoid">
               <a href={src} target="_blank" rel="noopener noreferrer" className="photo block">

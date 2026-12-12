@@ -4,6 +4,7 @@ import SeoJsonLd from "@/components/SeoJsonLd";
 import { FAQ_ITEMS } from "@/data/content";
 import { enquiryLink } from "@/lib/enquiry";
 import { FaqList } from "@/components/site/faq-list";
+import { PageHead } from "@/components/site/page-head";
 
 const TITLE = "Tangalle Villa FAQ — Bookings & Directions";
 const DESCRIPTION =
@@ -34,15 +35,22 @@ export default function Page() {
         ]}
         faq={FAQ_ITEMS.map((f) => ({ q: f.question, a: f.answer }))}
       />
-      <section className="wrap planks pt-10 pb-[clamp(4rem,9vw,8rem)]">
-        <div className="col-span-12 lg:col-span-5">
-          <h1 className="settle text-[clamp(1.75rem,4vw,3.5rem)]">Tangalle questions guests ask</h1>
-          <p className="lede soft mt-8">Not here? The family answers on WhatsApp.</p>
-          <a href={ASK} target="_blank" rel="noopener noreferrer" className="btn btn-book mt-6">
+      <PageHead
+        here="FAQ"
+        title="Tangalle questions guests ask"
+        aside={
+          <a href={ASK} target="_blank" rel="noopener noreferrer" className="btn btn-book">
             Ask a question on WhatsApp
           </a>
-        </div>
-        <div className="col-span-12 lg:col-span-6 lg:col-start-7">
+        }
+      >
+        <p className="lede soft">
+          Booking, the rooms, getting here and the beaches nearby. Not here? The family answers on
+          WhatsApp.
+        </p>
+      </PageHead>
+      <section className="wrap planks pb-[clamp(4rem,9vw,8rem)]">
+        <div className="col-span-12 lg:col-span-8">
           <FaqList items={FAQ_ITEMS} />
         </div>
       </section>
