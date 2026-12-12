@@ -87,6 +87,16 @@ ${GUIDES.map((g) => `- [${g.place}](${SITE_URL}/guides/${g.slug}): ${g.distanceK
 ${book}`;
 }
 
+function blog() {
+  return `# Tangalle Travel Blog
+
+Articles from Lake View Villa Tangalle on planning a trip to Tangalle.
+
+${ARTICLES.map((a) => `- [${a.label}](${SITE_URL}/${a.slug}): ${a.description}`).join("\n")}
+
+${book}`;
+}
+
 function guide(slug: string) {
   const g = GUIDES.find((x) => x.slug === slug);
   if (!g) return null;
@@ -167,6 +177,7 @@ Rates vary by dates and length of stay. The family answers on WhatsApp: [${PHONE
 - [Find us](${SITE_URL}/visit): map, directions and contact
 - [Questions](${SITE_URL}/faq): answers on booking, meals, transport and the area
 - [Guides](${SITE_URL}/guides): ${GUIDES.length} places to visit from the villa
+- [Blog](${SITE_URL}/blog): articles on planning a trip to Tangalle
 ${ARTICLES.map((a) => `- [${a.label}](${SITE_URL}/${a.slug}): ${a.description}`).join("\n")}
 
 ## Guides
@@ -189,6 +200,7 @@ export function markdownFor(path: string): string | null {
   if (p === "/stays") return stays();
   if (p === "/visit") return visit();
   if (p === "/guides") return guides();
+  if (p === "/blog") return blog();
   if (p.startsWith("/guides/")) return guide(p.slice("/guides/".length));
   return article(p.slice(1));
 }

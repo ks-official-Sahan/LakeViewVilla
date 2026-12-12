@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { pageMeta } from "@/lib/metadata";
 import { GUIDES } from "@/data/guides";
 import { serializeJsonLd } from "@/lib/utils";
@@ -51,6 +52,11 @@ export default function GuidesPage() {
             into one half-day. East are the nesting turtles at Rekawa and the birds of Kalametiya.
             Inland, Mulkirigala Rock Temple is a morning climb, and Yala and Udawalawe national
             parks are safari day trips.
+          </p>
+          <p className="soft mt-6">
+            Planning the whole trip? The{" "}
+            <Link className="link" href="/blog">blog</Link> covers the best months to come, a
+            three-day itinerary and Tangalle with children.
           </p>
           <Photo
             name="beach_img_01"

@@ -18,6 +18,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE_URL}/gallery`, priority: 0.8, images },
     { url: `${SITE_URL}/faq`, priority: 0.8 },
     { url: `${SITE_URL}/visit`, priority: 0.8 },
+    // The blog lists the articles, so it changes when the newest one does.
+    { url: `${SITE_URL}/blog`, lastModified: ARTICLES.map((a) => a.updated).sort().at(-1), priority: 0.7 },
     ...ARTICLES.map((a) => ({ url: `${SITE_URL}/${a.slug}`, lastModified: a.updated, priority: 0.8 })),
     { url: `${SITE_URL}/guides`, priority: 0.8 },
     ...GUIDES.map((g) => ({

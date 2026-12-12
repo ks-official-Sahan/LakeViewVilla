@@ -214,6 +214,7 @@ export default async function HomePage() {
               <div className="mt-8 flex flex-wrap gap-3">
                 <Link href="/guides" className="btn">Read all twelve guides</Link>
                 <Link href="/villas-in-tangalle" className="btn">Where to stay in Tangalle</Link>
+                <Link href="/blog" className="btn">Trip planning articles</Link>
               </div>
             </div>
           </div>

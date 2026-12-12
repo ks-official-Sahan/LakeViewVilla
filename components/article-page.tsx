@@ -2,6 +2,7 @@ import Link from "next/link";
 import SeoJsonLd from "@/components/SeoJsonLd";
 import { ARTICLES } from "@/data/articles";
 import { PROPERTY } from "@/data/property";
+import { LISTING_RATINGS, RATINGS_AS_OF, formatScore } from "@/data/ratings";
 import { SITE_URL } from "@/data/site";
 import { ORGANIZATION_ID } from "@/lib/seo";
 import { SHARE_IMAGE, pageMeta } from "@/lib/metadata";
@@ -32,7 +33,7 @@ export function ArticlePage({ slug }: { slug: string }) {
           { name: "Home", url: `${SITE_URL}/` },
           { name: a.heading, url },
         ]}
-        faq={a.faq}
+        faq={a.faqMarkup ? a.faq : undefined}
       />
       <script
         type="application/ld+json"
@@ -125,6 +126,10 @@ export function ArticlePage({ slug }: { slug: string }) {
                   <li className="py-3">Kitchen and a balcony over the lagoon</li>
                   <li className="py-3">{PROPERTY.location.nearest_beach_m} m from the sea</li>
                   <li className="py-3">The family live downstairs and cook on request</li>
+                  <li className="py-3">
+                    Guest ratings, {RATINGS_AS_OF}:{" "}
+                    {LISTING_RATINGS.map((r) => `${r.platform} ${formatScore(r)} (${r.reviews} reviews)`).join(", ")}
+                  </li>
                 </ul>
                 <div className="mt-8 flex flex-wrap gap-3">
                   <Link href="/#dates" className="btn btn-book">
@@ -145,6 +150,11 @@ export function ArticlePage({ slug }: { slug: string }) {
                       </Link>
                     </li>
                   ))}
+                  <li>
+                    <Link className="link" href="/blog">
+                      All articles
+                    </Link>
+                  </li>
                 </ul>
               </div>
             </aside>
