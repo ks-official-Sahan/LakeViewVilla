@@ -174,7 +174,7 @@ export function GuidePage({ slug }: { slug: string }) {
                 </dl>
               </section>
             </div>
-            <aside className="col-span-12 lg:col-span-4 lg:col-start-9">
+            <aside className="col-span-12 mt-12 lg:col-span-4 lg:col-start-9 lg:mt-0">
               <div className="lg:sticky lg:top-24">
                 <h2 className="text-[clamp(1.4rem,2.4vw,2rem)]">Tips</h2>
                 <ul className="rows mt-4">
@@ -229,10 +229,10 @@ export function GuidePage({ slug }: { slug: string }) {
         <nav aria-label="More guides" className={hasMap(g) ? "wrap pb-[clamp(4.5rem,10vw,9rem)]" : "sec wrap"}>
           <h2>More places</h2>
           <ul className="rows mt-10 sm:columns-2 sm:gap-(--plank)">
-            {GUIDES.filter((x) => x.slug !== g.slug).map((x) => (
+            {GUIDES.filter((x) => x.slug !== g.slug).sort((x, y) => x.distanceKm - y.distanceKm).map((x) => (
               <li key={x.slug} className="break-inside-avoid">
                 <Link href={`/guides/${x.slug}`} className="flex items-baseline gap-4 py-3">
-                  <span className="numeral w-28 text-2xl whitespace-nowrap text-numeral">{x.distanceKm} km</span>{" "}
+                  <span className="numeral w-28 shrink-0 text-2xl whitespace-nowrap text-numeral">{x.distanceKm} km</span>{" "}
                   <span className="link font-semibold">{x.place}</span>
                 </Link>
               </li>

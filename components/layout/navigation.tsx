@@ -19,7 +19,7 @@ export function Navigation() {
       key={n.href}
       href={n.href}
       aria-current={path.startsWith(n.href) ? "page" : undefined}
-      className="rounded-full px-4 py-2 text-[0.9375rem] font-medium transition-colors hover:bg-(--card) aria-[current]:text-(--accent)"
+      className="rounded-full px-4 py-2.5 text-[0.9375rem] font-medium transition-colors hover:bg-(--card) aria-[current]:text-(--accent)"
     >
       {n.label}
     </Link>
@@ -35,7 +35,7 @@ export function Navigation() {
       </a>
       <header className="sticky top-0 z-40 h-(--head) border-b border-(--line) bg-(--glass) backdrop-blur-md">
         <div className="wrap flex h-full items-center justify-between gap-2 sm:gap-4">
-          <Link href="/" className="display text-[clamp(0.8rem,4.4vw,1.05rem)] leading-none whitespace-nowrap sm:text-[1.25rem]" >
+          <Link href="/" className="display py-2 text-[clamp(0.8rem,4.4vw,1.05rem)] leading-none whitespace-nowrap sm:text-[1.25rem]" >
             Lake View Villa{" "}
             <em className="mt-1 block text-[0.6em] font-bold tracking-[0.32em]">Tangalle</em>
           </Link>

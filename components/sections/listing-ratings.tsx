@@ -68,7 +68,8 @@ export function GuestReviews({
                 <span className="font-bold">{v.author}</span>
                 {v.from && <span>, {v.from}</span>}
                 {" · "}
-                <a href={v.url} target="_blank" rel="noopener noreferrer" className="link">
+                {/* The ::after widens the tap area without moving the drawn underline. */}
+                <a href={v.url} target="_blank" rel="noopener noreferrer" className="link relative after:absolute after:-inset-x-2 after:-inset-y-3 after:content-['']">
                   {v.platform} review
                 </a>
               </figcaption>
