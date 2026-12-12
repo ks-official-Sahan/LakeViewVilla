@@ -760,7 +760,6 @@
     border-radius: 20px;
     background: color-mix(in srgb, var(--ground) 88%, transparent);
     backdrop-filter: blur(18px) saturate(1.4);
-    -webkit-backdrop-filter: blur(18px) saturate(1.4);
     color: var(--ink);
     box-shadow:
       0 24px 48px -16px rgb(0 0 0 / 0.4),
@@ -858,7 +857,6 @@
     background: color-mix(in srgb, var(--ground) 70%, transparent);
     border-color: color-mix(in srgb, var(--ink) 22%, transparent);
     backdrop-filter: blur(14px) saturate(1.4);
-    -webkit-backdrop-filter: blur(14px) saturate(1.4);
     box-shadow:
       0 1px 0 rgb(255 255 255 / 0.12) inset,
       0 6px 20px -8px rgb(0 0 0 / 0.45);
@@ -922,7 +920,6 @@
     transform-style: preserve-3d;
     touch-action: pan-y;
     user-select: none;
-    -webkit-user-select: none;
     cursor: grab;
   }
 
@@ -1339,7 +1336,6 @@
       border-width: 1px;
       border-color: rgb(255 255 255 / 0.7);
       backdrop-filter: saturate(1.5) contrast(1.06) brightness(1.1);
-      -webkit-backdrop-filter: saturate(1.5) contrast(1.06) brightness(1.1);
     }
   }
 
