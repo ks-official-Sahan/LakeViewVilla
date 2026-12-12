@@ -8,6 +8,7 @@ import { GOOGLE_LISTING_URL } from "@/data/ratings";
 import { getListingData } from "@/lib/google-reviews";
 import { EnquiryBar } from "@/components/site/enquiry-bar";
 import { Photo } from "@/components/site/photo";
+import { Drum } from "@/components/site/drum";
 import { Nearby } from "@/components/site/nearby";
 import { FaqList } from "@/components/site/faq-list";
 import { ListingRatings, GuestReviews } from "@/components/sections/listing-ratings";
@@ -40,7 +41,7 @@ const SPACES = [
   ["garden_img_03", "Stone path through the garden to the villa", "Garden", "Palms, a stone path, the family dog"],
 ] as const;
 
-// The first screen's arc, left to right; the two at the edges are the largest.
+// The first screen's drum, in turning order; the first starts at the front.
 const ARC = [
   ["villa_img_02", "Lake View Villa lit at night, two floors with a long balcony behind palms"],
   ["lake_img_01", "The lagoon at dusk, a tree leaning over still water"],
@@ -79,8 +80,20 @@ export default async function HomePage() {
         faq={FAQ_ITEMS.map((f) => ({ q: f.question, a: f.answer }))}
       />
 
-      {/* First screen: the name and one action, over photographs bent into an arc. */}
+      {/* First screen: the name and one action, over a turning drum of photographs. */}
       <section className="hero" data-p="exit">
+        {/* The sea a few hundred metres away: three swells, slow and faint, behind everything. */}
+        <div className="sea" aria-hidden>
+          <svg viewBox="0 0 2880 100" preserveAspectRatio="none" style={{ "--h": "38%", "--a": "6%", "--t": "41s" } as React.CSSProperties}>
+            <path d="M0 50 Q360 10 720 50 T1440 50 T2160 50 T2880 50 V100 H0Z" />
+          </svg>
+          <svg viewBox="0 0 2880 100" preserveAspectRatio="none" style={{ "--h": "27%", "--a": "9%", "--t": "29s" } as React.CSSProperties}>
+            <path d="M0 50 Q360 10 720 50 T1440 50 T2160 50 T2880 50 V100 H0Z" />
+          </svg>
+          <svg viewBox="0 0 2880 100" preserveAspectRatio="none" style={{ "--h": "16%", "--a": "13%", "--t": "19s" } as React.CSSProperties}>
+            <path d="M0 50 Q360 10 720 50 T1440 50 T2160 50 T2880 50 V100 H0Z" />
+          </svg>
+        </div>
         <div className="wrap hero-copy">
           <p className="tag">Tangalle · Sri Lanka</p>
           <h1>
@@ -101,29 +114,7 @@ export default async function HomePage() {
             </a>
           </div>
         </div>
-        <div className="arc">
-          {ARC.map(([name, alt], n) => {
-            const i = n - 5; // -5 (left edge) to 5 (right edge)
-            const a = Math.abs(i) / 5;
-            const phone = [0, 3, 5].includes(Math.abs(i)); // phones show five
-            return (
-              <div
-                key={name}
-                className={phone ? undefined : "max-md:hidden"}
-                style={{ "--a": a, "--r": Math.sign(i) || 0 } as React.CSSProperties}
-              >
-                <Image
-                  src={`/villa/optimized/${name}.webp`}
-                  alt={alt}
-                  fill
-                  sizes={a > 0.7 ? "(max-width: 48rem) 180px, 320px" : a > 0.3 ? "(max-width: 48rem) 90px, 160px" : "100px"}
-                  priority={a === 1}
-                  {...(name === "villa_img_02" ? { "data-keep": true } : {})}
-                />
-              </div>
-            );
-          })}
-        </div>
+        <Drum photos={ARC} />
       </section>
 
       {/* Across the fold: the dates. */}

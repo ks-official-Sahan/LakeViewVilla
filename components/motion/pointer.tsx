@@ -1,0 +1,97 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+
+// Gilt words get the lens too: the difference blend would turn their gold blue.
+const LENS = ".photo, .drum > div, h1 em, h2 em";
+const TEXT = "h1, h2";
+const LINK = "a, button, summary, select, [role=button]";
+const PRESS = "a, button, summary, .card, .photo";
+
+// Two touches for the whole site, only when the visitor allows motion.
+// Whatever is pressed gives under the finger and springs back past rest.
+// A drop of liquid trails a mouse pointer (styles: .cursor in globals.css): a lens over photographs
+// that shows them in full colour, a negative over headings.
+export function Pointer() {
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!document.documentElement.classList.contains("motion")) return;
+    const ac = new AbortController();
+    const on = { signal: ac.signal, passive: true };
+
+    addEventListener(
+      "pointerdown",
+      (e) => {
+        const t = e.target as Element;
+        const el = t.closest<HTMLElement>(PRESS);
+        if (!el || t.closest("input, select, textarea, label, .drum")) return;
+        const r = el.getBoundingClientRect();
+        const s = 1 - Math.min(0.05, 12 / Math.max(r.width, r.height)); // big things give less
+        const press = el.animate([{ scale: 1 }, { scale: s }], { duration: 120, easing: "ease-out", fill: "forwards" });
+        const lift = new AbortController();
+        const release = () => {
+          lift.abort();
+          press.cancel();
+          el.animate(
+            [{ scale: s }, { scale: 2 - s, offset: 0.35 }, { scale: 1 - (1 - s) / 4, offset: 0.7 }, { scale: 1 }],
+            { duration: 340, easing: "ease-out" }
+          );
+        };
+        addEventListener("pointerup", release, { signal: lift.signal });
+        addEventListener("pointercancel", release, { signal: lift.signal });
+      },
+      on
+    );
+
+    const el = ref.current!;
+    if (!matchMedia("(hover: hover) and (pointer: fine)").matches) return () => ac.abort();
+    let x = 0;
+    let y = 0;
+    let cx = 0;
+    let cy = 0;
+    let frame = 0;
+    const tick = () => {
+      const dx = x - cx;
+      const dy = y - cy;
+      cx += dx * 0.18;
+      cy += dy * 0.18;
+      // Stretched along its path as far as it lags behind: the liquid part.
+      const s = Math.min(Math.hypot(dx, dy) / 150, 0.45);
+      el.style.transform = `translate(${cx}px,${cy}px) rotate(${Math.atan2(dy, dx)}rad) scale(${1 + s},${1 - s / 2})`;
+      frame = Math.abs(dx) + Math.abs(dy) > 0.2 ? requestAnimationFrame(tick) : 0;
+    };
+    const over = (t: Element | null) => {
+      el.dataset.over = !t ? "" : t.closest(LENS) ? "photo" : t.closest(TEXT) ? "text" : t.closest(LINK) ? "link" : "";
+    };
+    addEventListener(
+      "pointermove",
+      (e) => {
+        if (e.pointerType !== "mouse") return;
+        if (!el.hasAttribute("data-on")) {
+          cx = e.clientX; // appears under the pointer instead of flying in from the corner
+          cy = e.clientY;
+        }
+        x = e.clientX;
+        y = e.clientY;
+        el.setAttribute("data-on", "");
+        over(e.target as Element);
+        frame ||= requestAnimationFrame(tick);
+      },
+      on
+    );
+    // What sits under a still pointer changes as the page scrolls.
+    addEventListener("scroll", () => el.hasAttribute("data-on") && over(document.elementFromPoint(x, y)), on);
+    document.documentElement.addEventListener("pointerleave", () => el.removeAttribute("data-on"), on);
+    return () => {
+      ac.abort();
+      cancelAnimationFrame(frame);
+    };
+  }, []);
+
+  return (
+    <div ref={ref} className="cursor" aria-hidden>
+      <span />
+    </div>
+  );
+}

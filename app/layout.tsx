@@ -7,6 +7,7 @@ import "./globals.css";
 import { Navigation } from "@/components/layout/navigation";
 import { Footer } from "@/components/layout/footer";
 import { Scroll } from "@/components/motion/scroll";
+import { Pointer } from "@/components/motion/pointer";
 import { WebVitals } from "@/components/analytics/web-vitals";
 
 // ✅ New: unified, typed SEO helpers (replaces "@/lib/seo/structured-data")
@@ -99,8 +100,8 @@ export const viewport: Viewport = {
   initialScale: 1,
   maximumScale: 5,
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f5f5f0" },
-    { media: "(prefers-color-scheme: dark)", color: "#0c0f0e" },
+    { media: "(prefers-color-scheme: light)", color: "#f7f4ec" },
+    { media: "(prefers-color-scheme: dark)", color: "#121110" },
   ],
 };
 
@@ -147,6 +148,7 @@ export default function RootLayout({
         </main>
         <Footer />
         <Scroll />
+        <Pointer />
         <Analytics />
         <Clarity />
         <WebMcp />

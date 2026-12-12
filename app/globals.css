@@ -1,4 +1,5 @@
-/* Three colours: ivory, night and one gold. Light and dark swap ivory and night.
+/* Three colours: pearl ivory, espresso night and one gold. Light and dark swap ivory and night;
+   neither is pure white or pure black.
    Scroll motion reads --p (0 to 1), set by components/motion/scroll.tsx.
    Everything under html.motion is optional: without script or with reduced motion the page is still. */
 @import "tailwindcss";
@@ -8,10 +9,10 @@
 }
 
 @theme {
-  --color-night: #0c0f0e;
-  --color-raise: #131716;
-  --color-ivory: #f5f5f0;
-  --color-ash: #b0b0b0;
+  --color-night: #121110;
+  --color-raise: #1c1a17;
+  --color-ivory: #f7f4ec;
+  --color-ash: #a8a196;
   /* Gold does one job: the next step (booking, the current item). */
   --color-gold: #c5a059;
   --color-gold-deep: #a9843f;
@@ -20,6 +21,8 @@
   --font-display: var(--font-display-face), ui-sans-serif, system-ui, sans-serif;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  /* A spring that overshoots once and settles. */
+  --ease-spring: linear(0, 0.55 12%, 0.98 24%, 1.1 34%, 1.06 46%, 0.99 62%, 1.005 78%, 1);
 
   /* Names the older components still ask for. */
   --color-background: var(--ground);
@@ -35,10 +38,13 @@
 :root {
   color-scheme: light;
   --ground: var(--color-ivory);
-  --band: #ecebe3;
-  --ink: var(--color-night);
-  --ink-soft: #565b58;
-  --accent: #7a5c22; /* gold deep enough to read as text on ivory */
+  --band: #efeae0;
+  --ink: #1f1c18; /* espresso, softer than night */
+  --ink-soft: #5a554d;
+  --accent: #80612a; /* gold deep enough to read as small text on ground and band (4.8:1) */
+  /* Gold for large display words: a lit sheen, every stop at least 3:1 on ground and band. */
+  --gilt: linear-gradient(100deg, #7d5f26 0%, #a67d36 45%, #8f6a2c 70%, #7d5f26 100%);
+  --sea: #3f7471; /* lagoon green-blue, only ever a faint tint behind the hero */
   --dim: 1;
   --unlit: 0.62;
   --plank: clamp(1rem, 2vw, 1.5rem);
@@ -57,11 +63,13 @@
   color-scheme: dark;
   --ground: var(--color-night);
   --band: var(--color-raise);
-  --ink: var(--color-ivory); /* not pure white */
+  --ink: #ece7dc; /* not pure white */
   --ink-soft: var(--color-ash);
   --accent: var(--color-gold);
+  --gilt: linear-gradient(100deg, #c5a059 0%, #ecd197 45%, #d4b06a 70%, #c5a059 100%);
+  --sea: #7fb3ad;
   --unlit: 0.42;
-  --dim: 0.9; /* bright photographs blaze on a dark page */
+  --dim: 0.82; /* bright photographs blaze on a dark page */
 }
 
 /* Words over a photograph are ivory in both themes. */
@@ -69,11 +77,12 @@
 .panels a,
 .plate {
   --ink: var(--color-ivory);
-  --ink-soft: #d0d0cc;
+  --ink-soft: #d6d0c4;
   --accent: var(--color-gold);
-  --line: rgb(245 245 240 / 0.14);
-  --edge: rgb(245 245 240 / 0.3);
-  --card: rgb(245 245 240 / 0.06);
+  --gilt: linear-gradient(100deg, #c5a059 0%, #ecd197 45%, #d4b06a 70%, #c5a059 100%);
+  --line: rgb(247 244 236 / 0.14);
+  --edge: rgb(247 244 236 / 0.3);
+  --card: rgb(247 244 236 / 0.06);
   color: var(--color-ivory);
 }
 
@@ -161,6 +170,10 @@
   .display em {
     font-style: normal;
     color: var(--accent);
+    background: var(--gilt);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
   }
 
   h3 {
@@ -268,7 +281,7 @@
     padding-right: 0.5rem;
     box-shadow:
       inset 0 1px 0 rgb(255 255 255 / 0.35),
-      0 10px 20px -12px rgb(12 15 14 / 0.6);
+      0 10px 20px -12px rgb(18 17 16 / 0.6);
   }
 
   [data-theme="dark"] .btn-book {
@@ -361,8 +374,8 @@
     bottom: 0.75rem;
     padding: 0.4rem 0.9rem;
     border-radius: 999px;
-    background: rgb(12 15 14 / 0.7);
-    border: 1px solid rgb(245 245 240 / 0.14);
+    background: rgb(18 17 16 / 0.7);
+    border: 1px solid rgb(247 244 236 / 0.14);
     font-size: 0.8125rem;
     font-weight: 600;
     backdrop-filter: blur(10px);
@@ -501,59 +514,109 @@
     display: block;
   }
 
-  /*
-   * Photographs bent into a tunnel: small at the centre, large and turned inward at the edges,
-   * which the window cuts. --a is a card's distance from the centre (0 to 1), --r its side.
-   */
-  .arc {
-    --u: min(1vw, 1.6svh);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: calc(var(--u) * 0.8);
-    perspective: calc(var(--u) * 90);
-    scale: calc(1 + var(--p) * 0.3);
-  }
-
-  .arc > div {
-    --k: calc(var(--a) * var(--a));
+  /* The sea behind the hero: three swells drifting at different speeds, and a low sun. */
+  .hero {
     position: relative;
-    flex: none;
-    width: calc(var(--u) * (4.5 + 16 * var(--k)));
-    height: calc(var(--u) * (7 + 21 * var(--k)));
-    overflow: hidden;
-    border-radius: calc(var(--radius) * (0.5 + var(--a) * 0.5));
-    transform: rotateY(calc(var(--r) * var(--a) * -38deg));
-    animation: open 1.1s var(--ease-out-expo) backwards;
-    animation-delay: calc(0.3s + var(--a) * 0.35s);
+    isolation: isolate;
   }
 
-  .arc img {
+  .sea {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(60% 45% at 50% 0%, color-mix(in srgb, var(--color-gold) 16%, transparent), transparent 70%);
+  }
+
+  .sea svg {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 200%;
+    height: var(--h);
+    fill: color-mix(in srgb, var(--sea) var(--a), transparent);
+  }
+
+  @keyframes swell {
+    to {
+      translate: -50% 0;
+    }
+  }
+
+  .motion .sea svg {
+    animation: swell var(--t) linear infinite;
+  }
+
+  /*
+   * Photographs on the inside of a drum that turns round the viewer: the front one small,
+   * the ones beside larger and turned inward, the rest behind the viewer and hidden.
+   * --d is a card's place from the front (components/site/drum.tsx); --step the angle between two.
+   */
+  .drum {
+    /* Shrinks faster than the window height, so the controls stay on a short screen too. */
+    --u: min(1vw, calc(2.75svh - 11px));
+    --R: 48; /* radius */
+    --P: 48; /* the viewer's distance from the screen */
+    --D: 6; /* the viewer's distance from the drum's axis */
+    --w: 12;
+    --h: 16;
+    --step: 16.3636deg; /* 360deg over 22 cards; the script sets the real one */
+    --lim: 5; /* beyond this a card is out of sight */
+    position: relative;
+    height: calc(var(--u) * 20);
+    perspective: calc(var(--u) * var(--P));
+    transform-style: preserve-3d;
+    scale: calc(1 + var(--p) * 0.3);
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+    cursor: grab;
+  }
+
+  .drum:active {
+    cursor: grabbing;
+  }
+
+  .drum > div {
+    --at: var(--d);
+    --ad: max(var(--at), calc(var(--at) * -1));
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: calc(var(--u) * var(--w));
+    height: calc(var(--u) * var(--h));
+    margin: calc(var(--u) * var(--h) / -2) 0 0 calc(var(--u) * var(--w) / -2);
+    overflow: hidden;
+    border-radius: var(--radius);
+    backface-visibility: hidden;
+    transform: translateZ(calc(var(--u) * (var(--P) - var(--D)))) rotateY(calc(var(--at) * var(--step) * -1))
+      translateZ(calc(var(--u) * var(--R) * -1));
+    /* The front photograph leads; the others step back (and vanish before they reach the viewer). */
+    opacity: min(clamp(0.45, 1.12 - var(--ad) * 0.12, 1), clamp(0, (var(--lim) - var(--ad)) * 3, 1));
+  }
+
+  .drum img {
     object-fit: cover;
+    pointer-events: none;
     transition: scale 0.6s var(--ease-out-expo);
   }
 
-  .arc > div:hover img {
+  .drum > div:hover img {
     scale: 1.03;
   }
 
-  /* The cards fly out from the centre once, on load. */
-  @keyframes open {
-    from {
-      opacity: 0;
-      translate: calc(var(--r) * var(--a) * -30vw) 0;
-      scale: 0.7;
-    }
-  }
-
   @media (max-width: 47.99rem) {
-    .arc {
-      --u: 1.9vw;
+    .drum {
+      --u: min(1.9vw, 1svh);
+      --R: 24;
+      --P: 52;
+      --step: 32.7273deg; /* 11 cards */
+      --lim: 2.25;
+      height: calc(var(--u) * 34);
     }
 
-    .arc > div {
-      width: calc(var(--u) * (9 + 20 * var(--k)));
-      height: calc(var(--u) * (13 + 22 * var(--k)));
+    .drum > div {
+      --at: var(--dn);
     }
   }
 
@@ -593,7 +656,7 @@
     z-index: 2;
     margin-top: clamp(-4rem, -5vw, -2.5rem);
     background: color-mix(in srgb, var(--band) 90%, transparent);
-    box-shadow: 0 24px 48px -28px rgb(12 15 14 / 0.5);
+    box-shadow: 0 24px 48px -28px rgb(18 17 16 / 0.5);
     backdrop-filter: blur(12px);
   }
 
@@ -638,15 +701,15 @@
     justify-content: space-between;
     padding: 1.25rem;
     background:
-      linear-gradient(to top, rgb(12 15 14 / 0.9), transparent 55%),
-      linear-gradient(to bottom, rgb(12 15 14 / 0.55), transparent 30%);
+      linear-gradient(to top, rgb(18 17 16 / 0.9), transparent 55%),
+      linear-gradient(to bottom, rgb(18 17 16 / 0.55), transparent 30%);
   }
 
   .panels .numeral {
     align-self: flex-end;
     font-size: 2.5rem;
     line-height: 1;
-    color: rgb(245 245 240 / 0.45);
+    color: rgb(247 244 236 / 0.45);
   }
 
   .panels h3 {
@@ -737,7 +800,7 @@
     position: absolute;
     inset: 0;
     z-index: -1;
-    background: linear-gradient(to top, rgb(12 15 14 / 0.94) 12%, rgb(12 15 14 / 0.3) 70%);
+    background: linear-gradient(to top, rgb(18 17 16 / 0.94) 12%, rgb(18 17 16 / 0.3) 70%);
   }
 
   .day-scene .numeral {
@@ -850,7 +913,7 @@
     width: 2px;
     height: 9rem;
     translate: 0 -50%;
-    background: rgb(245 245 240 / 0.22);
+    background: rgb(247 244 236 / 0.22);
   }
 
   .motion .day-bar::after {
@@ -860,6 +923,93 @@
     background: var(--color-gold);
     transform-origin: top;
     scale: 1 var(--p);
+  }
+
+  /* A drop of liquid that trails a mouse pointer (components/motion/pointer.tsx). */
+  .cursor {
+    display: none;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .motion .cursor[data-on] {
+      display: block;
+      position: fixed;
+      left: 0;
+      top: 0;
+      z-index: 60;
+      pointer-events: none;
+    }
+
+    .cursor span {
+      display: block;
+      width: 6rem;
+      height: 6rem;
+      margin: -3rem 0 0 -3rem;
+      border: 2.5px solid transparent;
+      border-radius: 50%;
+      background: var(--ink);
+      scale: 0.12;
+      transition:
+        scale 0.45s var(--ease-spring),
+        background-color 0.2s,
+        border-color 0.2s;
+    }
+
+    /* A ring round what can be pressed. */
+    .cursor[data-over="link"] span {
+      scale: 0.42;
+      background: transparent;
+      border-color: var(--ink);
+    }
+
+    /* A negative over headings. */
+    .cursor[data-over="text"] {
+      mix-blend-mode: difference;
+    }
+
+    .cursor[data-over="text"] span {
+      scale: 0.9;
+      background: #fff;
+    }
+
+    /* A lens over photographs: full colour and a little more light. */
+    .cursor[data-over="photo"] span {
+      scale: 1;
+      background: transparent;
+      border-width: 1px;
+      border-color: rgb(255 255 255 / 0.7);
+      backdrop-filter: saturate(1.5) contrast(1.06) brightness(1.1);
+      -webkit-backdrop-filter: saturate(1.5) contrast(1.06) brightness(1.1);
+    }
+  }
+
+  /*
+   * Photographs and cards open like a genie from a bottle as they come up the screen.
+   * Only where the browser runs scroll timelines; components/motion/scroll.tsx leaves these out of .rise.
+   */
+  @supports (animation-timeline: view()) {
+    @keyframes genie {
+      from {
+        clip-path: polygon(8% 0, 92% 0, 66% 100%, 34% 100%);
+        transform: perspective(80rem) rotateX(14deg);
+        scale: 0.94 0.8;
+        opacity: 0.2;
+      }
+      to {
+        clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+        transform: none;
+        scale: 1;
+        opacity: 1;
+      }
+    }
+
+    .motion :is(.photo, .card):not(.lift, .hero *, .day *, .card *, .panels *) {
+      transform-origin: 50% 100%;
+      animation: genie linear backwards;
+      animation-timeline: view();
+      /* A fixed stretch of scroll, so a card taller than the screen opens as fast as a short one. */
+      animation-range: entry 0% entry 20rem;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {

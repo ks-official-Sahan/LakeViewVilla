@@ -7,6 +7,8 @@ const clamp = (n: number) => Math.min(1, Math.max(0, n));
 
 // What rises as it enters. Pieces with their own scroll motion are left out.
 const RISE = "main :is(h2, .lede, .card, .photo, .rows > *, .panels, .eyebrow):not(.hero *, .day *, .panels *, .card *)";
+// Where scroll can drive a CSS animation, these fold in by CSS instead (@keyframes genie in app/globals.css).
+const GENIE = ":is(.card, .photo):not(.lift)";
 
 // Scroll motion for every browser. [data-p] gets --p, its progress through the screen (0 to 1);
 // RISE elements get .rise, then .in once seen. CSS does the rest (see globals.css, html.motion).
@@ -43,7 +45,10 @@ export function Scroll() {
     );
     // Only what starts below the screen is hidden, so the first screen never flashes.
     // Measure all, then mark all: mixing the two makes the browser lay the page out once per element.
-    const below = [...document.querySelectorAll(RISE)].filter((el) => el.getBoundingClientRect().top >= innerHeight);
+    const genie = CSS.supports("animation-timeline: view()");
+    const below = [...document.querySelectorAll(RISE)].filter(
+      (el) => !(genie && el.matches(GENIE)) && el.getBoundingClientRect().top >= innerHeight
+    );
     for (const el of below) {
       el.classList.add("rise");
       seen.observe(el);
