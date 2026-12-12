@@ -16,6 +16,9 @@ import { ListingRatings, GuestReviews } from "@/components/sections/listing-rati
 
 import { GUIDES } from "@/data/guides";
 
+// The questions shown on this page; FAQPage markup may only carry what the page shows.
+const HOME_FAQ = FAQ_ITEMS.slice(0, 6);
+
 // The title and description are the site's own (app/layout.tsx).
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -78,7 +81,7 @@ export default async function HomePage() {
     <>
       <SeoJsonLd
         breadcrumb={[{ name: "Home", url: SITE_URL }]}
-        faq={FAQ_ITEMS.map((f) => ({ q: f.question, a: f.answer }))}
+        faq={HOME_FAQ.map((f) => ({ q: f.question, a: f.answer }))}
       />
 
       {/* First screen: the name and one action, over a turning drum of photographs. */}
@@ -253,7 +256,7 @@ export default async function HomePage() {
             <Link href="/faq" className="btn mt-8">Read every answer</Link>
           </div>
           <div className="col-span-12 lg:col-span-7 lg:col-start-6">
-            <FaqList items={FAQ_ITEMS.slice(0, 6)} />
+            <FaqList items={HOME_FAQ} />
           </div>
         </div>
       </section>
