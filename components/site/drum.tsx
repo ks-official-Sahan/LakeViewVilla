@@ -177,7 +177,7 @@ export function Drum({ photos }: { photos: readonly Photo[] }) {
     const auto = setInterval(() => {
       if (moving && seen && !hover && !focus && !drag && !document.hidden && el.dataset.paused !== "true" && performance.now() - touched > 8000)
         go(Math.round(target) + 1);
-    }, 5500);
+    }, 3000);
 
     return () => {
       ac.abort();
