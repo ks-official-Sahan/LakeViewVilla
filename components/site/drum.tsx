@@ -23,8 +23,8 @@ export function Drum({ photos }: { photos: readonly Photo[] }) {
     const el = ref.current!;
     const moving = document.documentElement.classList.contains("motion");
     const wide = matchMedia("(min-width: 48rem)");
-    // Wide screens hold every photograph twice round the drum, phones once.
-    const ring = () => photos.length * (wide.matches ? 2 : 1);
+    // Wide screens hold every photograph three times round the drum, phones twice.
+    const ring = () => photos.length * (wide.matches ? 3 : 2);
     let pos = 0;
     let vel = 0;
     let target = 0;
@@ -51,8 +51,7 @@ export function Drum({ photos }: { photos: readonly Photo[] }) {
     // --d: each photograph's place from the front, wrapped round the ring (-n/2 to n/2).
     // Cards out of sight are hidden, so they never take a click and cost nothing to draw.
     const paint = () => {
-      const count = wide.matches ? cards.length : photos.length; // phones hide the copies
-      for (let k = 0; k < count; k++) {
+      for (let k = 0; k < n; k++) { // phones hide the third copy
         const c = cards[k];
         const w = was[k];
         const d = wrap(k - pos, n);
@@ -139,7 +138,7 @@ export function Drum({ photos }: { photos: readonly Photo[] }) {
         const dx = e.clientX - drag.x;
         if (!drag.moved && Math.abs(dx) < 6) return;
         drag.moved = true;
-        const next = drag.from - dx / (el.clientWidth / (wide.matches ? 9 : 4));
+        const next = drag.from - dx / (el.clientWidth / (wide.matches ? 12 : 4));
         vel = vel * 0.5 + ((next - pos) / (Math.max(e.timeStamp - drag.t, 1) / 1000)) * 0.5;
         pos = next;
         drag.t = e.timeStamp;
@@ -177,7 +176,7 @@ export function Drum({ photos }: { photos: readonly Photo[] }) {
     const auto = setInterval(() => {
       if (moving && seen && !hover && !focus && !drag && !document.hidden && el.dataset.paused !== "true" && performance.now() - touched > 8000)
         go(Math.round(target) + 1);
-    }, 3000);
+    }, 2500);
 
     return () => {
       ac.abort();
@@ -208,10 +207,10 @@ export function Drum({ photos }: { photos: readonly Photo[] }) {
         aria-roledescription="carousel"
         aria-label="Photographs of the villa and Tangalle"
       >
-        {[...photos, ...photos].map(([name, alt], k) => {
+        {[...photos, ...photos, ...photos].map(([name, alt], k) => {
           const copy = k >= photos.length;
           return (
-            <div key={k} data-k={k} className={copy ? "max-md:hidden" : undefined} style={{ "--d": wrap(k, 2 * photos.length), "--dn": wrap(k, photos.length) } as React.CSSProperties} aria-hidden={copy || undefined}>
+            <div key={k} data-k={k} className={k >= 2 * photos.length ? "max-md:hidden" : undefined} style={{ "--d": wrap(k, 3 * photos.length), "--dn": wrap(k, 2 * photos.length) } as React.CSSProperties} aria-hidden={copy || undefined}>
               <Image
                 src={`/villa/optimized/${name}.webp`}
                 alt={copy ? "" : alt}
