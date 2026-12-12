@@ -63,7 +63,7 @@
   --unlit: 0.62;
   --plank: clamp(1rem, 2vw, 1.5rem);
   --head: 4.5rem; /* sticky header */
-  --bar: 0px; /* phone booking bar */
+  --bar: 0px; /* room under the page end, so the floating button never covers the last line */
   --radius: 18px;
   --p: 0;
   --line: color-mix(in srgb, var(--ink) 14%, transparent);
@@ -618,7 +618,7 @@
     justify-content: center;
     gap: clamp(1.5rem, 4svh, 3rem);
     /* Sized by the window's height as well as its width, so a short window still shows it all. */
-    min-height: calc(100svh - var(--head) - var(--bar));
+    min-height: calc(100svh - var(--head));
     padding-block: clamp(1.5rem, 5svh, 3.5rem) clamp(3.5rem, 8svh, 6rem);
     overflow: clip;
     text-align: center;
@@ -690,6 +690,146 @@
   }
 
   /*
+   * The floating contact button (components/layout/fab.tsx): gold, bottom right, clear of the home bar.
+   * Its menu is a native popover in the top layer, set just above it.
+   */
+  .fab {
+    --fab: 3.5rem;
+    --fab-x: max(1rem, env(safe-area-inset-right));
+    --fab-y: calc(1rem + env(safe-area-inset-bottom));
+    position: fixed;
+    right: var(--fab-x);
+    bottom: var(--fab-y);
+    z-index: 40;
+  }
+
+  .fab[data-away] {
+    opacity: 0;
+    translate: 0 1rem;
+    pointer-events: none;
+  }
+
+  .fab-btn {
+    display: grid;
+    place-items: center;
+    width: var(--fab);
+    height: var(--fab);
+    border-radius: 999px;
+    background: var(--color-gold);
+    color: var(--color-night);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.4),
+      0 10px 28px -10px rgb(0 0 0 / 0.55),
+      0 2px 6px rgb(0 0 0 / 0.18);
+    cursor: pointer;
+  }
+
+  .fab-btn:active {
+    scale: 0.94;
+  }
+
+  .fab-btn:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
+  }
+
+  .fab-btn > svg {
+    grid-area: 1 / 1;
+  }
+
+  .fab-btn > [data-icon="open"],
+  .fab:has(.fab-menu:popover-open) .fab-btn > [data-icon="closed"] {
+    opacity: 0;
+    scale: 0.5;
+    rotate: -90deg;
+  }
+
+  .fab:has(.fab-menu:popover-open) .fab-btn > [data-icon="open"] {
+    opacity: 1;
+    scale: 1;
+    rotate: 0deg;
+  }
+
+  .fab-menu {
+    position: fixed;
+    inset: auto var(--fab-x) calc(var(--fab-y) + var(--fab) + 0.75rem) auto;
+    margin: 0;
+    min-width: 14.5rem;
+    padding: 0.375rem;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    background: color-mix(in srgb, var(--ground) 88%, transparent);
+    backdrop-filter: blur(18px) saturate(1.4);
+    -webkit-backdrop-filter: blur(18px) saturate(1.4);
+    color: var(--ink);
+    box-shadow:
+      0 24px 48px -16px rgb(0 0 0 / 0.4),
+      0 2px 8px rgb(0 0 0 / 0.12);
+    transform-origin: bottom right;
+  }
+
+  .fab-menu:popover-open {
+    display: grid;
+  }
+
+  .fab-menu a {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    min-height: 3rem;
+    padding: 0 1rem;
+    border-radius: 14px;
+    font-size: 1rem;
+    font-weight: 600;
+  }
+
+  .fab-menu a:hover,
+  .fab-menu a:focus-visible {
+    background: color-mix(in srgb, var(--ink) 7%, transparent);
+  }
+
+  .fab-menu svg {
+    color: var(--accent);
+    flex: none;
+  }
+
+  .motion .fab,
+  .motion .fab-btn > svg {
+    transition:
+      opacity 0.25s ease-out,
+      translate 0.35s var(--ease-out-expo),
+      scale 0.3s var(--ease-out-expo),
+      rotate 0.3s var(--ease-out-expo);
+  }
+
+  .motion .fab-btn {
+    transition: scale 0.1s ease-out;
+  }
+
+  .motion .fab-menu {
+    transition:
+      opacity 0.2s ease-out,
+      scale 0.3s var(--ease-out-expo),
+      translate 0.3s var(--ease-out-expo),
+      overlay 0.3s allow-discrete,
+      display 0.3s allow-discrete;
+  }
+
+  .motion .fab-menu:not(:popover-open) {
+    opacity: 0;
+    scale: 0.92;
+    translate: 0 0.5rem;
+  }
+
+  @starting-style {
+    .motion .fab-menu:popover-open {
+      opacity: 0;
+      scale: 0.92;
+      translate: 0 0.5rem;
+    }
+  }
+
+  /*
    * Photographs on the inside of a drum that turns round the viewer: the front one small,
    * the ones beside larger and turned inward, the rest behind the viewer and hidden.
    * --d is a card's place from the front (components/site/drum.tsx); --step the angle between two.
@@ -699,17 +839,41 @@
     width: 100%;
   }
 
-  /* Prev, next and pause sit over the drum, faded. With a mouse they wait out of sight until it hovers. */
+  /* The drum dissolves into the page at its sides, and softly at top and bottom, so no hard edge cuts a photograph. */
+  .drum-fade {
+    mask-image:
+      linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent),
+      linear-gradient(transparent, #000 7%, #000 93%, transparent);
+    mask-composite: intersect;
+  }
+
+  /*
+   * Prev, next and pause: frosted glass over the photographs, always readable (the ink on a blurred,
+   * mostly opaque ground). A mouse sees them quieter until it nears the drum; touch always sees them full.
+   */
   .drum-ctl {
     position: absolute;
     z-index: 1;
-    opacity: 0.7;
+    color: var(--ink);
+    background: color-mix(in srgb, var(--ground) 70%, transparent);
+    border-color: color-mix(in srgb, var(--ink) 22%, transparent);
+    backdrop-filter: blur(14px) saturate(1.4);
+    -webkit-backdrop-filter: blur(14px) saturate(1.4);
+    box-shadow:
+      0 1px 0 rgb(255 255 255 / 0.12) inset,
+      0 6px 20px -8px rgb(0 0 0 / 0.45);
     transition:
       opacity 0.3s ease-out,
       transform 0.1s ease-out,
       background-color 0.2s ease-out,
       border-color 0.2s ease-out,
       color 0.2s ease-out;
+  }
+
+  .drum-ctl:hover {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--ground);
   }
 
   .drum-ctl[data-at="prev"],
@@ -719,33 +883,25 @@
   }
 
   .drum-ctl[data-at="prev"] {
-    left: max(0.75rem, 50% - 36rem);
+    left: max(1rem, 50% - 36rem);
   }
 
   .drum-ctl[data-at="next"] {
-    right: max(0.75rem, 50% - 36rem);
+    right: max(1rem, 50% - 36rem);
   }
 
   .drum-ctl[data-at="pause"] {
-    bottom: 0.5rem;
-    right: max(0.75rem, 50% - 36rem);
-  }
-
-  /* A clear button vanishes over a photograph: it takes the page colour. */
-  .drum-ctl:not(:hover) {
-    background: var(--glass);
-  }
-
-  .drum-ctl:focus-visible {
-    opacity: 1;
+    bottom: 0.75rem;
+    right: max(1rem, 50% - 36rem);
   }
 
   @media (hover: hover) and (pointer: fine) {
     .drum-ctl {
-      opacity: 0;
+      opacity: 0.55;
     }
 
-    .drum-ui:hover .drum-ctl {
+    .drum-ui:hover .drum-ctl,
+    .drum-ui:focus-within .drum-ctl {
       opacity: 1;
     }
   }
@@ -754,8 +910,8 @@
     /* Shrinks faster than the window height, so the hero still fits a short screen. */
     --u: min(1.1vw, calc(2.95svh - 10px));
     --R: 48; /* radius */
-    --P: 48; /* the viewer's distance from the screen */
-    --D: 6; /* the viewer's distance from the drum's axis */
+    --P: 43; /* the viewer's distance from the screen */
+    --D: 0; /* the viewer's distance from the drum's axis: on it, so the sides wrap round the eye */
     --w: 13.5;
     --h: 18;
     --step: 16.3636deg; /* 360deg over 22 cards; the script sets the real one */
@@ -784,7 +940,7 @@
     height: calc(var(--u) * var(--h));
     margin: calc(var(--u) * var(--h) / -2) 0 0 calc(var(--u) * var(--w) / -2);
     overflow: hidden;
-    border-radius: var(--radius);
+    border-radius: max(14px, calc(var(--u) * 1.4));
     backface-visibility: hidden;
     transform: translateZ(calc(var(--u) * (var(--P) - var(--D)))) rotateY(calc(var(--at) * var(--step) * -1))
       translateZ(calc(var(--u) * var(--R) * -1));
@@ -813,7 +969,7 @@
     .drum {
       --u: min(2.15vw, 1.12svh);
       --R: 24;
-      --P: 52;
+      --P: 42;
       --step: 32.7273deg; /* 11 cards */
       --lim: 2.25;
       height: calc(var(--u) * 33);
@@ -989,7 +1145,7 @@
     display: flex;
     align-items: flex-end;
     min-height: 80svh;
-    padding-block: clamp(3rem, 8svh, 6rem) calc(clamp(3rem, 8svh, 6rem) + var(--bar));
+    padding-block: clamp(3rem, 8svh, 6rem);
     overflow: clip;
     isolation: isolate;
   }
@@ -1237,10 +1393,10 @@
     }
   }
 
-  /* Room for the fixed booking bar on phones. */
+  /* Room for the floating button on phones, where it would sit over the footer's last line. */
   @media (max-width: 47.99rem) {
     :root {
-      --bar: 72px;
+      --bar: 5rem;
     }
 
     body {

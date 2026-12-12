@@ -99,7 +99,7 @@ export default async function HomePage() {
             Two bedrooms above a quiet lagoon, {beachMetres} m from the sea. One family hosts you.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-3">
-            <Link href="#dates" className="btn btn-book max-md:hidden">
+            <Link href="#dates" className="btn btn-book">
               Check dates
             </Link>
             <a href={booking.url} target="_blank" rel="noopener noreferrer" className="btn">

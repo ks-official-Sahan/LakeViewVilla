@@ -198,6 +198,8 @@ export function Drum({ photos }: { photos: readonly Photo[] }) {
         step.current(by);
       }}
     >
+      {/* The fade lives on a wrapper: a mask on .drum itself would flatten its 3D. */}
+      <div className="drum-fade">
       <div
         ref={ref}
         className="drum"
@@ -222,6 +224,7 @@ export function Drum({ photos }: { photos: readonly Photo[] }) {
             </div>
           );
         })}
+      </div>
       </div>
       <p ref={say} className="sr-only" aria-live="polite" />
       <button type="button" className="btn drum-ctl size-12 px-0" data-at="prev" onClick={() => step.current(-1)} aria-label="Previous photograph">

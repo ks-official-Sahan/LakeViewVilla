@@ -27,6 +27,7 @@ export function EnquiryBar({ id = "dates" }: { id?: string }) {
   return (
     <form
       id={id}
+      data-nofab
       className="grid scroll-mt-11 grid-cols-2 items-end gap-3 md:grid-cols-[1fr_1fr_7rem_auto]"
       onSubmit={(e) => e.preventDefault()}
     >

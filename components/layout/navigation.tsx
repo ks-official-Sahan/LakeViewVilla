@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { enquiryLink } from "@/lib/enquiry";
+import { Fab } from "./fab";
 
 const NAV = [
   { href: "/stays", label: "Stay" },
@@ -11,8 +11,6 @@ const NAV = [
   { href: "/visit", label: "Find us" },
   { href: "/faq", label: "Questions" },
 ];
-
-const WHATSAPP = enquiryLink({ about: "availability" });
 
 export function Navigation() {
   const path = usePathname();
@@ -89,12 +87,8 @@ export function Navigation() {
           </div>
         </div>
       </header>
-      {/* Phones: the booking action stays under the thumb. */}
-      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-(--line) bg-(--glass) p-3 backdrop-blur-xl md:hidden">
-        <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className="btn btn-book w-full">
-          Check dates on WhatsApp
-        </a>
-      </div>
+      {/* The booking and contact actions stay under the thumb. */}
+      <Fab />
     </>
   );
 }
