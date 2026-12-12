@@ -36,8 +36,23 @@ export function Scroll() {
     };
     const ac = new AbortController();
     for (const type of ["wheel", "scroll", "click", "keydown"]) addEventListener(type, kick, { passive: true, signal: ac.signal });
+    // Same-page anchors glide with Lenis, stopping where the browser would: below the header
+    // (scroll-padding-top) and the target's own scroll-margin-top. Lenis's own anchor option ignores both.
+    addEventListener(
+      "click",
+      (e) => {
+        const a = (e.target as Element).closest?.("a[href*='#']") as HTMLAnchorElement | null;
+        if (!lenis || !a || a.pathname !== location.pathname || a.target) return;
+        const el = a.hash.length > 1 && document.getElementById(decodeURIComponent(a.hash.slice(1)));
+        if (!el) return;
+        const gap = (v: string) => parseFloat(v) || 0;
+        const offset = gap(getComputedStyle(document.documentElement).scrollPaddingTop) + gap(getComputedStyle(el).scrollMarginTop);
+        lenis.scrollTo(el, { offset: -offset });
+      },
+      { signal: ac.signal }
+    );
     import("lenis").then(({ default: Lenis }) => {
-      if (!gone) lenis = new Lenis({ anchors: true });
+      if (!gone) lenis = new Lenis();
     });
     return () => {
       gone = true;

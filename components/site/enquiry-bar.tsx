@@ -17,33 +17,33 @@ export function EnquiryBar({ id = "dates" }: { id?: string }) {
   const [leave, setLeave] = useState("");
   const [guests, setGuests] = useState(2);
 
-  const minLeave = arrive ? nextDay(arrive) : today;
-  const url = enquiryLink({ about: "dates", arrive, leave, guests });
+  // Shown and sent: today and tomorrow until the guest picks. The server renders them empty
+  // (useToday is "" there), so the page stays prerendered.
+  const from = arrive || today;
+  const minLeave = from && nextDay(from);
+  const to = leave && leave > from ? leave : minLeave;
+  const url = enquiryLink({ about: "dates", arrive: from, leave: to, guests });
 
   return (
     <form
       id={id}
-      className="grid grid-cols-2 items-end gap-3 md:grid-cols-[1fr_1fr_7rem_auto]"
+      className="grid scroll-mt-11 grid-cols-2 items-end gap-3 md:grid-cols-[1fr_1fr_7rem_auto]"
       onSubmit={(e) => e.preventDefault()}
     >
       <label className="field">
         <span>Arrival</span>
         <input
           type="date"
-          value={arrive}
+          value={from}
           min={today || undefined}
-          onChange={(e) => {
-            const v = e.target.value;
-            setArrive(v);
-            if (v && leave && leave <= v) setLeave(nextDay(v));
-          }}
+          onChange={(e) => setArrive(e.target.value)}
         />
       </label>
       <label className="field">
         <span>Departure</span>
         <input
           type="date"
-          value={leave}
+          value={to}
           min={minLeave || undefined}
           onChange={(e) => setLeave(e.target.value)}
         />

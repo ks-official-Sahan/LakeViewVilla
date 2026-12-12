@@ -55,8 +55,9 @@
   --ink: #1f1c18; /* espresso, softer than night */
   --ink-soft: #5a554d;
   --accent: #80612a; /* gold deep enough to read as small text on ground and band (4.8:1) */
-  /* Gold for large display words: a lit sheen, every stop at least 3:1 on ground and band. */
-  --gilt: linear-gradient(100deg, #7d5f26 0%, #a67d36 45%, #8f6a2c 70%, #7d5f26 100%);
+  /* Gold on ivory: deep bronze with one warm sheen, not the dark theme's pale gold (which reads as dust on light).
+     Every stop at least 4.5:1 on ground and band, so the small logo word reads too. */
+  --gilt: linear-gradient(100deg, #5e430f 0%, #7a5718 30%, #876214 48%, #6b4c14 72%, #5a3f0c 100%);
   --sea: #3f7471; /* lagoon green-blue, only ever a faint tint behind the hero */
   --dim: 1;
   --unlit: 0.62;
@@ -66,6 +67,7 @@
   --radius: 18px;
   --p: 0;
   --line: color-mix(in srgb, var(--ink) 14%, transparent);
+  --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235a554d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
   --edge: color-mix(in srgb, var(--ink) 30%, transparent);
   --card: color-mix(in srgb, var(--ink) 4%, transparent);
   --glass: color-mix(in srgb, var(--ground) 78%, transparent);
@@ -83,6 +85,7 @@
   --sea: #7fb3ad;
   --unlit: 0.42;
   --dim: 0.82; /* bright photographs blaze on a dark page */
+  --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a8a196' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
 }
 
 /* Words over a photograph are ivory in both themes. */
@@ -94,6 +97,7 @@
   --accent: var(--color-gold);
   --gilt: linear-gradient(100deg, #c5a059 0%, #ecd197 45%, #d4b06a 70%, #c5a059 100%);
   --line: rgb(247 244 236 / 0.14);
+  --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d6d0c4' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
   --edge: rgb(247 244 236 / 0.3);
   --card: rgb(247 244 236 / 0.06);
   color: var(--color-ivory);
@@ -449,6 +453,97 @@
       margin: 0;
       opacity: 0;
       cursor: pointer;
+    }
+  }
+
+  /* Select: our own chevron, inset 0.875rem so it sits well inside the rounded corner. */
+  .field select {
+    appearance: none;
+    padding-inline-end: 2.75rem;
+    background-image: var(--chevron);
+    background-repeat: no-repeat;
+    background-position: right 0.875rem center;
+    background-size: 1rem;
+    cursor: pointer;
+  }
+
+  /* Where the browser lets the picker itself be styled (Chromium 135+): a soft card, roomy options. */
+  @supports (appearance: base-select) {
+    .field select,
+    .field select::picker(select) {
+      appearance: base-select;
+    }
+
+    .field select {
+      display: flex;
+      align-items: center;
+      padding-inline-end: 0.875rem;
+      background-image: none;
+    }
+
+    .field select::picker-icon {
+      content: "";
+      width: 1rem;
+      height: 1rem;
+      margin-inline-start: auto;
+      background: var(--chevron) center / 1rem no-repeat;
+      transition: rotate 0.2s ease-out;
+    }
+
+    .field select:open::picker-icon {
+      rotate: 180deg;
+    }
+
+    .field select::picker(select) {
+      margin-block: 6px;
+      padding: 6px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--ground);
+      color: var(--ink);
+      box-shadow: 0 18px 40px -12px rgb(0 0 0 / 0.28);
+      opacity: 0;
+      translate: 0 -4px;
+      transition: opacity 0.16s ease-out, translate 0.16s ease-out, overlay 0.16s allow-discrete, display 0.16s allow-discrete;
+    }
+
+    .field select:open::picker(select) {
+      opacity: 1;
+      translate: 0 0;
+    }
+
+    @starting-style {
+      .field select:open::picker(select) {
+        opacity: 0;
+        translate: 0 -4px;
+      }
+    }
+
+    .field select option {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      min-height: 44px;
+      padding: 0 0.875rem;
+      border-radius: 9px;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+    }
+
+    .field select option::checkmark {
+      order: 1;
+      margin-inline-start: auto;
+      color: var(--accent);
+    }
+
+    .field select option:hover,
+    .field select option:focus-visible {
+      outline: none;
+      background: color-mix(in srgb, var(--accent) 12%, transparent);
+    }
+
+    .field select option:checked {
+      font-weight: 700;
     }
   }
 

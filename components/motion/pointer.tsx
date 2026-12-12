@@ -2,8 +2,7 @@
 
 import { useEffect, useRef } from "react";
 
-// Gilt words get the lens too: the difference blend would turn their gold blue.
-const LENS = ".photo, .drum > div, h1 em, h2 em";
+const LENS = ".photo, .drum > div";
 const TEXT = "h1, h2";
 const LINK = "a, button, summary, select, [role=button]";
 const PRESS = "a, button, summary, .card, .photo";
@@ -52,6 +51,16 @@ export function Pointer() {
     let cy = 0;
     let frame = 0;
     let last = 0;
+    let moved = 0;
+    let turn = 0;
+    const draw = (dx: number, dy: number) => {
+      // Stretched along its path as far as it lags behind: the liquid part. The angle holds once
+      // the lag is under a pixel, so a settling drop never spins.
+      const s = Math.min(Math.hypot(dx, dy) / 150, 0.45);
+      if (Math.abs(dx) + Math.abs(dy) > 1) turn = Math.atan2(dy, dx);
+      el.style.transform = `translate(${cx}px,${cy}px) rotate(${turn}rad) scale(${1 + s},${1 - s / 2})`;
+    };
+    const hide = () => el.removeAttribute("data-on");
     const tick = (now: number) => {
       // Same feel at 60 and 120 Hz: closes 1 - 1/e of the gap every 40 ms; a long gap (a hidden tab) jumps.
       const k = last ? 1 - Math.exp(-Math.min(now - last, 100) / 40) : 0.35;
@@ -60,26 +69,32 @@ export function Pointer() {
       const dy = y - cy;
       cx += dx * k;
       cy += dy * k;
-      // Stretched along its path as far as it lags behind: the liquid part.
-      const s = Math.min(Math.hypot(dx, dy) / 150, 0.45);
-      el.style.transform = `translate(${cx}px,${cy}px) rotate(${Math.atan2(dy, dx)}rad) scale(${1 + s},${1 - s / 2})`;
+      draw(x - cx, y - cy);
       frame = Math.abs(dx) + Math.abs(dy) > 0.2 ? requestAnimationFrame(tick) : 0;
       if (!frame) last = 0;
     };
     const over = (t: Element | null) => {
-      const v = !t ? "" : t.closest(LENS) ? "photo" : t.closest(TEXT) ? "text" : t.closest(LINK) ? "link" : "";
+      // A heading is one state end to end: its gold words would turn blue in the negative, so a
+      // heading that has them takes the lens throughout instead of flipping word by word.
+      const h = t?.closest(TEXT);
+      const v = !t ? "" : t.closest(LENS) ? "photo" : h ? (h.querySelector("em") ? "photo" : "text") : t.closest(LINK) ? "link" : "";
       if (el.dataset.over !== v) el.dataset.over = v;
     };
     addEventListener(
       "pointermove",
       (e) => {
         if (e.pointerType !== "mouse") return;
-        if (!el.hasAttribute("data-on")) {
-          cx = e.clientX; // appears under the pointer instead of flying in from the corner
-          cy = e.clientY;
-        }
+        // Appears under the pointer instead of flying in from where it was last seen: on entry, and
+        // after a jump no leave event reported (back from another window, an embed, a native picker).
+        const jump = e.timeStamp - moved > 120 && Math.hypot(e.clientX - x, e.clientY - y) > 64;
+        moved = e.timeStamp;
         x = e.clientX;
         y = e.clientY;
+        if (!el.hasAttribute("data-on") || jump) {
+          cx = x;
+          cy = y;
+          draw(0, 0);
+        }
         el.setAttribute("data-on", "");
         over(e.target as Element);
         frame ||= requestAnimationFrame(tick);
@@ -88,7 +103,9 @@ export function Pointer() {
     );
     // What sits under a still pointer changes as the page scrolls.
     addEventListener("scroll", () => el.hasAttribute("data-on") && over(document.elementFromPoint(x, y)), on);
-    document.documentElement.addEventListener("pointerleave", () => el.removeAttribute("data-on"), on);
+    document.documentElement.addEventListener("pointerleave", hide, on);
+    document.addEventListener("mouseout", (e) => !e.relatedTarget && hide(), on);
+    addEventListener("blur", hide, on);
     return () => {
       ac.abort();
       cancelAnimationFrame(frame);
