@@ -57,6 +57,8 @@ const nextConfig = {
 
   skipTrailingSlashRedirect: true,
   images: {
+    // Vercel's image-resize quota is spent (every new resize answers 402), so photos go out as stored.
+    unoptimized: true,
     // Photos change only by a new file name, so the CDN keeps each resized copy for 31 days.
     minimumCacheTTL: 2678400,
     remotePatterns: [
