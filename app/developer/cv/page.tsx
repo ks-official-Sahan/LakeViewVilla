@@ -13,9 +13,9 @@ export default function CVPage() {
     <main className="safe-top min-h-screen bg-background text-foreground py-10 print:py-0">
       <div className="mx-auto max-w-5xl px-4 print:px-0">
         {/* Toolbar (hidden in print) */}
-        <div className="no-print print:hidden mb-6 flex items-center justify-between">
+        <div className="no-print print:hidden mb-6 flex flex-wrap items-center justify-between gap-4">
           <h1 className="text-2xl font-bold">Curriculum Vitae</h1>
-          <div className="flex gap-2">
+          <div className="flex flex-wrap gap-2">
             <Button variant="outline" asChild>
               <Link href="/developer">Back to Developer</Link>
             </Button>
