@@ -1,11 +1,12 @@
 import { MetadataRoute } from "next";
 import { SITE_URL } from "@/data/site";
 import { PROPERTY } from "@/data/property";
-import { GUIDES } from "@/data/guides";
+import { GUIDES, GUIDES_UPDATED } from "@/data/guides";
 import { ARTICLES } from "@/data/articles";
 
-// No lastModified: stamping every URL with the request time tells crawlers
-// nothing, and Google ignores sitemaps whose dates prove unreliable.
+// lastModified only where the content carries a real edit date (guides, articles).
+// Stamping URLs with the request time tells crawlers nothing, and Google ignores
+// sitemaps whose dates prove unreliable.
 export default function sitemap(): MetadataRoute.Sitemap {
   const images = PROPERTY.images_sample.map((src) => `${SITE_URL}/${src}`);
 
@@ -15,10 +16,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE_URL}/gallery`, priority: 0.8, images },
     { url: `${SITE_URL}/faq`, priority: 0.8 },
     { url: `${SITE_URL}/visit`, priority: 0.8 },
-    ...ARTICLES.map((a) => ({ url: `${SITE_URL}/${a.slug}`, priority: 0.8 })),
+    ...ARTICLES.map((a) => ({ url: `${SITE_URL}/${a.slug}`, lastModified: a.updated, priority: 0.8 })),
     { url: `${SITE_URL}/guides`, priority: 0.8 },
     ...GUIDES.map((g) => ({
       url: `${SITE_URL}/guides/${g.slug}`,
+      lastModified: GUIDES_UPDATED,
       priority: 0.7,
       ...(g.image && { images: [`${SITE_URL}${g.image}`] }),
     })),
