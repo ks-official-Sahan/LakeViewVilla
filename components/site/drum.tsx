@@ -32,7 +32,6 @@ export function Drum({ photos }: { photos: readonly Photo[] }) {
     let last = 0;
     let hover = false;
     let focus = false;
-    let seen = false;
     let drag: { x: number; from: number; t: number; card?: number; moved: boolean } | undefined;
     let touched = 0; // the last time a hand moved it: the clock waits a while after that
 
@@ -171,12 +170,21 @@ export function Drum({ photos }: { photos: readonly Photo[] }) {
     box.addEventListener("focusin", () => (focus = true), on);
     box.addEventListener("focusout", (e) => (focus = box.contains(e.relatedTarget as Node)), on);
 
-    const io = new IntersectionObserver(([e]) => (seen = e.isIntersecting));
-    io.observe(el);
-    const auto = setInterval(() => {
-      if (moving && seen && !hover && !focus && !drag && !document.hidden && el.dataset.paused !== "true" && performance.now() - touched > 8000)
+    // The clock runs only while at least half the drum is on screen. Scrolled away it stops (nothing ticks
+    // offscreen); back again, it waits one full beat, while the scroll motion plays back, then turns on.
+    let auto = 0;
+    const turn = () => {
+      if (!hover && !focus && !drag && !document.hidden && el.dataset.paused !== "true" && performance.now() - touched > 8000)
         go(Math.round(target) + 1);
-    }, 2500);
+    };
+    const io = new IntersectionObserver(
+      ([e]) => {
+        clearInterval(auto);
+        auto = moving && e.intersectionRatio >= 0.5 ? window.setInterval(turn, 2500) : 0;
+      },
+      { threshold: 0.5 }
+    );
+    io.observe(el);
 
     return () => {
       ac.abort();

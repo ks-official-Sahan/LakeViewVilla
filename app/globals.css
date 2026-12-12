@@ -1204,6 +1204,16 @@
     mask-composite: intersect;
   }
 
+  /* Leaving the first screen (--p, 0 to 1, from components/motion/scroll.tsx) the drum sinks back into the
+     page and fades, slower than the copy above it; scrolling back plays it in reverse. Transform and opacity
+     only, so the browser moves the layer it already has and redraws nothing. */
+  .motion .drum-fade {
+    translate: 0 calc(var(--p, 0) * 2.5rem);
+    scale: calc(1 - var(--p, 0) * 0.2);
+    opacity: calc(1 - var(--p, 0) * 1.25);
+    will-change: translate, scale, opacity;
+  }
+
   /* Previous, pause, next: one group in the hollow under the front card, where the eye already is. */
   .drum-ctls {
     position: absolute;
