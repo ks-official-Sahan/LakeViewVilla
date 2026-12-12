@@ -231,9 +231,9 @@ export function GuidePage({ slug }: { slug: string }) {
           <ul className="rows mt-10 sm:columns-2 sm:gap-(--plank)">
             {GUIDES.filter((x) => x.slug !== g.slug).sort((x, y) => x.distanceKm - y.distanceKm).map((x) => (
               <li key={x.slug} className="break-inside-avoid">
-                <Link href={`/guides/${x.slug}`} className="flex items-baseline gap-4 py-3">
+                <Link href={`/guides/${x.slug}`} className="group flex items-baseline gap-4 py-3">
                   <span className="numeral w-28 shrink-0 text-2xl whitespace-nowrap text-numeral">{x.distanceKm} km</span>{" "}
-                  <span className="link font-semibold">{x.place}</span>
+                  <span className="link link-hover font-semibold">{x.place}</span>
                 </Link>
               </li>
             ))}

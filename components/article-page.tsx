@@ -145,7 +145,7 @@ export function ArticlePage({ slug }: { slug: string }) {
                 <ul className="mt-8 space-y-2">
                   {ARTICLES.filter((x) => x.slug !== a.slug).map((x) => (
                     <li key={x.slug}>
-                      <Link className="link" href={`/${x.slug}`}>
+                      <Link className="link link-hover" href={`/${x.slug}`}>
                         {x.label}
                       </Link>
                     </li>

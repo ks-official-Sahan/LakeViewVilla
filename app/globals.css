@@ -257,6 +257,19 @@
     color: var(--accent);
   }
 
+  /* Standalone rows and card titles: the row already reads as a link, so the line only answers hover and focus. */
+  .link-hover {
+    background-size: 0 1px;
+  }
+
+  .link-hover:hover,
+  .group:hover .link-hover,
+  :focus-visible > .link-hover,
+  .link-hover:focus-visible {
+    background-size: 100% 1px;
+    color: var(--accent);
+  }
+
   /* ------------------------------ buttons ----------------------------- */
   .btn {
     display: inline-flex;

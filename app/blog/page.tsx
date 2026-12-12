@@ -70,7 +70,7 @@ export default function BlogPage() {
           {posts.map((a) => (
             <li key={a.slug} className="py-6">
               <h2 className="text-[clamp(1.25rem,2vw,1.6rem)]">
-                <Link className="link" href={`/${a.slug}`}>
+                <Link className="link link-hover" href={`/${a.slug}`}>
                   {a.label}
                 </Link>
               </h2>
