@@ -20,11 +20,13 @@ const ELSEWHERE = [
 
 // Phones get 44px rows to tap; wider screens, with a pointer, keep the tighter list.
 const ROW = "flex min-h-11 items-center md:min-h-0 md:py-1";
+// The underline sits on the link's own box, so the 44px phone tap area is a pseudo-element, not padding.
+const HIT = "relative max-md:before:absolute max-md:before:inset-x-0 max-md:before:top-1/2 max-md:before:h-11 max-md:before:-translate-y-1/2";
 
 export function Footer() {
   return (
     <footer className="border-t border-(--line)">
-      <div className="wrap planks gap-y-10 pt-14 pb-10 md:gap-y-12 md:pt-16">
+      <div className="wrap planks gap-y-10 pt-14 pb-24 md:gap-y-12 md:pt-16">
         <div className="col-span-12 lg:col-span-4">
           <p className="display text-3xl">Lake View Villa</p>
           <p className="eyebrow mt-3">Tangalle · Sri Lanka</p>
@@ -55,7 +57,7 @@ export function Footer() {
           <ul className="mt-2 md:mt-3">
             {PAGES.map(([href, label]) => (
               <li key={href} className={ROW}>
-                <Link className="link" href={href}>
+                <Link className={`link ${HIT}`} href={href}>
                   {label}
                 </Link>
               </li>
@@ -68,7 +70,7 @@ export function Footer() {
           <ul className="mt-2 md:mt-3">
             {ELSEWHERE.map(([href, label]) => (
               <li key={label} className={ROW}>
-                <a className="link" href={href} target="_blank" rel="noopener noreferrer">
+                <a className={`link ${HIT}`} href={href} target="_blank" rel="noopener noreferrer">
                   {label}
                 </a>
               </li>
@@ -79,7 +81,7 @@ export function Footer() {
         <div className="col-span-12 md:col-span-4 lg:col-span-3">
           <h2 className="soft text-sm font-semibold">Write to us</h2>
           <p className={`${ROW} mt-2 md:mt-3`}>
-            <a className="link break-all" href={`mailto:${PROPERTY.email}`}>
+            <a className={`link break-all ${HIT}`} href={`mailto:${PROPERTY.email}`}>
               {PROPERTY.email}
             </a>
           </p>
@@ -88,7 +90,7 @@ export function Footer() {
         <div className="soft col-span-12 flex flex-col gap-2 border-t border-(--line) pt-6 text-sm md:flex-row md:items-center md:justify-between">
           <p>Photographs of the villa are our own. Other photographs are credited on their pages.</p>
           <p className={ROW}>
-            <Link className="link" href="/developer">
+            <Link className={`link ${HIT}`} href="/developer">
               Site by Sahan
             </Link>
           </p>
