@@ -259,7 +259,7 @@ export const GUIDES: Guide[] = [
   {
     slug: "yala-safari-day-trip",
     place: "Yala National Park",
-    title: "Tangalle to Yala National Park: Safari Day Trip Guide",
+    title: "Tangalle to Yala: 92 km Distance and Safari Day Trip Guide",
     description:
       "Yala National Park is 92 km from Lake View Villa Tangalle, about 2 hours by road. How to plan a safari day trip, when to leave and when the park closes.",
     image: "/images/optimized/yala.webp",
@@ -357,7 +357,7 @@ export const GUIDES: Guide[] = [
   {
     slug: "blue-beach-island",
     place: "Blue Beach Island",
-    title: "Blue Beach Island, Nilwella: A Visitor's Guide",
+    title: "Blue Beach Island near Tangalle: When to Go, How to Get There",
     description:
       "Blue Beach Island is a small island joined to the shore by a sandbar at Nilwella, 11.8 km from Lake View Villa Tangalle. When to go and how to get there.",
     distanceKm: 11.8,
@@ -489,7 +489,7 @@ export const GUIDES: Guide[] = [
   {
     slug: "muruthawela-matchbox-bridge",
     place: "Muruthawela Gini Petti Palama",
-    title: "Muruthawela Matchbox Bridge (Gini Petti Palama): A Guide",
+    title: "Gini Petti Bridge (Matchbox Bridge), Muruthawela: A Guide",
     description:
       "The Matchbox Bridge is an elevated canal by Muruthawela reservoir, 28.3 km from Lake View Villa Tangalle. What it is, where to bathe and how to get there.",
     distanceKm: 28.3,
