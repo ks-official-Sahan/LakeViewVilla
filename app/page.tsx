@@ -40,6 +40,21 @@ const SPACES = [
   ["garden_img_03", "Stone path through the garden to the villa", "Garden", "Palms, a stone path, the family dog"],
 ] as const;
 
+// The first screen's arc, left to right; the two at the edges are the largest.
+const ARC = [
+  ["villa_img_02", "Lake View Villa lit at night, two floors with a long balcony behind palms"],
+  ["lake_img_01", "The lagoon at dusk, a tree leaning over still water"],
+  ["room_02_img_02", "Bedroom with a king bed, blue cushions and a mosquito net"],
+  ["garden_img_03", "Stone path through the garden to the villa"],
+  ["new_photo_2025_11_16_10_46_39_2", "Kayaks under mangrove branches on Tangalle lagoon"],
+  ["beach_img_01", "Swimmers in the sheltered bay at Goyambokka Beach"],
+  ["villa_outside_01", "Wooden chairs on the balcony, looking through palms to the lagoon"],
+  ["new_img_6329", "Second bedroom with a king bed and green cushions"],
+  ["with_guests_05_dinning", "Guests at the terrace table with grilled fish, prawns and rice"],
+  ["drone_view_villa", "The lagoon and coconut groves around the villa, seen from the air"],
+  ["villa_img_01", "The villa at night: the upper balcony and the lit terrace below"],
+] as const;
+
 const STATEMENT =
   "A family home on a quiet lagoon in Tangalle. You take the whole upper floor: two bedrooms, two bathrooms, a kitchen and a wide balcony over the water. The family live downstairs and cook when you ask.";
 
@@ -64,18 +79,8 @@ export default async function HomePage() {
         faq={FAQ_ITEMS.map((f) => ({ q: f.question, a: f.answer }))}
       />
 
-      {/* First screen: the house at night, the name, one action. */}
+      {/* First screen: the name and one action, over photographs bent into an arc. */}
       <section className="hero" data-p="exit">
-        <div className="hero-photo">
-          <Image
-            src="/villa/optimized/villa_img_02.webp"
-            alt="Lake View Villa lit at night, two floors with a long balcony behind palms"
-            fill
-            priority fetchPriority="high"
-            data-keep
-            sizes="100vw"
-          />
-        </div>
         <div className="wrap hero-copy">
           <p className="tag">Tangalle · Sri Lanka</p>
           <h1>
@@ -87,27 +92,37 @@ export default async function HomePage() {
           <p className="lede">
             Two bedrooms above a quiet lagoon, {beachMetres} m from the sea. One family hosts you.
           </p>
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
+          <div className="flex flex-wrap items-center justify-center gap-3">
             <Link href="#dates" className="btn btn-book max-md:hidden">
               Check dates
             </Link>
-            <a href={booking.url} target="_blank" rel="noopener noreferrer" className="link">
+            <a href={booking.url} target="_blank" rel="noopener noreferrer" className="btn">
               {booking.score}/{booking.scale} on {booking.platform}, {booking.reviews} reviews
             </a>
           </div>
-          <ul className="figures max-w-3xl">
-            {[
-              ["2", "King bedrooms"],
-              ["2", "Bathrooms"],
-              [`${beachMetres} m`, "To the sea"],
-              [`${PROPERTY.wifi.speed_mbps}`, "Mbps Wi-Fi"],
-            ].map(([n, t]) => (
-              <li key={t}>
-                <span className="numeral">{n}</span>
-                <small>{t}</small>
-              </li>
-            ))}
-          </ul>
+        </div>
+        <div className="arc">
+          {ARC.map(([name, alt], n) => {
+            const i = n - 5; // -5 (left edge) to 5 (right edge)
+            const a = Math.abs(i) / 5;
+            const phone = [0, 3, 5].includes(Math.abs(i)); // phones show five
+            return (
+              <div
+                key={name}
+                className={phone ? undefined : "max-md:hidden"}
+                style={{ "--a": a, "--r": Math.sign(i) || 0 } as React.CSSProperties}
+              >
+                <Image
+                  src={`/villa/optimized/${name}.webp`}
+                  alt={alt}
+                  fill
+                  sizes={a > 0.7 ? "(max-width: 48rem) 180px, 320px" : a > 0.3 ? "(max-width: 48rem) 90px, 160px" : "100px"}
+                  priority={a >= 0.8}
+                  {...(name === "villa_img_02" ? { "data-keep": true } : {})}
+                />
+              </div>
+            );
+          })}
         </div>
       </section>
 
@@ -128,6 +143,19 @@ export default async function HomePage() {
             </span>
           ))}
         </p>
+        <ul className="figures mt-12 max-w-3xl">
+            {[
+              ["2", "King bedrooms"],
+              ["2", "Bathrooms"],
+              [`${beachMetres} m`, "To the sea"],
+              [`${PROPERTY.wifi.speed_mbps}`, "Mbps Wi-Fi"],
+            ].map(([n, t]) => (
+              <li key={t}>
+                <span className="numeral">{n}</span>
+                <small>{t}</small>
+              </li>
+            ))}
+          </ul>
       </section>
 
       {/* The rooms: numbered panels, one open at a time. */}
