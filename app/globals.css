@@ -55,9 +55,9 @@
   --ink: #1f1c18; /* espresso, softer than night */
   --ink-soft: #5a554d;
   --accent: #80612a; /* gold deep enough to read as small text on ground and band (4.8:1) */
-  /* Gold on ivory: saturated, luminous gold with a bright amber sheen. Pale or greyed gold (#c5a059, #ecd197) reads as dust on light.
-     Ends about 3.4:1 on ground (large-text level); --accent stays the 4.8:1 gold for small text. */
-  --gilt: linear-gradient(100deg, #a87b12 0%, #c0920e 38%, #d4a00a 52%, #b5880f 68%, #a67c1a 100%);
+  /* Gold on ivory: deep bronze with one warm sheen, not the dark theme's pale gold (which reads as dust on light).
+     Every stop at least 4.5:1 on ground and band, so the small logo word reads too. */
+  --gilt: linear-gradient(100deg, #5e430f 0%, #7a5718 30%, #876214 48%, #6b4c14 72%, #5a3f0c 100%);
   --sea: #3f7471; /* lagoon green-blue, only ever a faint tint behind the hero */
   --dim: 1;
   --unlit: 0.62;
