@@ -1337,6 +1337,34 @@
       border-color: rgb(255 255 255 / 0.7);
       backdrop-filter: saturate(1.5) contrast(1.06) brightness(1.1);
     }
+
+    /* Over a photograph the drop shrinks to a bright ring at the head of its liquid trail. */
+    .cursor[data-over="reveal"] span {
+      scale: 0.3;
+      background: transparent;
+      border-color: rgb(255 255 255 / 0.9);
+      box-shadow: 0 0 0 1px rgb(0 0 0 / 0.12);
+    }
+
+    /*
+     * The liquid trail (components/motion/pointer.tsx): full colour and a little light, painted in the
+     * photograph's own box through five soft discs that chase the pointer, swell in and melt away.
+     * Overlapping soft edges run together like a drop of ink; no layer exists until the pointer arrives.
+     */
+    .motion .photo[data-lens]::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      backdrop-filter: saturate(1.8) contrast(1.1) brightness(1.1);
+      --s: calc(var(--k, 0) * 1rem);
+      mask-image:
+        radial-gradient(circle max(1px, calc(var(--s) * 7)) at var(--x0) var(--y0), #000 45%, transparent 100%),
+        radial-gradient(circle max(1px, calc(var(--s) * 5.6)) at var(--x1) var(--y1), #000 40%, transparent 100%),
+        radial-gradient(circle max(1px, calc(var(--s) * 4.4)) at var(--x2) var(--y2), #000 35%, transparent 100%),
+        radial-gradient(circle max(1px, calc(var(--s) * 3.3)) at var(--x3) var(--y3), #000 30%, transparent 100%),
+        radial-gradient(circle max(1px, calc(var(--s) * 2.4)) at var(--x4) var(--y4), #000 25%, transparent 100%);
+    }
   }
 
   /*

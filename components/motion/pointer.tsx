@@ -2,15 +2,18 @@
 
 import { useEffect, useRef } from "react";
 
-const LENS = ".photo, .drum > div";
+const LENS = ".drum > div";
+// Photographs take a liquid reveal instead (styles: .photo[data-lens] in globals.css). A map is no photograph.
+const REVEAL = ".photo:not(:has(iframe))";
+const TRAIL = 5;
 const TEXT = "h1, h2";
 const LINK = "a, button, summary, select, [role=button]";
 const PRESS = "a, button, summary, .card, .photo";
 
 // Two touches for the whole site, only when the visitor allows motion.
 // Whatever is pressed gives under the finger and springs back past rest.
-// A drop of liquid trails a mouse pointer (styles: .cursor in globals.css): a lens over photographs
-// that shows them in full colour, a negative over headings.
+// A drop of liquid trails a mouse pointer (styles: .cursor in globals.css): over a photograph it leaves
+// a trail of full colour that melts away behind it, a negative over headings.
 export function Pointer() {
   const ref = useRef<HTMLDivElement>(null);
 
@@ -53,6 +56,12 @@ export function Pointer() {
     let last = 0;
     let moved = 0;
     let turn = 0;
+    // The reveal: a chain of points, each chasing the one before it, inside the photograph under the pointer.
+    const trail = Array.from({ length: TRAIL }, () => ({ x: 0, y: 0 }));
+    let pic: HTMLElement | null = null; // the photograph being revealed
+    let want: HTMLElement | null = null; // the one under the pointer
+    let k = 0; // how open the reveal is, 0 to 1
+    const snap = () => trail.forEach((p) => ((p.x = cx), (p.y = cy)));
     const draw = (dx: number, dy: number) => {
       // Stretched along its path as far as it lags behind: the liquid part. The angle holds once
       // the lag is under a pixel, so a settling drop never spins.
@@ -60,24 +69,66 @@ export function Pointer() {
       if (Math.abs(dx) + Math.abs(dy) > 1) turn = Math.atan2(dy, dx);
       el.style.transform = `translate(${cx}px,${cy}px) rotate(${turn}rad) scale(${1 + s},${1 - s / 2})`;
     };
-    const hide = () => el.removeAttribute("data-on");
+    const hide = () => {
+      el.removeAttribute("data-on");
+      want = null; // the reveal melts away
+      frame ||= requestAnimationFrame(tick);
+    };
     const tick = (now: number) => {
       // Same feel at 60 and 120 Hz: closes 1 - 1/e of the gap every 40 ms; a long gap (a hidden tab) jumps.
-      const k = last ? 1 - Math.exp(-Math.min(now - last, 100) / 40) : 0.35;
+      const dt = last ? Math.min(now - last, 100) : 16;
+      const f = last ? 1 - Math.exp(-dt / 40) : 0.35;
+      const g = 1 - Math.exp(-dt / 110); // the reveal opens and melts a little slower than the drop moves
       last = now;
       const dx = x - cx;
       const dy = y - cy;
-      cx += dx * k;
-      cy += dy * k;
+      cx += dx * f;
+      cy += dy * f;
       draw(x - cx, y - cy);
-      frame = Math.abs(dx) + Math.abs(dy) > 0.2 ? requestAnimationFrame(tick) : 0;
+      let busy = Math.abs(dx) + Math.abs(dy) > 0.2;
+      if (pic || want) {
+        // Moving to another photograph: the old reveal closes first, then the new one opens from the pointer.
+        if (pic !== want && k < 0.02) {
+          pic?.removeAttribute("data-lens");
+          pic = want;
+          k = 0;
+          snap();
+        }
+        const goal = pic && pic === want ? 1 : 0;
+        k += (goal - k) * g;
+        let prev = { x: cx, y: cy };
+        for (const p of trail) {
+          busy ||= Math.abs(prev.x - p.x) + Math.abs(prev.y - p.y) > 0.2;
+          p.x += (prev.x - p.x) * f;
+          p.y += (prev.y - p.y) * f;
+          prev = p;
+        }
+        busy ||= Math.abs(goal - k) > 0.005;
+        if (pic && !goal && !busy) {
+          pic.removeAttribute("data-lens");
+          pic = null;
+          k = 0;
+        } else if (pic) {
+          // Read the box first, then write: one layout a frame.
+          const r = pic.getBoundingClientRect();
+          const s = pic.style;
+          s.setProperty("--k", k.toFixed(3));
+          trail.forEach((p, i) => {
+            s.setProperty(`--x${i}`, `${(p.x - r.left).toFixed(1)}px`);
+            s.setProperty(`--y${i}`, `${(p.y - r.top).toFixed(1)}px`);
+          });
+          if (!pic.hasAttribute("data-lens")) pic.setAttribute("data-lens", "");
+        }
+      }
+      frame = busy ? requestAnimationFrame(tick) : 0;
       if (!frame) last = 0;
     };
     const over = (t: Element | null) => {
       // A heading is one state end to end: its gold words would turn blue in the negative, so a
       // heading that has them takes the lens throughout instead of flipping word by word.
       const h = t?.closest(TEXT);
-      const v = !t ? "" : t.closest(LENS) ? "photo" : h ? (h.querySelector("em") ? "photo" : "text") : t.closest(LINK) ? "link" : "";
+      want = t?.closest<HTMLElement>(REVEAL) ?? null;
+      const v = !t ? "" : want ? "reveal" : t.closest(LENS) ? "photo" : h ? (h.querySelector("em") ? "photo" : "text") : t.closest(LINK) ? "link" : "";
       if (el.dataset.over !== v) el.dataset.over = v;
     };
     addEventListener(
@@ -93,6 +144,7 @@ export function Pointer() {
         if (!el.hasAttribute("data-on") || jump) {
           cx = x;
           cy = y;
+          snap();
           draw(0, 0);
         }
         el.setAttribute("data-on", "");
@@ -102,13 +154,23 @@ export function Pointer() {
       on
     );
     // What sits under a still pointer changes as the page scrolls.
-    addEventListener("scroll", () => el.hasAttribute("data-on") && over(document.elementFromPoint(x, y)), on);
+    // The reveal is drawn in the photograph's own box, so a scroll redraws it too.
+    addEventListener(
+      "scroll",
+      () => {
+        if (!el.hasAttribute("data-on")) return;
+        over(document.elementFromPoint(x, y));
+        frame ||= requestAnimationFrame(tick);
+      },
+      on
+    );
     document.documentElement.addEventListener("pointerleave", hide, on);
     document.addEventListener("mouseout", (e) => !e.relatedTarget && hide(), on);
     addEventListener("blur", hide, on);
     return () => {
       ac.abort();
       cancelAnimationFrame(frame);
+      pic?.removeAttribute("data-lens");
     };
   }, []);
 
