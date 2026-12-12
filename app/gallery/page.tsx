@@ -68,7 +68,7 @@ export default function Page() {
       />
       <section className="wrap pt-10 pb-[clamp(4rem,9vw,8rem)]">
         <div className="planks">
-          <h1 className="settle col-span-12 text-[clamp(1.75rem,4.6vw,4.25rem)] lg:col-span-8">The villa in photographs</h1>
+          <h1 className="settle col-span-12 text-[clamp(1.75rem,4.6vw,4.25rem)] lg:col-span-8">The villa and Tangalle lagoon in photographs</h1>
           <p className="lede soft col-span-12 self-end lg:col-span-4">
             <span className="numeral text-numeral">{images.length}</span> photographs, all taken
             here by us and our guests: the two bedrooms and their bathrooms, the kitchen, the

@@ -32,7 +32,7 @@ export default function Page() {
       />
 
       <section className="wrap planks pt-10 pb-12">
-        <h1 className="settle col-span-12 lg:col-span-8">Find the villa</h1>
+        <h1 className="settle col-span-12 lg:col-span-8">Find the villa in Tangalle</h1>
         <address className="lede col-span-12 self-end not-italic lg:col-span-4">
           Julgahawalagoda, Kadurupokuna South
           <br />

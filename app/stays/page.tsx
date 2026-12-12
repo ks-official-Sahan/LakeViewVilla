@@ -82,10 +82,10 @@ export default async function Page() {
       />
 
       <section className="wrap planks pt-10 pb-12">
-        <h1 className="settle col-span-12 lg:col-span-8">Stay on the upper floor</h1>
+        <h1 className="settle col-span-12 lg:col-span-8">Two bedrooms on Tangalle lagoon</h1>
         <p className="lede soft col-span-12 self-end lg:col-span-4">
-          Two bedrooms, two bathrooms, a kitchen and a balcony over Tangalle lagoon. One booking
-          takes all of it.
+          The whole upper floor: two bedrooms, two bathrooms, a kitchen and a balcony over the
+          water, for up to four. One booking takes all of it.
         </p>
       </section>
 

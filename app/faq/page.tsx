@@ -36,7 +36,7 @@ export default function Page() {
       />
       <section className="wrap planks pt-10 pb-[clamp(4rem,9vw,8rem)]">
         <div className="col-span-12 lg:col-span-5">
-          <h1 className="settle text-[clamp(1.75rem,4vw,3.5rem)]">Questions guests ask</h1>
+          <h1 className="settle text-[clamp(1.75rem,4vw,3.5rem)]">Tangalle questions guests ask</h1>
           <p className="lede soft mt-8">Not here? The family answers on WhatsApp.</p>
           <a href={ASK} target="_blank" rel="noopener noreferrer" className="btn btn-book mt-6">
             Ask a question on WhatsApp
