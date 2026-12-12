@@ -16,7 +16,7 @@ import { ListingRatings, GuestReviews } from "@/components/sections/listing-rati
 
 import { GUIDES } from "@/data/guides";
 
-// The questions shown on this page; FAQPage markup may only carry what the page shows.
+// No FAQPage markup here: /faq marks up the same questions, and Google wants one instance per site.
 const HOME_FAQ = FAQ_ITEMS.slice(0, 6);
 
 // The title and description are the site's own (app/layout.tsx).
@@ -81,7 +81,6 @@ export default async function HomePage() {
     <>
       <SeoJsonLd
         breadcrumb={[{ name: "Home", url: SITE_URL }]}
-        faq={HOME_FAQ.map((f) => ({ q: f.question, a: f.answer }))}
       />
 
       {/* First screen: the name and one action, over a turning drum of photographs. */}
