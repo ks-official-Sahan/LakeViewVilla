@@ -8,35 +8,7 @@ import {
   IconBrandLinkedin,
   IconBrandWhatsapp,
 } from "@tabler/icons-react";
-
-type Repo = {
-  id: number;
-  name: string;
-  html_url: string;
-  description?: string | null;
-  updated_at: string;
-  stargazers_count: number;
-  language?: string | null;
-};
-
-type GH = {
-  user?: {
-    login: string;
-    name?: string;
-    html_url: string;
-    bio?: string;
-    followers: number;
-    public_repos: number;
-  };
-  repos?: Repo[];
-  pinned?: Repo[];
-  events?: {
-    id: string;
-    type: string;
-    repo: { name: string; url: string };
-    created_at: string;
-  }[];
-};
+import type { GitHubData as GH } from "@/lib/github";
 
 type Status = {
   results: { label: string; url: string; ok: boolean; latency: number }[];
@@ -69,8 +41,9 @@ const EVENT_LABEL: Record<string, string> = {
   ReleaseEvent: "Released",
 };
 
-export default function DeveloperClient() {
-  const { data: gh, error } = useSWR<GH>("/api/dev/github", fetcher, {
+export default function DeveloperClient({ initial }: { initial?: GH }) {
+  const { data: gh, error: fetchError } = useSWR<GH>("/api/dev/github", fetcher, {
+    fallbackData: initial,
     refreshInterval: 60_000,
     keepPreviousData: true,
     revalidateOnFocus: false,
@@ -84,6 +57,7 @@ export default function DeveloperClient() {
     dedupingInterval: 15_000,
   });
 
+  const error = fetchError || (gh?.error && !gh?.repos);
   const user = gh?.user;
   const work = (gh?.pinned?.length ? gh.pinned : gh?.repos ?? []).slice(0, 6);
   const events = (gh?.events ?? []).slice(0, 8);

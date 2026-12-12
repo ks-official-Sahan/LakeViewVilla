@@ -29,10 +29,15 @@ export const SITE_CONFIG = {
     LISTINGS.booking.url,
     LISTINGS.airbnb.url,
     LISTINGS.instagram.url,
+    "https://www.facebook.com/lakeviewvillatangalle",
     "https://www.facebook.com/p/Lake-view-Homestay-Tangalle-100064155182720/",
     "https://www.tripadvisor.com/Hotel_Review-g304142-d24052834-Reviews-Lake_View_Villa_tangalle-Tangalle_Southern_Province.html",
     "https://www.agoda.com/lake-view-h30642043/hotel/tangalle-lk.html",
     "https://www.expedia.com/Tangalle-Hotels-Lake-View-Homestay.h102927826.Hotel-Information",
+    "https://www.hotels.com/ho3294690432/lake-view-homestay-tangalle-sri-lanka/",
+    "https://www.trip.com/hotels/tangalle-hotel-detail-10066267/lake-view/",
+    "https://www.airpaz.com/en/hotel/lake-view-tangalle123.3170402",
+    "https://en.planetofhotels.com/sri-lanka/tangalle/lake-view-4065797",
   ],
 } as const;
 

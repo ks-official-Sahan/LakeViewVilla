@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import SeoJsonLd from "@/components/SeoJsonLd";
 import { serializeJsonLd } from "@/lib/utils";
 import DevClient from "./client";
+import { getGitHub } from "@/lib/github";
 
 const TITLE = "Sahan Sachintha – Full-Stack Engineer";
 const DESCRIPTION =
@@ -28,7 +29,8 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 };
 
-export default function DeveloperPage() {
+export default async function DeveloperPage() {
+  const gh = await getGitHub();
   const base = SITE_URL;
   const person = {
     "@context": "https://schema.org",
@@ -36,7 +38,10 @@ export default function DeveloperPage() {
     "@id": `${base}/developer#person`,
     name: "Sahan Sachintha",
     jobTitle: "Full-Stack Engineer",
+    description: DESCRIPTION,
     url: `${base}/developer`,
+    image: "https://github.com/ks-official-sahan.png",
+    knowsAbout: ["Next.js", "React", "TypeScript", "Node.js", "Web performance", "Technical SEO"],
     sameAs: [
       "https://github.com/ks-official-sahan",
       "https://www.linkedin.com/in/sahan-sachintha",
@@ -67,7 +72,7 @@ export default function DeveloperPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd([person, profile]) }}
       />
-      <DevClient />
+      <DevClient initial={gh} />
     </>
   );
 }
