@@ -142,11 +142,14 @@ export default function RootLayout({
             />
           </noscript>
         ) : null}
-        <Navigation />
-        <main id="content">
-          {children}
-        </main>
-        <Footer />
+        {/* One sheet, so the side menu can shrink and move the whole page at once (globals.css, .page). */}
+        <div className="page">
+          <Navigation />
+          <main id="content">
+            {children}
+          </main>
+          <Footer />
+        </div>
         <Scroll />
         <Pointer />
         <Analytics />

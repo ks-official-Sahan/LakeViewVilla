@@ -1,7 +1,9 @@
 "use client";
 
 import Link from "next/link";
+import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
+import { X } from "lucide-react";
 import { Fab } from "./fab";
 
 const NAV = [
@@ -14,16 +16,32 @@ const NAV = [
 
 export function Navigation() {
   const path = usePathname();
-  const links = NAV.map((n) => (
-    <Link
-      key={n.href}
-      href={n.href}
-      aria-current={path.startsWith(n.href) ? "page" : undefined}
-      className="rounded-full px-4 py-2.5 text-[0.9375rem] font-medium transition-colors hover:bg-(--card) aria-[current]:text-(--accent)"
-    >
-      {n.label}
-    </Link>
-  ));
+  const menu = useRef<HTMLDialogElement>(null);
+  const close = () => menu.current?.close();
+  // A new page closes the menu, whichever way it was reached.
+  useEffect(() => {
+    menu.current?.close();
+  }, [path]);
+  // Widened to the full nav bar while open: the menu has no place there.
+  useEffect(() => {
+    const wide = matchMedia("(min-width: 64rem)");
+    const f = () => wide.matches && menu.current?.close();
+    wide.addEventListener("change", f);
+    return () => wide.removeEventListener("change", f);
+  }, []);
+
+  const links = (className: string, onClick?: () => void) =>
+    NAV.map((n) => (
+      <Link
+        key={n.href}
+        href={n.href}
+        aria-current={path.startsWith(n.href) ? "page" : undefined}
+        className={className}
+        onClick={onClick}
+      >
+        {n.label}
+      </Link>
+    ));
 
   return (
     <>
@@ -43,7 +61,7 @@ export function Navigation() {
             aria-label="Primary"
             className="hidden items-center rounded-full border border-(--line) p-1 lg:flex"
           >
-            {links}
+            {links("rounded-full px-4 py-2.5 text-[0.9375rem] font-medium transition-colors hover:bg-(--card) aria-[current]:text-(--accent)")}
           </nav>
           <div className="flex items-center gap-2 sm:gap-3">
             <button
@@ -73,20 +91,49 @@ export function Navigation() {
             <Link href="/#dates" className="btn btn-book hidden md:inline-flex">
               Check dates
             </Link>
-            <details className="relative lg:hidden">
-              <summary className="btn max-sm:px-4" aria-label="Menu">
-                Menu
-              </summary>
-              <nav
-                aria-label="Primary"
-                className="card absolute right-0 mt-2 flex w-56 flex-col gap-1 bg-(--band) p-3"
-              >
-                {links}
-              </nav>
-            </details>
+            <button
+              type="button"
+              className="btn w-12 px-0 lg:hidden"
+              aria-label="Open the menu"
+              aria-haspopup="dialog"
+              aria-controls="menu"
+              onClick={() => {
+                // The page steps aside about the middle of the screen, wherever it is scrolled to.
+                document.querySelector<HTMLElement>(".page")?.style.setProperty("--sy", `${scrollY}px`);
+                menu.current?.showModal();
+              }}
+            >
+              <svg viewBox="0 0 24 24" className="size-5" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+                <path d="M4 8.5h16M4 15.5h16" />
+              </svg>
+            </button>
           </div>
         </div>
       </header>
+      {/*
+        The side menu on narrower screens: a modal dialog, so Esc, the focus trap and focus return come
+        from the browser. The page shrinks and steps aside to show it (globals.css, .menu).
+      */}
+      <dialog
+        ref={menu}
+        id="menu"
+        className="menu"
+        aria-label="Menu"
+        // A tap on the dimmed page beside the panel closes it.
+        onClick={(e) => e.target === e.currentTarget && close()}
+      >
+        <div className="menu-in">
+          <form method="dialog" className="flex justify-end">
+            <button type="submit" className="btn w-12 px-0" aria-label="Close the menu">
+              <X size={20} aria-hidden />
+            </button>
+          </form>
+          <nav>{links("", close)}</nav>
+          <Link href="/#dates" className="btn btn-book w-full" onClick={close}>
+            Check dates
+          </Link>
+        </div>
+      </dialog>
       {/* The booking and contact actions stay under the thumb. */}
       <Fab />
     </>

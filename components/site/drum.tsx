@@ -226,26 +226,28 @@ export function Drum({ photos }: { photos: readonly Photo[] }) {
       </div>
       </div>
       <p ref={say} className="sr-only" aria-live="polite" />
-      <button type="button" className="btn drum-ctl size-12 px-0" data-at="prev" onClick={() => step.current(-1)} aria-label="Previous photograph">
-        <ChevronLeft size={20} aria-hidden />
-      </button>
-      <button type="button" className="btn drum-ctl size-12 px-0" data-at="next" onClick={() => step.current(1)} aria-label="Next photograph">
-        <ChevronRight size={20} aria-hidden />
-      </button>
-      {/* Only a moving drum needs stopping. */}
-      <button
-        type="button"
-        className="btn drum-ctl hidden size-12 px-0 [.motion_&]:inline-flex"
-        data-at="pause"
-        onClick={() => setPaused((p) => !p)}
-        aria-label={paused ? "Play the photographs" : "Pause the photographs"}
-      >
-        {/* The two icons trade places: one shrinks away as the other grows in. */}
-        <span className="grid *:col-start-1 *:row-start-1 *:transition-[scale,opacity] *:duration-200" aria-hidden>
-          <Pause size={18} className={paused ? "scale-50 opacity-0" : undefined} />
-          <Play size={18} className={paused ? undefined : "scale-50 opacity-0"} />
-        </span>
-      </button>
+      {/* Previous, pause, next: one group, the pause in the middle. */}
+      <div className="drum-ctls">
+        <button type="button" className="btn drum-ctl size-12 px-0" onClick={() => step.current(-1)} aria-label="Previous photograph">
+          <ChevronLeft size={20} aria-hidden />
+        </button>
+        {/* Only a moving drum needs stopping. */}
+        <button
+          type="button"
+          className="btn drum-ctl hidden size-12 px-0 [.motion_&]:inline-flex"
+          onClick={() => setPaused((p) => !p)}
+          aria-label={paused ? "Play the photographs" : "Pause the photographs"}
+        >
+          {/* The two icons trade places: one shrinks away as the other grows in. */}
+          <span className="grid *:col-start-1 *:row-start-1 *:transition-[scale,opacity] *:duration-200" aria-hidden>
+            <Pause size={18} className={paused ? "scale-50 opacity-0" : undefined} />
+            <Play size={18} className={paused ? undefined : "scale-50 opacity-0"} />
+          </span>
+        </button>
+        <button type="button" className="btn drum-ctl size-12 px-0" onClick={() => step.current(1)} aria-label="Next photograph">
+          <ChevronRight size={20} aria-hidden />
+        </button>
+      </div>
     </div>
   );
 }

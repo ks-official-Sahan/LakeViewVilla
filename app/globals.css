@@ -888,30 +888,209 @@
   }
 
   /*
-   * Photographs on the inside of a drum that turns round the viewer: the front one small,
-   * the ones beside larger and turned inward, the rest behind the viewer and hidden.
+   * The side menu (components/layout/navigation.tsx): a modal dialog at the right edge. It pushes rather
+   * than covers: the page shrinks, steps left and dims, and the menu sits beside it on the band colour.
+   * The push is driven from :has(), so nothing about it is rendered on the server.
+   */
+  :root {
+    --menu-w: min(19rem, 80vw);
+  }
+
+  .menu {
+    position: fixed;
+    inset: 0 0 0 auto;
+    width: var(--menu-w);
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: var(--band);
+    color: var(--ink);
+  }
+
+  .menu::backdrop {
+    background: rgb(18 17 16 / 0.28);
+  }
+
+  [data-theme="dark"] .menu::backdrop {
+    background: rgb(0 0 0 / 0.5);
+  }
+
+  .menu-in {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow-y: auto;
+    /* The close button lands where the menu button was. */
+    padding: max(calc((var(--head) - 3rem) / 2), env(safe-area-inset-top)) 1.25rem
+      calc(1.25rem + env(safe-area-inset-bottom));
+  }
+
+  .menu nav {
+    display: flex;
+    flex-direction: column;
+    margin-block: 1.5rem;
+  }
+
+  /* Large rows split by hairlines: easy to hit with a thumb, read as one list. */
+  .menu nav a {
+    display: flex;
+    align-items: center;
+    min-height: 3.75rem;
+    border-bottom: 1px solid var(--line);
+    font-family: var(--font-display);
+    font-size: 1.625rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    transition: color 0.2s ease-out, translate 0.2s ease-out;
+  }
+
+  .menu nav a:hover,
+  .menu nav a:focus-visible {
+    translate: 0.25rem 0;
+  }
+
+  .menu nav a[aria-current] {
+    color: var(--accent);
+  }
+
+  /* The one action that matters, last and nearest the thumb. */
+  .menu .btn-book {
+    margin-top: auto;
+  }
+
+  html:has(.menu[open]) {
+    overflow: hidden;
+  }
+
+  body:has(.menu[open]) {
+    background: var(--band);
+  }
+
+  body:has(.menu[open]) .page {
+    transform-origin: 100% calc(var(--sy, 0px) + 50svh);
+    scale: 0.86;
+    translate: calc(var(--menu-w) * -1) 0;
+    overflow: clip;
+    border-radius: 1.5rem;
+    background: var(--ground);
+    box-shadow: 0 24px 60px -12px rgb(0 0 0 / 0.35);
+  }
+
+  /* While the page is moved, the floating button would anchor to it: it waits for the menu to close. */
+  body:has(.menu[open]) .fab {
+    visibility: hidden;
+  }
+
+  .motion .page {
+    transition:
+      scale 0.5s var(--ease-out-expo),
+      translate 0.5s var(--ease-out-expo),
+      border-radius 0.5s var(--ease-out-expo);
+  }
+
+  .motion .menu {
+    transition:
+      translate 0.5s var(--ease-out-expo),
+      opacity 0.3s ease-out,
+      overlay 0.5s allow-discrete,
+      display 0.5s allow-discrete;
+  }
+
+  .motion .menu:not([open]) {
+    translate: 30% 0;
+    opacity: 0;
+  }
+
+  .motion .menu::backdrop {
+    transition:
+      background-color 0.4s ease-out,
+      overlay 0.5s allow-discrete,
+      display 0.5s allow-discrete;
+  }
+
+  .motion .menu:not([open])::backdrop {
+    background-color: transparent;
+  }
+
+  @starting-style {
+    .motion .menu[open] {
+      translate: 30% 0;
+      opacity: 0;
+    }
+
+    .motion .menu[open]::backdrop {
+      background-color: transparent;
+    }
+  }
+
+  /*
+   * Photographs round the inside of a drum, seen down its length like a tunnel: the front one small
+   * and far, the ones beside it nearer, taller and turned inward, the rest behind the viewer and hidden.
    * --d is a card's place from the front (components/site/drum.tsx); --step the angle between two.
+   * The settings live here on the wrapper so the overlap with the copy and the buttons scale with them.
    */
   .drum-ui {
+    /* Shrinks faster than the window height, so the hero still fits a short screen. */
+    --u: min(1.15vw, calc(2.95svh - 10px));
+    --R: 60; /* radius */
+    --P: 35; /* the viewer's distance from the screen: a zoom, it scales every card evenly */
+    /* The eye's distance behind the drum's axis. Every card's depth is D + R*cos(angle), so the front
+       one sits furthest off and the sides come close. Keep D + R*cos(lim*step) above 0, or the outer
+       cards pass behind the eye. */
+    --D: 10; /* 17 left at lim 7.6 over 33 cards */
+    --w: 10.5;
+    --h: 13;
+    --b: 0.2; /* each place out from the front adds this much height, so the strip opens like a lens */
+    --step: 10.9091deg; /* 360deg over 33 cards; the script sets the real one */
+    --lim: 7.6; /* beyond this a card has faded out; the script hides it. Past the window edge on a 1920px screen. */
+    /* Light: the photographs stay near full strength out to the edges. Dark dims them (see below).
+       Not --dim: that is the site-wide photo grade on every img. */
+    --ebb: 0.04;
+    --floor: 0.8;
+    --fade: 4%;
     position: relative;
     width: 100%;
+    /* The copy sits in the hollow above the small front cards. */
+    margin-top: calc(var(--u) * -7);
+    /* Only the cards and buttons take the pointer, so the band that overlaps the copy never blocks it. */
+    pointer-events: none;
+  }
+
+  [data-theme="dark"] .drum-ui {
+    --ebb: 0.12;
+    --floor: 0.45;
+    --fade: 9%;
   }
 
   /* The drum dissolves into the page at its sides, and softly at top and bottom, so no hard edge cuts a photograph. */
   .drum-fade {
     mask-image:
-      linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent),
-      linear-gradient(transparent, #000 7%, #000 93%, transparent);
+      linear-gradient(90deg, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent),
+      linear-gradient(transparent, #000 5%, #000 95%, transparent);
     mask-composite: intersect;
   }
 
-  /*
-   * Prev, next and pause: frosted glass over the photographs, always readable (the ink on a blurred,
-   * mostly opaque ground). A mouse sees them quieter until it nears the drum; touch always sees them full.
-   */
-  .drum-ctl {
+  /* Previous, pause, next: one group in the hollow under the front card, where the eye already is. */
+  .drum-ctls {
     position: absolute;
     z-index: 1;
+    top: calc(50% + var(--u) * 5);
+    left: 50%;
+    translate: -50% 0;
+    display: flex;
+    gap: 0.375rem;
+  }
+
+  /*
+   * Frosted glass, always readable (the ink on a blurred, mostly opaque ground).
+   * A mouse sees them quieter until it nears the drum; touch always sees them full.
+   */
+  .drum-ctl {
+    pointer-events: auto;
     color: var(--ink);
     background: color-mix(in srgb, var(--ground) 70%, transparent);
     border-color: color-mix(in srgb, var(--ink) 22%, transparent);
@@ -933,25 +1112,6 @@
     color: var(--ground);
   }
 
-  .drum-ctl[data-at="prev"],
-  .drum-ctl[data-at="next"] {
-    top: 50%;
-    margin-top: -1.5rem;
-  }
-
-  .drum-ctl[data-at="prev"] {
-    left: max(1rem, 50% - 36rem);
-  }
-
-  .drum-ctl[data-at="next"] {
-    right: max(1rem, 50% - 36rem);
-  }
-
-  .drum-ctl[data-at="pause"] {
-    bottom: 0.75rem;
-    right: max(1rem, 50% - 36rem);
-  }
-
   @media (hover: hover) and (pointer: fine) {
     .drum-ctl {
       opacity: 0.55;
@@ -964,47 +1124,37 @@
   }
 
   .drum {
-    /* Shrinks faster than the window height, so the hero still fits a short screen. */
-    --u: min(1.15vw, calc(2.95svh - 10px));
-    --R: 72; /* radius */
-    --P: 26; /* the viewer's distance from the screen; lower shrinks every card evenly */
-    /* The viewer's distance from the drum's axis. Negative puts the eye in front of it,
-       so the middle card sits further off than the sides and the curve deepens.
-       Keep D + R*cos(lim*step) above 0, or the outer cards pass behind the eye. */
-    --D: -24; /* limit about -41 at lim 5 over 33 cards */
-    --w: 12.5;
-    --h: 16.7;
-    --step: 10.9091deg; /* 360deg over 33 cards; the script sets the real one */
-    --lim: 5; /* beyond this a card has faded out; the script hides it */
     position: relative;
-    height: calc(var(--u) * 22);
+    height: calc(var(--u) * 28);
     perspective: calc(var(--u) * var(--P));
     transform-style: preserve-3d;
     touch-action: pan-y;
     user-select: none;
-    cursor: grab;
-  }
-
-  .drum:active {
-    cursor: grabbing;
   }
 
   .drum > div {
     --at: var(--d);
     --ad: max(var(--at), calc(var(--at) * -1));
+    --hh: calc(var(--u) * var(--h) * (1 + var(--ad) * var(--b)));
     position: absolute;
     left: 50%;
     top: 50%;
     width: calc(var(--u) * var(--w));
-    height: calc(var(--u) * var(--h));
-    margin: calc(var(--u) * var(--h) / -2) 0 0 calc(var(--u) * var(--w) / -2);
+    height: var(--hh);
+    margin: calc(var(--hh) / -2) 0 0 calc(var(--u) * var(--w) / -2);
     overflow: hidden;
-    border-radius: max(14px, calc(var(--u) * 1.4));
+    border-radius: max(12px, calc(var(--u) * 1.2));
     backface-visibility: hidden;
+    pointer-events: auto;
+    cursor: grab;
     transform: translateZ(calc(var(--u) * (var(--P) - var(--D)))) rotateY(calc(var(--at) * var(--step) * -1))
       translateZ(calc(var(--u) * var(--R) * -1));
     /* The front photograph leads; the others step back (and vanish before they reach the viewer). */
-    opacity: min(clamp(0.45, 1.12 - var(--ad) * 0.12, 1), clamp(0, (var(--lim) - var(--ad)) * 3, 1));
+    opacity: min(clamp(var(--floor), 1.12 - var(--ad) * var(--ebb), 1), clamp(0, (var(--lim) - var(--ad)) * 3, 1));
+  }
+
+  .drum > div:active {
+    cursor: grabbing;
   }
 
   .drum img {
@@ -1019,26 +1169,36 @@
 
   /* A tall tablet has height to spare: the drum may be wider than the window. */
   @media (min-width: 48rem) and (max-aspect-ratio: 9/10) {
-    .drum {
-      --u: min(1.9vw, calc(2.95svh - 10px));
+    .drum-ui {
+      --u: min(2.5vw, calc(2.95svh - 10px));
     }
   }
 
+  /* Phones: fewer, larger cards, and the buttons sit under the drum rather than among the cards. */
   @media (max-width: 47.99rem) {
-    .drum {
+    .drum-ui {
       --u: min(2.15vw, 1.12svh);
-      --R: 44;
-      --P: 26;
-      --D: -16; /* limit about -28.9 at lim 3 over 22 cards */
-      --w: 12;
-      --h: 16;
+      --R: 40;
+      --P: 28;
+      --D: 6; /* 13 left at lim 4.9 over 22 cards */
       --step: 16.3636deg; /* 22 cards */
-      --lim: 3;
-      height: calc(var(--u) * 33);
+      --lim: 4.9;
+      margin-top: 0;
+    }
+
+    .drum {
+      height: calc(var(--u) * 19);
     }
 
     .drum > div {
       --at: var(--dn);
+    }
+
+    .drum-ctls {
+      position: static;
+      translate: none;
+      justify-content: center;
+      margin-top: 0.5rem;
     }
   }
 
