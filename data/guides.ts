@@ -3,7 +3,7 @@
 // A new guide also needs a three-line app/guides/<slug>/page.tsx.
 // When the guides were first published and last checked. Bump GUIDES_UPDATED when a guide changes.
 export const GUIDES_PUBLISHED = "2026-12-02";
-export const GUIDES_UPDATED = "2026-12-11";
+export const GUIDES_UPDATED = "2026-12-12";
 
 export type Guide = {
   slug: string;
@@ -82,11 +82,11 @@ export const GUIDES: Guide[] = [
       "Rekawa Beach is one of Sri Lanka's most important sea turtle nesting beaches. It is 13.6 km east of Lake View Villa Tangalle, about 25 minutes by road, and visits happen after dark.",
     sections: [
       {
-        heading: "What you will see",
+        heading: "What you will see at Rekawa",
         body: "Female turtles come ashore at night to dig a nest and lay their eggs. Green turtles are the most common visitors at Rekawa; five species nest in Sri Lanka in all. A community-run turtle watch guides small groups along the beach, and spotters radio in when a turtle has started laying, which is the only stage at which people may come close. Turtles are wild animals, so a sighting is likely in season but never guaranteed.",
       },
       {
-        heading: "Best time to go",
+        heading: "Best time to go to Rekawa",
         body: "Turtles nest at Rekawa all year. Numbers are usually highest from about April to July. Visits start in the evening, typically from around 8 pm, and you may wait an hour or more on the beach before a turtle arrives. Nights around the full moon are brighter, which makes the walk easier.",
       },
       {
@@ -132,11 +132,11 @@ export const GUIDES: Guide[] = [
         body: "Waves push sea water into a narrow crack in the cliff. The pressure forces it up through a natural chimney in the rock, and it bursts out as a tall jet of spray. The name comes from the deep \"hoo\" sound the rock makes just before each spout. In rough seas the jet can reach around 25 metres.",
       },
       {
-        heading: "Best time to go",
+        heading: "Best time to visit Hummanaya Blowhole",
         body: "The blowhole depends on the swell. It is most powerful during the south-west monsoon, from about May to September, when the sea is rough. In the calm months from December to March the spouts are smaller and less frequent, and on a flat day you may see very little. Whatever the season, give it time: the big spouts come in sets every few minutes.",
       },
       {
-        heading: "The walk up",
+        heading: "The walk up to Hummanaya Blowhole",
         body: "From the car park a path lined with stalls selling fried fish, fruit and drinks leads to a flight of steps up the headland. The walk takes about 10 minutes. There is a ticket booth at the bottom and a fenced viewing platform at the top. The rocks are wet and slippery, so stay inside the fence.",
       },
       {
@@ -174,15 +174,15 @@ export const GUIDES: Guide[] = [
       "Mulkirigala Raja Maha Viharaya is an ancient Buddhist temple built into a rock about 205 metres high. It is 18.2 km inland from Lake View Villa Tangalle, about 31 minutes by road.",
     sections: [
       {
-        heading: "What you will see",
+        heading: "What you will see at Mulkirigala",
         body: "The temple is spread over several terraces cut into the rock. Each terrace has cave shrines with reclining Buddha statues and walls covered in painted murals. Tradition dates the site back more than 2,000 years. At the top there is a small white dagoba and a wide view over the forest and coconut groves towards the coast.",
       },
       {
-        heading: "The climb",
+        heading: "Climbing Mulkirigala Rock Temple",
         body: "There are a little over 500 stone steps from the entrance to the summit. Some are steep and uneven. Most visitors take 20 to 30 minutes to climb, stopping at each terrace on the way, and about an hour and a half for the whole visit.",
       },
       {
-        heading: "What to wear",
+        heading: "What to wear at Mulkirigala",
         body: "Mulkirigala is a working temple. Cover your shoulders and knees, and take off shoes and hats before entering the shrines. The rock gets hot underfoot by late morning, so bring socks. Do not pose for photos with your back to a Buddha statue.",
       },
       {
@@ -224,11 +224,11 @@ export const GUIDES: Guide[] = [
         body: "The bay is enclosed by jungle-covered headlands, which keeps the water calmer than on the open coast. Cafés, juice bars and surf shops line the sand, and there are yoga classes most days. It is livelier than the beaches around Tangalle, so it makes a good contrast to a quiet stay on the lagoon.",
       },
       {
-        heading: "Surfing",
+        heading: "Surfing at Hiriketiya",
         body: "Hiriketiya has two waves in one bay. A gentle beach break in the middle suits beginners, and a longer point break on the left side suits more experienced surfers. Boards can be rented on the beach and several surf schools offer lessons. The main south-coast surf season runs from about November to April.",
       },
       {
-        heading: "Swimming",
+        heading: "Swimming at Hiriketiya",
         body: "The middle of the bay is usually fine for swimming when the swell is small. Stay clear of the surfers and the rocks at either end, and watch for the current that runs out along the left side.",
       },
       {
@@ -270,15 +270,15 @@ export const GUIDES: Guide[] = [
       "Yala is Sri Lanka's most visited national park and is known for its leopards. The main Palatupana entrance is 92 km east of Lake View Villa Tangalle, about 2 hours by road, which makes it a long but very doable day trip.",
     sections: [
       {
-        heading: "What you can see",
+        heading: "What you can see in Yala National Park",
         body: "Yala has one of the highest densities of leopards in the world, though seeing one still takes luck and patience. Elephants, crocodiles, water buffalo, spotted deer, wild boar and peacocks are common, sloth bears are seen occasionally, and the lagoons hold a huge variety of birds.",
       },
       {
-        heading: "How a day trip works",
+        heading: "How a Yala day trip works",
         body: "Safaris run by jeep, in the morning or the afternoon. Animals are most active just after the gates open at dawn, so a morning safari means leaving the villa at about 4 am. An afternoon safari is easier on your sleep: leave around 11:30 am and be back by about 9 pm. A half-day safari lasts three to four hours inside the park. Jeeps and park tickets are booked at or near the entrance, or through a driver in advance.",
       },
       {
-        heading: "When to go",
+        heading: "When to go to Yala",
         body: "The dry months from about February to July are best, because animals gather at the remaining water holes. The park's main block usually closes for several weeks around September and October. Check that it is open before you plan your trip.",
       },
       {
@@ -317,15 +317,15 @@ export const GUIDES: Guide[] = [
       "Tangalle Lagoon is a calm, mangrove-lined waterway just east of Tangalle town. Kayak tours start from the Medaketiya side, 5 km from Lake View Villa Tangalle, about 12 minutes by road.",
     sections: [
       {
-        heading: "What a kayak tour is like",
+        heading: "What a Tangalle Lagoon kayak tour is like",
         body: "Local guides lead small groups in single or double kayaks through narrow mangrove channels and out onto open water. The lagoon is flat and sheltered, so it suits beginners and children. A typical tour lasts one and a half to two hours.",
       },
       {
-        heading: "Wildlife you may see",
+        heading: "Wildlife you may see on Tangalle Lagoon",
         body: "The mangroves are home to kingfishers, herons, egrets and cormorants, and water monitor lizards are often seen on the banks. Early and late in the day the birds are most active and the water is at its stillest.",
       },
       {
-        heading: "Best time to go",
+        heading: "Best time to kayak on Tangalle Lagoon",
         body: "Go at sunrise or in the last two hours before sunset. The light is soft, the heat is gentle and there is more wildlife about. Midday is hot and there is little shade on the open stretches.",
       },
       {
@@ -370,11 +370,11 @@ export const GUIDES: Guide[] = [
         body: "A strip of sand runs from the shore out to the island, with waves coming in from both sides. One side is usually calmer and is where people swim and snorkel; the other faces the open swell. You can walk across the sandbar, climb the low rocks on the island and look back along the coast.",
       },
       {
-        heading: "Best time to go",
+        heading: "Best time to visit Blue Beach Island",
         body: "The sandbar is widest at low tide, so check the tide before you set out. The sea is calmest from about November to April. From May to September the swell is bigger and the crossing can be awash. Early morning is quietest, and the spot is popular for sunset.",
       },
       {
-        heading: "Swimming safely",
+        heading: "Swimming safely at Blue Beach Island",
         body: "There are no lifeguards. Swim only on the sheltered side, stay close to the sand and keep clear of the rocks, where the current is stronger. Do not cross the sandbar when waves are breaking over it.",
       },
       {
@@ -413,15 +413,15 @@ export const GUIDES: Guide[] = [
       "Kalametiya is one of Sri Lanka's oldest bird sanctuaries: two coastal lagoons ringed by mangroves and scrub. It is 24.1 km east of Lake View Villa Tangalle, about 38 minutes by road.",
     sections: [
       {
-        heading: "What you will see",
+        heading: "What you will see at Kalametiya",
         body: "Around 150 species of birds have been recorded at Kalametiya. Herons, egrets, pelicans, storks, kingfishers and purple swamphens are common, and from about November to March migrant waders and ducks arrive from the north. You may also see water monitors, crocodiles and langur monkeys along the banks.",
       },
       {
-        heading: "Boat safaris",
+        heading: "Boat safaris at Kalametiya",
         body: "The sanctuary is explored by small boat, paddled or poled quietly by a local guide so the birds are not disturbed. A trip lasts about one and a half to two hours and usually includes a stop at a rocky outcrop with a view over the lagoon and the sea.",
       },
       {
-        heading: "Best time to go",
+        heading: "Best time to visit Kalametiya",
         body: "Birds are most active at dawn and in the late afternoon. For the greatest variety come between November and March, when the migrants are present. The resident birds are there all year.",
       },
       {
@@ -458,11 +458,11 @@ export const GUIDES: Guide[] = [
       "Purana Galkanda Viharaya is a small Buddhist temple at Vitharandeniya, on the Ranna road inland from Tangalle. It is 11.2 km from Lake View Villa Tangalle, about 19 minutes by road.",
     sections: [
       {
-        heading: "What to expect",
+        heading: "What to expect at Purana Galkanda Viharaya",
         body: "This is a village temple, not a tourist site. There is no ticket office and there are no guides, and you are likely to be the only visitors. People who have been describe it as a peaceful place. It is a good stop if you want to see everyday Buddhist life away from the busier temples.",
       },
       {
-        heading: "Visiting respectfully",
+        heading: "Visiting Purana Galkanda Viharaya respectfully",
         body: "Cover your shoulders and knees, and take off your shoes and hat before entering the shrine area. Keep your voice low, ask before photographing monks, nuns or worshippers, and never pose with your back to a Buddha statue. A small donation in the box is appreciated.",
       },
       {
@@ -502,11 +502,11 @@ export const GUIDES: Guide[] = [
         body: "Despite the name, it is not a bridge for people. It is a bridge for water: a raised concrete channel that carries the reservoir's left-bank canal across a dip in the land, above the paddy fields. It sits about 800 metres downstream from the reservoir. The Sinhala name comes from its compact, box-like shape, which looks like a matchbox.",
       },
       {
-        heading: "The setting",
+        heading: "Muruthawela Wewa and its canal",
         body: "Muruthawela Wewa is a large reservoir of roughly 930 acres, ringed by hills. Below it the canal runs through bright green paddy fields and a web of smaller water channels. It is a quiet, rural place, popular with local families and good for photographs.",
       },
       {
-        heading: "Bathing",
+        heading: "Bathing at Muruthawela",
         body: "Many visitors come to bathe in the clean, steadily flowing canal water. The preferred bathing spots are near the start of the canal at the reservoir, along the same road, where safe access points have been built. In the rainy season the water level and flow can rise quickly, so take care and stay out if the current is strong.",
       },
       {
@@ -542,11 +542,11 @@ export const GUIDES: Guide[] = [
       "Udawalawe National Park is the best place in Sri Lanka to see wild elephants. The park entrance is 78 km north of Lake View Villa Tangalle, about 1 hour 26 minutes by road, which makes it an easier day trip than Yala.",
     sections: [
       {
-        heading: "What you can see",
+        heading: "What you can see in Udawalawe National Park",
         body: "Udawalawe is open grassland and scrub around a large reservoir, so animals are easy to spot. Herds of wild elephants are seen on almost every safari, at any time of year. Water buffalo, spotted deer, crocodiles, jackals and many birds of prey are also common. Leopards live here but are rarely seen.",
       },
       {
-        heading: "How a day trip works",
+        heading: "How an Udawalawe day trip works",
         body: "Safaris run by jeep in the morning or the afternoon and last three to four hours. For a morning safari, leave the villa at about 4:30 am to reach the gate when it opens at dawn. For an afternoon safari, leave around noon. Jeeps and tickets are arranged at the entrance or through a driver in advance.",
       },
       {
