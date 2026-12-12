@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 const TARGETS = [
   { label: "Primary", url: "https://sahansachintha.com" },
-  { label: "Alt", url: "https://sahan-ruddy.vercel.app" },
+  { label: "Alt", url: "https://sahansachintha.vercel.app" },
 ];
 
 async function probe(url: string, timeoutMs = 2500) {

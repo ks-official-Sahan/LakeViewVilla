@@ -182,11 +182,11 @@ export default function CVPage() {
                   <li>
                     <a
                       className="underline underline-offset-4"
-                      href="https://sahan-ruddy.vercel.app"
+                      href="https://sahansachintha.vercel.app"
                       target="_blank"
                       rel="noreferrer"
                     >
-                      sahan-ruddy.vercel.app
+                      sahansachintha.vercel.app
                     </a>
                   </li>
                   <li>

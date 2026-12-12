@@ -16,7 +16,7 @@ declare global {
 
 const DEV_HOSTS = new Set([
   "sahansachintha.com",
-  "sahan-ruddy.vercel.app",
+  "sahansachintha.vercel.app",
 ]);
 
 function isMapUrl(u: URL | null, raw: string) {
