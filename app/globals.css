@@ -435,6 +435,23 @@
     margin-inline-start: 2px;
   }
 
+  /* Narrower still, the icon gives up its room: it lies unseen over the field, so a tap anywhere opens the picker. */
+  @media (max-width: 25.99rem) {
+    .field input[type="date"] {
+      position: relative;
+    }
+
+    .field input::-webkit-calendar-picker-indicator {
+      position: absolute;
+      inset: 0;
+      width: auto;
+      height: auto;
+      margin: 0;
+      opacity: 0;
+      cursor: pointer;
+    }
+  }
+
   .field input:hover,
   .field select:hover {
     border-color: var(--ink-soft);
@@ -691,7 +708,7 @@
   }
 
   /* A tall tablet has height to spare: the drum may be wider than the window. */
-  @media (min-width: 48rem) and (max-aspect-ratio: 4/5) {
+  @media (min-width: 48rem) and (max-aspect-ratio: 9/10) {
     .drum {
       --u: min(1.9vw, calc(2.95svh - 10px));
     }
