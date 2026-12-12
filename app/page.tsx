@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Img as Image } from "@/components/site/img";
+import Image from "next/image";
 import Link from "next/link";
 import { SITE_URL } from "@/data/site";
 import SeoJsonLd from "@/components/SeoJsonLd";

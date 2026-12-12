@@ -1,4 +1,4 @@
-import { Img as Image } from "@/components/site/img";
+import Image from "next/image";
 import Link from "next/link";
 import SeoJsonLd from "@/components/SeoJsonLd";
 import { GUIDES, GUIDES_PUBLISHED, GUIDES_UPDATED } from "@/data/guides";

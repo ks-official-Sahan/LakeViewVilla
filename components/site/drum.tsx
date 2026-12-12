@@ -1,6 +1,6 @@
 "use client";
 
-import { Img as Image } from "@/components/site/img";
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 
