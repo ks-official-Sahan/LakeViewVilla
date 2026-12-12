@@ -920,6 +920,8 @@
   :root {
     --menu-w: min(19rem, 70vw);
     /* A damped spring (about 4% overshoot), for moves that should feel thrown rather than timed. */
+    /* Its twin without the overshoot, for the way back: the page settles home rather than bouncing past it. */
+    --settle: linear(0, 0.032, 0.108, 0.204, 0.306, 0.406, 0.498, 0.581, 0.653, 0.714, 0.767, 0.810, 0.847, 0.877, 0.901, 0.921, 0.937, 0.950, 0.960, 0.968, 1);
     --spring: linear(0, 0.035, 0.123, 0.239, 0.367, 0.494, 0.611, 0.715, 0.803, 0.874, 0.929, 0.971, 1, 1.02, 1.032, 1.037, 1.038, 1.037, 1.033, 1.028, 1.024, 1.019, 1.014, 1.01, 1.007, 1.004, 1.002, 1.001, 1);
   }
 
@@ -989,11 +991,15 @@
     color: var(--accent);
   }
 
-  html:has(.menu[open]) {
+  /*
+   * [data-pushed] is set as the menu opens and cleared once the page is home again, so everything the
+   * close animates against (scroll lock, band colour, clip, pivot) holds still until it has finished.
+   */
+  html:has(.page[data-pushed]) {
     overflow: hidden;
   }
 
-  body:has(.menu[open]) {
+  body:has(.page[data-pushed]) {
     background: var(--band);
   }
 
@@ -1021,6 +1027,8 @@
    * menu opened). [data-pushed] stays on until the page is back to full size, so the close is clipped too.
    */
   .page[data-pushed] {
+    transform-origin: 100% calc(var(--sy, 0px) + 50dvh);
+    background: var(--ground);
     clip-path: inset(var(--sy) 0 calc(100% - var(--sy) - 100dvh) round 1.75rem);
   }
 
@@ -1028,11 +1036,6 @@
   body:has(.menu[open])::before {
     scale: 0.86;
     translate: calc(var(--menu-w) * -1) 0;
-  }
-
-  body:has(.menu[open]) .page {
-    transform-origin: 100% calc(var(--sy, 0px) + 50dvh);
-    background: var(--ground);
   }
 
   /* The card's shadow, cast on the band behind: the clip would cut a shadow drawn by the page itself. */
@@ -1060,22 +1063,54 @@
     visibility: visible;
   }
 
-  /* While the page is moved, the floating button would anchor to it: it waits for the menu to close. */
-  body:has(.menu[open]) .fab {
+  /*
+   * While the page is moved, the floating button would anchor to it: it waits for the page to come home.
+   * The menu button gives way to its twin in the menu, drawn in the same place (navigation.tsx).
+   */
+  .page[data-pushed] :is(.fab, .menu-open) {
     visibility: hidden;
+  }
+
+  /* The menu's own button, laid exactly over the page's: two lines that turn into a cross and back. */
+  .menu-x {
+    position: absolute;
+    top: var(--by);
+    right: var(--bx);
+  }
+
+  .burger path {
+    transform-origin: 12px 12px;
+  }
+
+  .menu[open] .menu-x path:first-child {
+    transform: rotate(45deg) translateY(3.5px);
+  }
+
+  .menu[open] .menu-x path:last-child {
+    transform: rotate(-45deg) translateY(-3.5px);
   }
 
   /*
    * Motion. Transitions, not keyframes, so a tap mid-way turns the move round from where it is.
-   * The page is thrown on a spring; the menu underneath drifts a little the same way (parallax) and its
-   * rows follow one after another.
+   * Out, the page is thrown on a spring and the rows follow one after another; back, the same moves run
+   * in reverse order (rows first, last row leading) and the page settles home without overshoot.
    */
   .motion .page,
   .motion body::before {
     transition:
-      scale 0.7s var(--spring),
-      translate 0.7s var(--spring),
+      scale 0.55s var(--settle),
+      translate 0.55s var(--settle),
       opacity 0.3s ease-out;
+  }
+
+  .motion body:has(.menu[open]) .page,
+  .motion body:has(.menu[open])::before {
+    transition-duration: 0.7s;
+    transition-timing-function: var(--spring);
+  }
+
+  .motion .burger path {
+    transition: transform 0.45s var(--spring);
   }
 
   .motion .page::after {
@@ -1084,17 +1119,11 @@
       visibility 0.35s allow-discrete;
   }
 
+  /* The dialog itself stays put (its button must not move); it is kept on screen until the page is home. */
   .motion .menu {
     transition:
-      translate 0.7s var(--spring),
-      opacity 0.3s ease-out,
-      overlay 0.7s allow-discrete,
-      display 0.7s allow-discrete;
-  }
-
-  .motion .menu:not([open]) {
-    translate: 4rem 0;
-    opacity: 0;
+      overlay 0.55s allow-discrete,
+      display 0.55s allow-discrete;
   }
 
   .motion .menu nav a,
@@ -1112,18 +1141,19 @@
   .motion .menu:not([open]) :is(nav a, .btn-book) {
     translate: 1.5rem 0;
     opacity: 0;
-    transition-delay: 0s;
+    transition:
+      translate 0.3s ease-in calc((5 - var(--i, 0)) * 25ms),
+      opacity 0.25s ease-in calc((5 - var(--i, 0)) * 25ms);
   }
 
   @starting-style {
-    .motion .menu[open] {
-      translate: 4rem 0;
-      opacity: 0;
-    }
-
     .motion .menu[open] :is(nav a, .btn-book) {
       translate: 1.5rem 0;
       opacity: 0;
+    }
+
+    .menu[open] .menu-x path {
+      transform: none;
     }
   }
 

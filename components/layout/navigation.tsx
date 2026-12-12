@@ -1,10 +1,17 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, type CSSProperties } from "react";
+import { useEffect, useRef, type CSSProperties, type MouseEvent } from "react";
 import { usePathname } from "next/navigation";
-import { X } from "lucide-react";
 import { Fab } from "./fab";
+
+// Two lines; in the menu they turn into a cross (.menu-x, globals.css).
+const Burger = () => (
+  <svg viewBox="0 0 24 24" className="burger size-5" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+    <path d="M4 8.5h16" />
+    <path d="M4 15.5h16" />
+  </svg>
+);
 
 const NAV = [
   { href: "/stays", label: "Stay" },
@@ -22,20 +29,27 @@ export function Navigation() {
   const touch = useRef<{ x: number; y: number } | null>(null);
   // The page is kept clipped to one screen ([data-pushed], globals.css) until it is back to full size.
   const settle = useRef(0);
-  const open = () => {
+  const open = (e: MouseEvent<HTMLButtonElement>) => {
     const page = document.querySelector<HTMLElement>(".page");
+    const d = menu.current;
     clearTimeout(settle.current);
+    // The menu's button is drawn exactly over this one, so the two lines seem to turn into the cross in place.
+    // Measured from layout offsets, which ignore the press spring (it scales the button), else the cross lands a pixel off.
+    const el = e.currentTarget;
+    const box = (el.offsetParent ?? document.body).getBoundingClientRect();
+    d?.style.setProperty("--by", `${box.top + el.offsetTop}px`);
+    d?.style.setProperty("--bx", `${document.documentElement.clientWidth - box.left - el.offsetLeft - el.offsetWidth}px`);
     if (page) {
       // The page steps aside about the middle of the screen, wherever it is scrolled to.
       page.style.setProperty("--sy", `${scrollY}px`);
       page.dataset.pushed = "";
     }
-    menu.current?.showModal();
+    d?.showModal();
   };
   const closed = () => {
     const page = document.querySelector<HTMLElement>(".page");
     const moving = document.documentElement.classList.contains("motion");
-    settle.current = window.setTimeout(() => page && delete page.dataset.pushed, moving ? 700 : 0);
+    settle.current = window.setTimeout(() => page && delete page.dataset.pushed, moving ? 550 : 0);
   };
   // A new page closes the menu, whichever way it was reached.
   useEffect(() => {
@@ -114,15 +128,13 @@ export function Navigation() {
             </Link>
             <button
               type="button"
-              className="btn w-12 px-0 lg:hidden"
+              className="btn menu-open w-12 px-0 lg:hidden"
               aria-label="Open the menu"
               aria-haspopup="dialog"
               aria-controls="menu"
               onClick={open}
             >
-              <svg viewBox="0 0 24 24" className="size-5" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-                <path d="M4 8.5h16M4 15.5h16" />
-              </svg>
+              <Burger />
             </button>
           </div>
         </div>
@@ -152,9 +164,9 @@ export function Navigation() {
         }}
       >
         <div className="menu-in">
-          <form method="dialog" className="flex justify-end">
-            <button type="submit" className="btn w-12 px-0" aria-label="Close the menu">
-              <X size={20} aria-hidden />
+          <form method="dialog">
+            <button type="submit" className="btn menu-x w-12 px-0" aria-label="Close the menu">
+              <Burger />
             </button>
           </form>
           <nav>{links("", close)}</nav>
