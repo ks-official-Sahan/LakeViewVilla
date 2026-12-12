@@ -20,13 +20,29 @@ export function Scroll() {
     // Smooth wheel scrolling is for mice and trackpads; touch screens already scroll smoothly.
     // Loaded after the page is ready, so it never competes with the first paint.
     if (!matchMedia("(pointer: fine)").matches) return;
-    let lenis: { destroy(): void } | undefined;
+    let lenis: import("lenis").default | undefined;
     let gone = false;
+    // Lenis runs a frame loop only while the page moves: an always-on loop costs every frame, even at rest.
+    let frame = 0;
+    let idle = 0;
+    const run = (t: number) => {
+      lenis!.raf(t);
+      idle = lenis!.isScrolling ? 0 : idle + 1;
+      frame = idle < 10 ? requestAnimationFrame(run) : 0;
+    };
+    const kick = () => {
+      idle = 0;
+      if (lenis) frame ||= requestAnimationFrame(run);
+    };
+    const ac = new AbortController();
+    for (const type of ["wheel", "scroll", "click", "keydown"]) addEventListener(type, kick, { passive: true, signal: ac.signal });
     import("lenis").then(({ default: Lenis }) => {
-      if (!gone) lenis = new Lenis({ autoRaf: true, anchors: true });
+      if (!gone) lenis = new Lenis({ anchors: true });
     });
     return () => {
       gone = true;
+      ac.abort();
+      cancelAnimationFrame(frame);
       lenis?.destroy();
     };
   }, []);

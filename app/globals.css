@@ -4,6 +4,19 @@
    Everything under html.motion is optional: without script or with reduced motion the page is still. */
 @import "tailwindcss";
 
+/* A drum card's place (components/site/drum.tsx). Not inherited, so moving a card restyles the card, not its photograph. */
+@property --d {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --dn {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
 @theme inline {
   --color-numeral: var(--accent);
 }
@@ -412,6 +425,16 @@
     transition: border-color 0.15s ease-out;
   }
 
+  /* Two dates share a 390px row: the full date must fit beside the picker icon. */
+  .field input[type="date"] {
+    padding-inline: 0.625rem 0.5rem;
+    font-size: 16px; /* the least iOS takes without zooming in */
+  }
+
+  .field input::-webkit-calendar-picker-indicator {
+    margin-inline-start: 2px;
+  }
+
   .field input:hover,
   .field select:hover {
     border-color: var(--ink-soft);
@@ -559,21 +582,76 @@
    * the ones beside larger and turned inward, the rest behind the viewer and hidden.
    * --d is a card's place from the front (components/site/drum.tsx); --step the angle between two.
    */
+  .drum-ui {
+    position: relative;
+    width: 100%;
+  }
+
+  /* Prev, next and pause sit over the drum, faded. With a mouse they wait out of sight until it hovers. */
+  .drum-ctl {
+    position: absolute;
+    z-index: 1;
+    opacity: 0.7;
+    transition:
+      opacity 0.3s ease-out,
+      transform 0.1s ease-out,
+      background-color 0.2s ease-out,
+      border-color 0.2s ease-out,
+      color 0.2s ease-out;
+  }
+
+  .drum-ctl[data-at="prev"],
+  .drum-ctl[data-at="next"] {
+    top: 50%;
+    margin-top: -1.5rem;
+  }
+
+  .drum-ctl[data-at="prev"] {
+    left: max(0.75rem, 50% - 36rem);
+  }
+
+  .drum-ctl[data-at="next"] {
+    right: max(0.75rem, 50% - 36rem);
+  }
+
+  .drum-ctl[data-at="pause"] {
+    bottom: 0.5rem;
+    right: max(0.75rem, 50% - 36rem);
+  }
+
+  /* A clear button vanishes over a photograph: it takes the page colour. */
+  .drum-ctl:not(:hover) {
+    background: var(--glass);
+  }
+
+  .drum-ctl:focus-visible {
+    opacity: 1;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .drum-ctl {
+      opacity: 0;
+    }
+
+    .drum-ui:hover .drum-ctl {
+      opacity: 1;
+    }
+  }
+
   .drum {
-    /* Shrinks faster than the window height, so the controls stay on a short screen too. */
-    --u: min(1vw, calc(2.75svh - 11px));
+    /* Shrinks faster than the window height, so the hero still fits a short screen. */
+    --u: min(1.1vw, calc(2.95svh - 10px));
     --R: 48; /* radius */
     --P: 48; /* the viewer's distance from the screen */
     --D: 6; /* the viewer's distance from the drum's axis */
-    --w: 12;
-    --h: 16;
+    --w: 13.5;
+    --h: 18;
     --step: 16.3636deg; /* 360deg over 22 cards; the script sets the real one */
-    --lim: 5; /* beyond this a card is out of sight */
+    --lim: 3.5; /* beyond this a card has faded out; the script hides it */
     position: relative;
-    height: calc(var(--u) * 20);
+    height: calc(var(--u) * 22);
     perspective: calc(var(--u) * var(--P));
     transform-style: preserve-3d;
-    scale: calc(1 + var(--p) * 0.3);
     touch-action: pan-y;
     user-select: none;
     -webkit-user-select: none;
@@ -612,14 +690,21 @@
     scale: 1.03;
   }
 
+  /* A tall tablet has height to spare: the drum may be wider than the window. */
+  @media (min-width: 48rem) and (max-aspect-ratio: 4/5) {
+    .drum {
+      --u: min(1.9vw, calc(2.95svh - 10px));
+    }
+  }
+
   @media (max-width: 47.99rem) {
     .drum {
-      --u: min(1.9vw, 1svh);
+      --u: min(2.15vw, 1.12svh);
       --R: 24;
       --P: 52;
       --step: 32.7273deg; /* 11 cards */
       --lim: 2.25;
-      height: calc(var(--u) * 34);
+      height: calc(var(--u) * 33);
     }
 
     .drum > div {

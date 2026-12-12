@@ -45,16 +45,16 @@ const SPACES = [
 // The first screen's drum, in turning order; the first starts at the front.
 const ARC = [
   ["villa_img_02", "Lake View Villa lit at night, two floors with a long balcony behind palms"],
-  ["lake_img_01", "The lagoon at dusk, a tree leaning over still water"],
-  ["room_02_img_02", "Bedroom with a king bed, blue cushions and a mosquito net"],
-  ["garden_img_03", "Stone path through the garden to the villa"],
-  ["new_photo_2025_11_16_10_46_39_2", "Kayaks under mangrove branches on Tangalle lagoon"],
-  ["beach_img_01", "Swimmers in the sheltered bay at Goyambokka Beach"],
   ["villa_outside_01", "Wooden chairs on the balcony, looking through palms to the lagoon"],
-  ["new_img_6329", "Second bedroom with a king bed and green cushions"],
+  ["room_02_img_01", "Four-poster bed with a mosquito net, blue cushions and frangipani on rolled towels"],
+  ["new_photo_2025_11_16_10_46_39_2", "Kayaks under mangrove branches on Tangalle lagoon"],
+  ["garden_img_05", "The garden from the balcony: palms, red chairs on a stone patio, paddy fields beyond"],
+  ["room_01_img_01", "Second bedroom: a four-poster bed under a white mosquito net, with a ceiling fan"],
+  ["beach_img_01", "Swimmers in the sheltered bay at Goyambokka Beach"],
+  ["new_img_6360", "The villa at night: the balcony above and the lit veranda below, among palms"],
   ["with_guests_05_dinning", "Guests at the terrace table with grilled fish, prawns and rice"],
+  ["lake_img_02", "A great rain tree leaning over the lagoon beside the villa"],
   ["drone_view_villa", "The lagoon and coconut groves around the villa, seen from the air"],
-  ["villa_img_01", "The villa at night: the upper balcony and the lit terrace below"],
 ] as const;
 
 const STATEMENT =

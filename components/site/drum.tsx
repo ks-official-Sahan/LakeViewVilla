@@ -7,11 +7,15 @@ import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 type Photo = readonly [name: string, alt: string];
 
 const wrap = (d: number, n: number) => (((d % n) + n * 1.5) % n) - n / 2;
+// Night photographs: the site-wide photo grade would muddy them.
+const KEEP = new Set(["villa_img_02", "new_img_6360"]);
 
 // Photographs on the inside of a turning drum (styles: .drum in globals.css). It steps one photograph
 // every few seconds and lands on a spring; a drag throws it, a tap brings a photograph to the front.
 export function Drum({ photos }: { photos: readonly Photo[] }) {
+  const ui = useRef<HTMLDivElement>(null);
   const ref = useRef<HTMLDivElement>(null);
+  const say = useRef<HTMLParagraphElement>(null);
   const step = useRef<(by: number) => void>(() => {});
   const [paused, setPaused] = useState(false);
 
@@ -21,35 +25,56 @@ export function Drum({ photos }: { photos: readonly Photo[] }) {
     const wide = matchMedia("(min-width: 48rem)");
     // Wide screens hold every photograph twice round the drum, phones once.
     const ring = () => photos.length * (wide.matches ? 2 : 1);
-    let pos = moving ? -3 : 0; // spins in on load, three photographs
+    let pos = 0;
     let vel = 0;
     let target = 0;
     let frame = 0;
     let last = 0;
     let hover = false;
+    let focus = false;
     let seen = false;
     let drag: { x: number; from: number; t: number; card?: number; moved: boolean } | undefined;
     let touched = 0; // the last time a hand moved it: the clock waits a while after that
 
     const cards = [...el.children] as HTMLElement[];
-    // --d: each photograph's place from the front, wrapped round the ring (-n/2 to n/2).
-    // Those past a quarter turn would sit behind the eye: hidden, so they never take a click.
-    const paint = () => {
-      const n = ring();
+    // What was last written to each card, so a frame touches only what changed.
+    const was = cards.map(() => ({ d: "", hid: false }));
+    let n = 0;
+    let lim = 0;
+    const setup = () => {
+      n = ring();
       el.style.setProperty("--step", `${360 / n}deg`);
-      for (const [k, c] of cards.entries()) {
+      // Past --lim a card has faded out; past a quarter turn it would sit behind the eye.
+      lim = Math.min(parseFloat(getComputedStyle(el).getPropertyValue("--lim")) || n / 4, n / 4 - 0.5);
+      was.forEach((w) => (w.d = ""));
+    };
+    // --d: each photograph's place from the front, wrapped round the ring (-n/2 to n/2).
+    // Cards out of sight are hidden, so they never take a click and cost nothing to draw.
+    const paint = () => {
+      const count = wide.matches ? cards.length : photos.length; // phones hide the copies
+      for (let k = 0; k < count; k++) {
+        const c = cards[k];
+        const w = was[k];
         const d = wrap(k - pos, n);
-        c.style.setProperty("--d", d.toFixed(3));
-        c.style.setProperty("--dn", d.toFixed(3));
-        c.style.visibility = Math.abs(d) > n / 4 - 0.5 ? "hidden" : "";
+        const hid = Math.abs(d) > lim;
+        if (hid !== w.hid) {
+          w.hid = hid;
+          c.style.visibility = hid ? "hidden" : "";
+        }
+        if (hid) continue;
+        const v = d.toFixed(3);
+        if (v === w.d) continue;
+        w.d = v;
+        c.style.setProperty("--d", v);
+        c.style.setProperty("--dn", v);
       }
     };
     const tick = (now: number) => {
       const dt = Math.min((now - last) / 1000, 1 / 30);
       last = now;
       if (!drag) {
-        // A spring just under critical damping (ratio 0.7): it lands with the slightest give, no wobble.
-        vel += (180 * (target - pos) - 19 * vel) * dt;
+        // A critically damped spring (2 * sqrt(180) = 27): quick, and it lands without overshoot.
+        vel += (180 * (target - pos) - 27 * vel) * dt;
         pos += vel * dt;
       }
       paint();
@@ -72,15 +97,29 @@ export function Drum({ photos }: { photos: readonly Photo[] }) {
         frame = requestAnimationFrame(tick);
       }
     };
+    // Screen readers hear where a hand moved it, never the clock.
+    const tell = () => {
+      const i = ((Math.round(target) % n) + n) % photos.length;
+      say.current!.textContent = `Photograph ${i + 1} of ${photos.length}: ${photos[i][1]}`;
+    };
     step.current = (by) => {
       touched = performance.now();
       go(Math.round(target) + by);
+      tell();
     };
-    go(0);
+    setup();
+    paint();
 
     const ac = new AbortController();
     const on = { signal: ac.signal };
-    wide.addEventListener("change", paint, on);
+    wide.addEventListener(
+      "change",
+      () => {
+        setup();
+        paint();
+      },
+      on
+    );
     el.addEventListener(
       "pointerdown",
       (e) => {
@@ -118,22 +157,27 @@ export function Drum({ photos }: { photos: readonly Photo[] }) {
         // Thrown: it carries on with the hand's speed, then lands on the nearest photograph.
         go(Math.round(pos + Math.max(-6, Math.min(6, vel * 0.3))));
       } else if (d.card !== undefined) {
-        const n = ring();
         go(d.card + n * Math.round((pos - d.card) / n));
       } else {
         go(Math.round(pos));
       }
+      tell();
     };
     addEventListener("pointerup", up, on);
     addEventListener("pointercancel", up, on);
-    el.addEventListener("pointerenter", (e) => (hover = e.pointerType === "mouse"), on);
-    el.addEventListener("pointerleave", () => (hover = false), on);
+    // A mouse over the drum or its buttons, or keyboard focus inside, holds it still.
+    const box = ui.current!;
+    box.addEventListener("pointerenter", (e) => (hover = e.pointerType === "mouse"), on);
+    box.addEventListener("pointerleave", () => (hover = false), on);
+    box.addEventListener("focusin", () => (focus = true), on);
+    box.addEventListener("focusout", (e) => (focus = box.contains(e.relatedTarget as Node)), on);
 
     const io = new IntersectionObserver(([e]) => (seen = e.isIntersecting));
     io.observe(el);
     const auto = setInterval(() => {
-      if (moving && seen && !hover && !drag && !document.hidden && el.dataset.paused !== "true" && performance.now() - touched > 5000) go(Math.round(target) + 1);
-    }, 3000);
+      if (moving && seen && !hover && !focus && !drag && !document.hidden && el.dataset.paused !== "true" && performance.now() - touched > 8000)
+        go(Math.round(target) + 1);
+    }, 5500);
 
     return () => {
       ac.abort();
@@ -145,7 +189,8 @@ export function Drum({ photos }: { photos: readonly Photo[] }) {
 
   return (
     <div
-      className="flex flex-col items-center gap-[clamp(0.75rem,2svh,1.5rem)]"
+      ref={ui}
+      className="drum-ui"
       onKeyDown={(e) => {
         const by = e.key === "ArrowLeft" ? -1 : e.key === "ArrowRight" ? 1 : 0;
         if (!by) return;
@@ -155,7 +200,7 @@ export function Drum({ photos }: { photos: readonly Photo[] }) {
     >
       <div
         ref={ref}
-        className="drum w-full"
+        className="drum"
         data-paused={paused}
         role="group"
         aria-roledescription="carousel"
@@ -169,36 +214,36 @@ export function Drum({ photos }: { photos: readonly Photo[] }) {
                 src={`/villa/optimized/${name}.webp`}
                 alt={copy ? "" : alt}
                 fill
-                sizes="(max-width: 48rem) 45vw, 20vw"
+                sizes="(max-width: 48rem) 50vw, 20vw"
                 draggable={false}
                 priority={k === 0}
-                {...(name === "villa_img_02" ? { "data-keep": true } : {})}
+                {...(KEEP.has(name) ? { "data-keep": true } : {})}
               />
             </div>
           );
         })}
       </div>
-      <div className="flex gap-2">
-        <button type="button" className="btn size-12 px-0" onClick={() => step.current(-1)} aria-label="Previous photograph">
-          <ChevronLeft size={20} aria-hidden />
-        </button>
-        {/* Only a moving drum needs stopping. */}
-        <button
-          type="button"
-          className="btn hidden size-12 px-0 [.motion_&]:inline-flex"
-          onClick={() => setPaused((p) => !p)}
-          aria-label={paused ? "Play the photographs" : "Pause the photographs"}
-        >
-          {/* The two icons trade places: one shrinks away as the other grows in. */}
-          <span className="grid *:col-start-1 *:row-start-1 *:transition-[scale,opacity] *:duration-200" aria-hidden>
-            <Pause size={18} className={paused ? "scale-50 opacity-0" : undefined} />
-            <Play size={18} className={paused ? undefined : "scale-50 opacity-0"} />
-          </span>
-        </button>
-        <button type="button" className="btn size-12 px-0" onClick={() => step.current(1)} aria-label="Next photograph">
-          <ChevronRight size={20} aria-hidden />
-        </button>
-      </div>
+      <p ref={say} className="sr-only" aria-live="polite" />
+      <button type="button" className="btn drum-ctl size-12 px-0" data-at="prev" onClick={() => step.current(-1)} aria-label="Previous photograph">
+        <ChevronLeft size={20} aria-hidden />
+      </button>
+      <button type="button" className="btn drum-ctl size-12 px-0" data-at="next" onClick={() => step.current(1)} aria-label="Next photograph">
+        <ChevronRight size={20} aria-hidden />
+      </button>
+      {/* Only a moving drum needs stopping. */}
+      <button
+        type="button"
+        className="btn drum-ctl hidden size-12 px-0 [.motion_&]:inline-flex"
+        data-at="pause"
+        onClick={() => setPaused((p) => !p)}
+        aria-label={paused ? "Play the photographs" : "Pause the photographs"}
+      >
+        {/* The two icons trade places: one shrinks away as the other grows in. */}
+        <span className="grid *:col-start-1 *:row-start-1 *:transition-[scale,opacity] *:duration-200" aria-hidden>
+          <Pause size={18} className={paused ? "scale-50 opacity-0" : undefined} />
+          <Play size={18} className={paused ? undefined : "scale-50 opacity-0"} />
+        </span>
+      </button>
     </div>
   );
 }
