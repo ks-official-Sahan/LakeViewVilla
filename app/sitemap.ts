@@ -4,9 +4,11 @@ import { PROPERTY } from "@/data/property";
 import { GUIDES, GUIDES_UPDATED } from "@/data/guides";
 import { ARTICLES } from "@/data/articles";
 
-// lastModified only where the content carries a real edit date (guides, articles).
+// lastModified only where the content carries an edit date (guides, articles).
 // Stamping URLs with the request time tells crawlers nothing, and Google ignores
 // sitemaps whose dates prove unreliable.
+// shortcut: guides share one GUIDES_UPDATED date, so a guide that did not change still
+// gets the bump; move to per-guide dates when guides start changing independently.
 export default function sitemap(): MetadataRoute.Sitemap {
   const images = PROPERTY.images_sample.map((src) => `${SITE_URL}/${src}`);
 
