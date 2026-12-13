@@ -2,6 +2,7 @@
 // Each one also needs a three-line app/<slug>/page.tsx. Bump `updated` when the text changes.
 import { GUIDES } from "./guides";
 import { PROPERTY } from "./property";
+import { TOWN } from "./copy";
 
 export type Article = {
   // The page lives at /<slug>.
@@ -27,6 +28,7 @@ export type Article = {
 const km = (slug: string) => GUIDES.find((g) => g.slug === slug)!.distanceKm;
 const guests = PROPERTY.occupancy.max_guests;
 const beach = PROPERTY.location.nearest_beach_m;
+const keells = TOWN.find(([place]) => place.startsWith("Keells"))!;
 
 export const ARTICLES: Article[] = [
   {
@@ -420,6 +422,298 @@ export const ARTICLES: Article[] = [
       {
         q: "Does Lake View Villa Tangalle have a cot?",
         a: "Yes. A cot is free for children up to two years old, on request. There is also a high chair and baby safety gates.",
+      },
+    ],
+  },
+  {
+    slug: "goyambokka-beach-accommodation",
+    label: "Stay near Goyambokka Beach",
+    title: "Where to Stay near Goyambokka Beach, Tangalle",
+    heading: "Where to stay near Goyambokka Beach",
+    description: `Goyambokka is Tangalle's calmest swimming cove. Where to stay near it: on the cove, on the headlands, or at a lagoon villa ${km("goyambokka-beach")} km away by road.`,
+    keywords: [
+      "Goyambokka Beach accommodation",
+      "villa near Goyambokka Beach",
+      "where to stay near Goyambokka Beach",
+      "hotels near Goyambokka Beach",
+      "Goyambokka Tangalle villa",
+    ],
+    published: "2026-12-13",
+    updated: "2026-12-13",
+    intro: `Goyambokka Beach is a small, sheltered cove just west of Tangalle town, and the calmest place to swim on this part of the coast from about November to April. You can stay on the cove, on the headlands around it, or a short ride inland: Lake View Villa Tangalle is ${km("goyambokka-beach")} km away by road, on a quiet lagoon.`,
+    sections: [
+      {
+        heading: "What staying near Goyambokka is like",
+        body: [
+          "The cove is a short curve of golden sand between two rocky headlands, with a few small restaurants under the palms. Places to stay sit on the slopes behind the beach and along the lanes towards Tangalle and Mawella: resort hotels, cabanas, guesthouses and private villas. It is quieter than the lively surf bays further west, and evenings are calm.",
+        ],
+      },
+      {
+        heading: "On the beach, or a short ride away",
+        body: [
+          "A room on the cove lets you walk onto the sand, and those rooms are the first to fill in the dry season. A place a kilometre or two inland is often quieter and costs less, and the beach is a few minutes by tuk-tuk. From May to September, when the sea is rough on most days, being on the beach matters less.",
+        ],
+      },
+      {
+        heading: `A two-bedroom villa ${km("goyambokka-beach")} km from Goyambokka`,
+        body: [
+          `Lake View Villa Tangalle is a private two-bedroom villa on a lagoon in Kadurupokuna South, ${km("goyambokka-beach")} km from Goyambokka Beach by road: about 3 minutes by tuk-tuk or a 15-minute walk. The open sea is ${beach} m away. One booking takes the whole upper floor: two air-conditioned king bedrooms, each with its own bathroom, a kitchen and a balcony over the water, for up to ${guests} guests. The family lives downstairs and cooks on request.`,
+        ],
+        link: ["/stays", "See the villa"],
+      },
+      {
+        heading: "Getting to the beach and back",
+        body: [
+          "The walk takes about 15 minutes along village lanes, and the family can call a tuk-tuk for you. Bring cash: most of the beach restaurants do not take cards. There are no lifeguards, so look at the water before you go in.",
+        ],
+        link: ["/guides/goyambokka-beach", "Goyambokka Beach guide"],
+      },
+      {
+        heading: "Other beaches within reach",
+        body: [
+          `Silent Beach, a quieter cove, is a short ride further along the coast. To the west, Hummanaya Blowhole is ${km("hummanaya-blowhole")} km from the villa, Blue Beach Island ${km("blue-beach-island")} km and the surf bay at Hiriketiya ${km("hiriketiya-beach")} km.`,
+        ],
+        link: ["/tangalle-beaches", "Tangalle beaches compared"],
+      },
+    ],
+    faq: [
+      {
+        q: "How far is Goyambokka Beach from Lake View Villa Tangalle?",
+        a: `Goyambokka Beach is ${km("goyambokka-beach")} km from Lake View Villa Tangalle by road, about 3 minutes by tuk-tuk or a 15-minute walk.`,
+      },
+      {
+        q: "Is there a villa near Goyambokka Beach for a family of four?",
+        a: `Yes. Lake View Villa Tangalle is ${km("goyambokka-beach")} km from Goyambokka Beach and sleeps ${guests} in two air-conditioned king bedrooms, each with its own bathroom, with a kitchen and a balcony over the lagoon.`,
+      },
+      {
+        q: "When is the best time to stay near Goyambokka Beach?",
+        a: "From about November to April, when the sea in the cove is usually calm. That is also the busiest time. From May to September the swell and currents are stronger and swimming can be unsafe on some days.",
+      },
+    ],
+  },
+  {
+    slug: "tangalle-villa-with-cook",
+    label: "Villa with a cook",
+    title: "Tangalle Villa with a Cook: Home Meals by the Lagoon",
+    heading: "A Tangalle villa with a cook",
+    description:
+      "At Lake View Villa Tangalle the host family cooks on request: breakfast, rice and curry, and grilled fish from the harbour, served on the terrace. How it works.",
+    keywords: [
+      "villa with cook Tangalle",
+      "Tangalle villa with chef",
+      "home cooked food Tangalle",
+      "rice and curry Tangalle",
+      "Tangalle villa with kitchen",
+    ],
+    published: "2026-12-13",
+    updated: "2026-12-13",
+    intro:
+      "Many villas in Tangalle come with a cook. At the large beach villas that is a hired chef. At Lake View Villa Tangalle it is the family who live on the ground floor: they cook breakfast, rice and curry, and grilled fish from the harbour when you ask, and serve it on the terrace.",
+    sections: [
+      {
+        heading: "What the family cooks",
+        body: [
+          "Breakfast, rice and curry, and grilled fish from the Tangalle harbour. Tell the family about vegetarian, vegan or other needs when you order. If you leave before dawn for a safari or a sunrise kayak, ask for breakfast early or packed to take with you.",
+        ],
+      },
+      {
+        heading: "What rice and curry is",
+        body: [
+          "Rice and curry is Sri Lanka's everyday meal: a plate of rice with several small curries, usually a dhal, two or three vegetable curries and often fish or chicken, with a coconut sambol and papadum on the side. Each house cooks it its own way, and no two days are quite the same.",
+        ],
+      },
+      {
+        heading: "How meals work",
+        body: [
+          "Meals are on request and are not included in the room rate. Ask the family ahead of time. You pay in cash when you leave.",
+        ],
+        link: ["/faq", "More questions about the villa"],
+      },
+      {
+        heading: "Or cook for yourself",
+        body: [
+          `The upper floor has its own kitchen with a stove, a fridge, a kettle and a dining table. ${keells[0]} is ${keells[1]} km away, ${keells[2]}. Many guests mix the two: their own breakfast, and the family's rice and curry at night.`,
+        ],
+        link: ["/stays", "See the villa and kitchen"],
+      },
+      {
+        heading: "Eating out nearby",
+        body: [
+          `The small restaurants on Goyambokka Beach, ${km("goyambokka-beach")} km away, serve rice and curry, grilled seafood and cold drinks. Bring cash: most do not take cards.`,
+        ],
+        link: ["/guides/goyambokka-beach", "Goyambokka Beach guide"],
+      },
+      {
+        heading: "A chef villa or a family-hosted villa?",
+        body: [
+          `The large staffed villas on the beach come with a chef, a pool and a price to match, and suit bigger groups. A family-hosted villa is smaller and simpler: home cooking from the people who live there, for up to ${guests} guests, and no pool.`,
+        ],
+        link: ["/villas-in-tangalle", "Villas in Tangalle: where to stay"],
+      },
+    ],
+    faq: [
+      {
+        q: "Does Lake View Villa Tangalle have a cook?",
+        a: "Yes. The host family lives on the ground floor and cooks on request: breakfast, rice and curry, and grilled fish from the harbour, served on the terrace.",
+      },
+      {
+        q: "Are meals included in the price?",
+        a: "No. Meals are on request and not included in the room rate. You pay for them in cash when you leave.",
+      },
+      {
+        q: "Can I cook for myself at the villa?",
+        a: "Yes. The upper floor has its own kitchen with a stove, a fridge, a kettle and a dining table.",
+      },
+    ],
+  },
+  {
+    slug: "tangalle-beaches",
+    label: "Tangalle beaches",
+    title: "Tangalle Beaches: Which One to Choose, and When",
+    heading: "Tangalle beaches: which one to choose",
+    description:
+      "The beaches around Tangalle compared: Goyambokka and Silent Beach for swimming, Medaketiya by town, Rekawa for turtles, Blue Beach Island and Hiriketiya to the west.",
+    keywords: [
+      "best beaches in Tangalle",
+      "Tangalle beaches",
+      "beaches near Tangalle",
+      "Silent Beach Tangalle",
+      "Tangalle beach swimming",
+    ],
+    published: "2026-12-13",
+    updated: "2026-12-13",
+    intro:
+      "Within half an hour of Tangalle there are sheltered swimming coves, a town beach, wide empty sand where turtles nest, an island joined to the shore by a sandbar, and a surf bay. Which one suits you depends on whether you want to swim, surf or walk, and on the month.",
+    sections: [
+      {
+        heading: "For swimming: Goyambokka and Silent Beach",
+        body: [
+          `West of the town the coast breaks into small coves held between rocky headlands, and these are the calmest places to swim. Goyambokka is ${km("goyambokka-beach")} km from Lake View Villa Tangalle and has a few restaurants under the palms. Silent Beach, a short ride further on, is quieter still. Both are usually calm from about November to April.`,
+        ],
+        link: ["/guides/goyambokka-beach", "Goyambokka Beach guide"],
+      },
+      {
+        heading: "By the town: Medaketiya",
+        body: [
+          "Medaketiya is the long, open beach that runs east from the fishing harbour, with guesthouses and small restaurants behind the sand. It is good for walking and sunsets, but the sea is open and often too rough to swim.",
+        ],
+      },
+      {
+        heading: "For turtles and empty sand: Marakolliya and Rekawa",
+        body: [
+          `East of Medaketiya the beach grows wide and empty. Rekawa, ${km("rekawa-turtle-watching")} km from the villa, is one of Sri Lanka's main turtle nesting beaches: turtles come ashore all year, most often from about April to July, and visits run after dark with the community turtle watch.`,
+        ],
+        link: ["/guides/rekawa-turtle-watching", "Rekawa turtle watching guide"],
+      },
+      {
+        heading: "To the west: Blue Beach Island",
+        body: [
+          `At Nilwella, ${km("blue-beach-island")} km from the villa, a small rocky island is joined to the shore by a narrow sandbar with the sea on both sides. Go around low tide, when the sandbar is widest, and swim only on the sheltered side.`,
+        ],
+        link: ["/guides/blue-beach-island", "Blue Beach Island guide"],
+      },
+      {
+        heading: "For surfing: Hiriketiya",
+        body: [
+          `Hiriketiya, ${km("hiriketiya-beach")} km from the villa, is a horseshoe bay with a gentle beach break for beginners and a point break for experienced surfers, and cafés and surf schools along the sand. Hummanaya Blowhole, ${km("hummanaya-blowhole")} km away, is on the same road, so the three western stops fit in one half-day.`,
+        ],
+        link: ["/guides/hiriketiya-beach", "Hiriketiya Beach guide"],
+      },
+      {
+        heading: "When the sea is rough: the lagoon",
+        body: [
+          `From May to September the south-west monsoon sends swell along the whole coast, and on some days no beach is safe for swimming. Tangalle Lagoon stays flat. Guided kayak tours start ${km("tangalle-lagoon-kayaking")} km from the villa and wind through the mangroves past kingfishers, herons and monitor lizards. They suit beginners and children.`,
+        ],
+        link: ["/guides/tangalle-lagoon-kayaking", "Tangalle Lagoon kayaking guide"],
+      },
+      {
+        heading: "Staying safe on Tangalle's beaches",
+        body: [
+          "No beach here has lifeguards. Look at the water before you go in, keep away from rocks and river mouths, and ask at a beach restaurant if you are unsure. A calm-looking open beach can still have a strong current.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: "What is the best beach in Tangalle for swimming?",
+        a: "Goyambokka, a sheltered cove just west of the town, and Silent Beach next to it. Both are usually calm from about November to April. The long open beaches, such as Medaketiya, are often too rough.",
+      },
+      {
+        q: "Which beach near Tangalle is best for surfing?",
+        a: `Hiriketiya, ${km("hiriketiya-beach")} km west of Lake View Villa Tangalle. It has a beginner beach break in the middle of the bay and a point break for experienced surfers. The main season runs from about November to April.`,
+      },
+      {
+        q: "Can you swim at Tangalle's beaches from May to September?",
+        a: "Some days, with care. The south-west monsoon brings bigger swell and stronger currents, and swimming can be unsafe. Tangalle Lagoon stays flat, so a guided kayak tour is a good alternative.",
+      },
+    ],
+  },
+  {
+    slug: "hiriketiya-or-tangalle",
+    label: "Hiriketiya or Tangalle",
+    title: "Hiriketiya or Tangalle: Which Is Better to Stay In?",
+    heading: "Hiriketiya or Tangalle: where to stay",
+    description:
+      "Hiriketiya is a small, lively surf bay; Tangalle is quieter, with coves, a lagoon and turtles. How the two compare, how far apart they are, and how to do both.",
+    keywords: [
+      "Hiriketiya or Tangalle",
+      "Hiriketiya vs Tangalle",
+      "where to stay Hiriketiya",
+      "Tangalle to Hiriketiya",
+      "Hiriketiya day trip",
+    ],
+    published: "2026-12-13",
+    updated: "2026-12-13",
+    intro: `Hiriketiya and Tangalle are neighbours on Sri Lanka's south coast: Hiriketiya is ${km("hiriketiya-beach")} km from Lake View Villa Tangalle, about 21 minutes by road. Hiriketiya is one small surf bay with cafés and yoga. Tangalle is quieter and more spread out, with long beaches, sheltered coves, a mangrove lagoon and turtle nesting at Rekawa. Many visitors stay in one and spend a day in the other.`,
+    sections: [
+      {
+        heading: "Hiriketiya: one lively surf bay",
+        body: [
+          "Hiriketiya is a horseshoe bay near Dikwella, enclosed by jungle-covered headlands. Cafés, juice bars and surf shops line the sand, with yoga classes most days. A gentle beach break in the middle suits beginners and a point break on the left suits experienced surfers. Places to stay cluster on the lanes around the bay and on the hills above it.",
+        ],
+        link: ["/guides/hiriketiya-beach", "Hiriketiya Beach guide"],
+      },
+      {
+        heading: "Tangalle: space and quiet",
+        body: [
+          `Tangalle is a working town with a fishing harbour and a long coast either side. Goyambokka, a sheltered cove, is the calm place to swim. Behind the coast, guided kayak tours on Tangalle Lagoon start ${km("tangalle-lagoon-kayaking")} km from our gate. Rekawa's nesting turtles are ${km("rekawa-turtle-watching")} km east and Mulkirigala rock temple ${km("mulkirigala-rock-temple")} km inland.`,
+        ],
+        link: ["/tangalle-beaches", "Tangalle beaches compared"],
+      },
+      {
+        heading: "Which one suits you",
+        body: [
+          "Stay at Hiriketiya to surf every day and to walk to cafés in the evening. Stay in Tangalle for quiet, a kitchen and home cooking, calm swimming coves and a lagoon that stays flat in the monsoon months.",
+          `Tangalle is also the closer base for safaris: Udawalawe National Park is ${km("udawalawe-safari-day-trip")} km from the villa and Yala ${km("yala-safari-day-trip")} km.`,
+        ],
+      },
+      {
+        heading: "Doing both: a half-day west from Tangalle",
+        body: [
+          `The coast road west from Tangalle passes three stops. Hummanaya Blowhole is ${km("hummanaya-blowhole")} km from the villa, Blue Beach Island ${km("blue-beach-island")} km and Hiriketiya ${km("hiriketiya-beach")} km. Leave early to reach Hiriketiya before 9 am, when the line-up is quieter, and time Blue Beach Island for low tide. Stay at Hiriketiya for the sunset and come back after dark by tuk-tuk.`,
+        ],
+        link: ["/guides/blue-beach-island", "Blue Beach Island guide"],
+      },
+      {
+        heading: "Staying in Tangalle",
+        body: [
+          `Lake View Villa Tangalle is a private two-bedroom villa on a lagoon, ${beach} m from the sea. One booking takes the whole upper floor: two air-conditioned king bedrooms, each with its own bathroom, a kitchen and a balcony over the water, for up to ${guests} guests. The family lives downstairs and can arrange a tuk-tuk or driver for the day west.`,
+        ],
+        link: ["/stays", "See the villa"],
+      },
+    ],
+    faq: [
+      {
+        q: "How far is Hiriketiya from Tangalle?",
+        a: `Hiriketiya is ${km("hiriketiya-beach")} km from Lake View Villa Tangalle, about 21 minutes by tuk-tuk or car along the coast road.`,
+      },
+      {
+        q: "Is Hiriketiya or Tangalle better for families?",
+        a: "Tangalle usually suits families better. It is quieter, Goyambokka is a sheltered cove for swimming from about November to April, and the lagoon kayak tours suit children. Hiriketiya makes a good day out, especially for older children learning to surf.",
+      },
+      {
+        q: "Can you visit Hiriketiya on a day trip from Tangalle?",
+        a: `Yes. It is ${km("hiriketiya-beach")} km away, and Hummanaya Blowhole and Blue Beach Island are on the same road, so the three fit into a half-day.`,
       },
     ],
   },

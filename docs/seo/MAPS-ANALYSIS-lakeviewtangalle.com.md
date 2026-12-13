@@ -6,18 +6,22 @@ Audit date: 2026-12-13. Recheck on 2027-01-12.
 
 ## 1. Why the site does not show for "a two bed villa in tangalle"
 
-**Google has indexed only part of the site, and the page that answers this query is not among it.** Exact-sentence searches on google.com found these pages:
+**Google has indexed most of the site, but not yet the page that answers this query.** Search Console URL Inspection, as reported by the owner on 2026-12-13:
 
-| Page | In Google on 2026-12-13 |
-|---|---|
-| `/` | Yes |
-| `/guides` | Yes |
-| `/villas-in-tangalle` | Yes |
-| `/stays` (the two-bedroom page) | **Not found** |
-| `/faq` | **Not found** |
-| `/visit` | **Not found** |
+| Page | Search Console on 2026-12-13 | Next step |
+|---|---|---|
+| `/`, `/guides` and every `/guides/*` page | On Google | None |
+| `/faq` | On Google | None |
+| `/villas-in-tangalle`, `/getting-to-tangalle`, `/best-time-to-visit-tangalle`, `/tangalle-itinerary-3-days`, `/tangalle-with-kids` | On Google | None |
+| `/stays` (the two-bedroom page) | "URL is available to Google" (live test passes) | Request indexing; check again in a week |
+| `/gallery` | "URL is unknown to Google"; indexing requested | Wait. It is in the sitemap and linked from the home page |
+| `/visit` | "Discovered – currently not indexed"; indexing requested | Wait. Google knows the URL but has not crawled it yet |
+| `/blog` | "Discovered – currently not indexed" | Request indexing |
+| `/goyambokka-beach-accommodation`, `/tangalle-villa-with-cook`, `/tangalle-beaches`, `/hiriketiya-or-tangalle` | New on 2026-12-13 | Request indexing for each |
 
-`site:lakeviewtangalle.com` on google.com is not a reliable test here: Google ignored the operator and showed Booking.com pages. Bing was not determined, because it also ignored the operator. Search Console's URL Inspection is the authority.
+An exact-sentence search on google.com missed `/faq`, which Search Console shows is indexed. `site:lakeviewtangalle.com` was worse: Google and Bing ignored the operator. Only Search Console is reliable here.
+
+"No referring sitemaps detected" on `/gallery` does not mean the page is missing from the sitemap. It is listed. Google has not yet tied the URL to the sitemap it read.
 
 Even the home page does not rank for the villa's own name yet. The OTAs fill that results page. That is the usual pattern for a domain this new with few links.
 
@@ -29,7 +33,7 @@ The cause is the domain move on 2026-12-02 (ADR 0001):
 The site itself is fine technically:
 - Every page returns 200 with a self-canonical and `index, follow`.
 - Text is rendered on the server.
-- The sitemap lists 26 URLs.
+- The sitemap lists 30 URLs.
 - robots.txt allows all crawlers, and AI user agents are not challenged.
 - Search Console ownership is verified by a DNS TXT record.
 - IndexNow runs after every production deploy.
@@ -43,10 +47,10 @@ The site itself is fine technically:
 
 | Area | Score | Main gap |
 |---|---|---|
-| Indexing | ~40/100 | `/stays`, `/faq` and `/visit` not found in Google; Bing not determined |
-| Google Business Profile (public view) | ~70/100 | Phone differs from the site; address truncated; category "Villa" |
+| Indexing | ~70/100 | 20 pages on Google. `/stays`, `/gallery`, `/visit`, `/blog` and the 4 new articles are waiting |
+| Google Business Profile (public view) | ~75/100 | Address truncated; category "Villa" only. The site now shows the GBP number too |
 | Name, address and phone across platforms | ~50/100 | Four or more names, five Expedia/Hotels.com IDs, two phone numbers |
-| On-site local signals | ~85/100 | No price anywhere |
+| On-site local signals | ~85/100 | No price anywhere: rates change by season, so this is by choice |
 | AI-agent readiness | ~90/100 | llms.txt has no price |
 | **Overall maps health** | **~55/100** | |
 
@@ -56,7 +60,7 @@ The site itself is fine technically:
 |---|---|---|
 | Name | Lake View Villa Tangalle | OK |
 | Website | lakeviewtangalle.com | OK |
-| Phone | **071 744 8391** | The site, schema and WhatsApp all use **+94 70 116 4056**. Pick one primary number. Add the other as a secondary number. |
+| Phone | **071 744 8391** | Done on the site: /visit, the footer, the Markdown copy and the schema now list both numbers. +94 70 116 4056 stays the WhatsApp number. On the GBP, add +94 70 116 4056 as the secondary number. |
 | Address | "19/6, Tangalle 82200" | Add "Julgahawalagoda, Kadurupokuna South" to match the site. |
 | Primary category | Villa | Keep it. Add "Holiday home" and "Guest house" as secondary categories. |
 | Rating | 5.0 (37) | Reply to every review. Ask guests for a review after each stay. |
@@ -69,10 +73,10 @@ Google also shows **several Google Hotels entities** for this villa, under "Lake
 
 | Platform | Status |
 |---|---|
-| Google Maps | Listed, claimed. Phone conflicts with the site. |
-| Bing Places | Not checked. Claim it: it feeds Bing, Copilot and ChatGPT. |
-| Apple Business Connect | Not checked. Claim it: it feeds Apple Maps and Siri. |
-| OpenStreetMap | **Missing.** 29 lodgings within 2 km are mapped; this villa is not. |
+| Google Maps | Listed, claimed. Its phone is now on the site too. |
+| Bing Places | Not claimed yet. Claim it: it feeds Bing, Copilot and ChatGPT. Steps in `LISTINGS-PACK.md`. |
+| Apple Business Connect | Not claimed yet. Claim it: it feeds Apple Maps and Siri. Steps in `LISTINGS-PACK.md`. |
+| OpenStreetMap | **Missing.** 29 lodgings within 2 km are mapped; this villa is not. Tags in `LISTINGS-PACK.md`. |
 | Expedia / Hotels.com | Five IDs. h102927826 and ho3294690432 are listed as this villa. h111731489, h21381447 and ho685206304 are unverified and may be duplicates. |
 | Booking.com, Easyjet and Routard mirrors | Use the old "lake-view-tangalle123" name |
 | Trip.com | The address matches, but the street and locality fields are swapped |
@@ -89,9 +93,11 @@ Search results were checked by hand. There is no volume data. A page can only ra
 | Keyword | What ranks now | Chance in 3–6 months | Page |
 |---|---|---|---|
 | two bedroom villa tangalle / 2 bed villa tangalle | OTAs, Airbnb, Anantara | Medium | /stays |
-| villa near goyambokka beach | OTAs only, no host or editorial sites | **High** | /stays, or new /goyambokka-beach-accommodation |
+| villa near goyambokka beach | OTAs only, no host or editorial sites | **High** | /goyambokka-beach-accommodation (built) |
 | goyambokka beach accommodation | OTAs | **High** | same |
-| villa with cook tangalle | Luxury villa agencies | Medium-high | /stays, or new page |
+| villa with cook tangalle | Luxury villa agencies | Medium-high | /tangalle-villa-with-cook (built) |
+| best beaches in tangalle / tangalle beaches | Blogs and OTA lists | Medium-high | /tangalle-beaches (built) |
+| hiriketiya or tangalle / hiriketiya vs tangalle | Blogs and forum threads | Medium-high | /hiriketiya-or-tangalle (built) |
 | family villa tangalle / tangalle with kids | Mixed | Medium | /stays, /tangalle-with-kids |
 | lagoon villa tangalle | Dominated by the hotel "Villa Tangalle Lagoon" | Low | /stays |
 | tangalle homestay | Booking.com list, Lakpura | Low-medium | / and /faq (alternate name) |
@@ -109,24 +115,37 @@ Questions people ask, to answer on the site:
 - When is turtle season at Rekawa?
 
 Content gaps, in priority order:
-1. `/goyambokka-beach-accommodation`
-2. `/tangalle-villa-with-cook`
-3. A dated "from" price on /stays
-4. A Goyambokka / Mawella / town comparison on /villas-in-tangalle
+1. `/goyambokka-beach-accommodation`: built 2026-12-13.
+2. `/tangalle-villa-with-cook`: built 2026-12-13.
+3. `/tangalle-beaches` and `/hiriketiya-or-tangalle`: built 2026-12-13. They link to the Hiriketiya, Blue Beach Island and lagoon kayaking guides, which already existed.
+4. A Goyambokka / Mawella / town comparison on /villas-in-tangalle.
+5. No price page: rates change by season. The FAQ and llms.txt say rates vary by dates and the family answers on WhatsApp.
 
 ## 7. Schema
 
-The single graph (WebSite, Organization, and VacationRental with an Accommodation inside) is complete and matches the GBP, apart from the phone. No new schema is needed. These are left out on purpose:
+The single graph (WebSite, Organization, and VacationRental with an Accommodation inside) is complete and matches the GBP. The VacationRental `telephone` now lists both numbers. These are left out on purpose:
 - `aggregateRating`: ADR 0001 explains why.
 - `checkinTime`: check-in is at any hour.
 - The fixed `identifier`: it must never change.
 
+**The errors Search Console shows on these pages are from older crawls.** It reports missing `aggregateRating`, `review` and `additionalType`, an invalid `identifier` type, an invalid `additionalType` value, and an "Unnamed Item". The code that caused the last three (`additionalType: "LodgingBusiness"` and an `identifier` PropertyValue list) was removed on 2026-12-11. A live Rich Results Test of /stays on 2026-12-13 found 5 valid items (Breadcrumbs, Local business, Organization ×2, Vacation rental) and only 2 optional warnings: no `review` and no `aggregateRating`.
+- In Search Console, open each affected page and choose "Test live URL". Then choose "Validate fix" on the report.
+- Ignore the `review` and `aggregateRating` warnings. They are optional, and ADR 0001 rules out marking up third-party ratings. Google also shows vacation-rental results only for its Hotel Center partners.
+
 ## 8. Actions
 
-### Done in code (this change)
+### Done in code
 - The /stays opening paragraph is now one self-contained answer AI engines can quote: "Lake View Villa Tangalle is a private two-bedroom villa in Tangalle, Sri Lanka, on a quiet lagoon 600 m from the sea and 1.1 km from Goyambokka Beach…". Every figure is read from `data/`.
+- 2026-12-13: the GBP number, +94 71 744 8391, is on the site as a calls-only line next to the WhatsApp number.
+- 2026-12-13: four new articles target the gaps in section 6: `/goyambokka-beach-accommodation`, `/tangalle-villa-with-cook`, `/tangalle-beaches` and `/hiriketiya-or-tangalle`.
 
 ### Owner tasks (only you can do these), in order
+
+Status on 2026-12-13:
+- 2 (Bing Webmaster Tools) is done.
+- 3 is done on the site. Add the WhatsApp number to the GBP as its second number.
+- The owner is handling 4 and 6.
+- For 5 and 7, `LISTINGS-PACK.md` has the exact text to paste.
 
 1. **Critical, today:** in Search Console (`lakeviewtangalle.com`):
    - Use URL Inspection on `/stays`, `/faq` and `/visit`, then "Request indexing" for each.
@@ -146,9 +165,8 @@ The single graph (WebSite, Organization, and VacationRental with an Accommodatio
 10. **Low:** if `lakeviewvillatangalle.com` comes up for re-registration, buy it and 301 it path-for-path (ADR 0001).
 
 ### Next code work, after indexing starts
-- Build `/goyambokka-beach-accommodation` (highest-chance gap).
 - Add question-style sections to /stays: "How far is Goyambokka Beach?" and "Is it good for a family of four?"
-- Add the price passage once a rate is given.
+- Recheck Search Console on 2027-01-12. Look at the queries each new article gets before writing more.
 
 ## 9. Expectations
 
@@ -160,7 +178,7 @@ Ranking for "two bedroom villa tangalle" cannot be guaranteed. That results page
 ## 10. Limits of this audit
 
 This audit could not see:
-- Search Console data.
+- Search Console query and click data. The owner reported the index status by hand.
 - Live map-pack rankings (no geo-grid scan).
 - The GBP's posts, Q&A and attributes.
 - Search volumes.
