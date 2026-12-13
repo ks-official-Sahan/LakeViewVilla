@@ -6,14 +6,14 @@ Audit date: 2026-12-13. Recheck on 2027-01-12.
 
 ## 1. Why the site does not show for "a two bed villa in tangalle"
 
-**Google has indexed most of the site, but not yet the page that answers this query.** Search Console URL Inspection, as reported by the owner on 2026-12-13:
+**Google has indexed most of the site. Whether it has indexed the page that answers this query is not yet confirmed.** Search Console URL Inspection, as reported by the owner on 2026-12-13:
 
 | Page | Search Console on 2026-12-13 | Next step |
 |---|---|---|
 | `/`, `/guides` and every `/guides/*` page | On Google | None |
 | `/faq` | On Google | None |
 | `/villas-in-tangalle`, `/getting-to-tangalle`, `/best-time-to-visit-tangalle`, `/tangalle-itinerary-3-days`, `/tangalle-with-kids` | On Google | None |
-| `/stays` (the two-bedroom page) | "URL is available to Google" (live test passes) | Request indexing; check again in a week |
+| `/stays` (the two-bedroom page) | Not confirmed. "URL is available to Google" is the live-test result, not the index status | Read the status line and "Last crawl" date on the Google index tab; request indexing if it is not on Google |
 | `/gallery` | "URL is unknown to Google"; indexing requested | Wait. It is in the sitemap and linked from the home page |
 | `/visit` | "Discovered – currently not indexed"; indexing requested | Wait. Google knows the URL but has not crawled it yet |
 | `/blog` | "Discovered – currently not indexed" | Request indexing |
@@ -47,7 +47,7 @@ The site itself is fine technically:
 
 | Area | Score | Main gap |
 |---|---|---|
-| Indexing | ~70/100 | 20 pages on Google. `/stays`, `/gallery`, `/visit`, `/blog` and the 4 new articles are waiting |
+| Indexing | ~70/100 | 20 pages on Google. `/stays` not confirmed. `/gallery`, `/visit`, `/blog` and the 4 new articles are waiting |
 | Google Business Profile (public view) | ~75/100 | Address truncated; category "Villa" only. The site now shows the GBP number too |
 | Name, address and phone across platforms | ~50/100 | Four or more names, five Expedia/Hotels.com IDs, two phone numbers |
 | On-site local signals | ~85/100 | No price anywhere: rates change by season, so this is by choice |
@@ -128,8 +128,9 @@ The single graph (WebSite, Organization, and VacationRental with an Accommodatio
 - `checkinTime`: check-in is at any hour.
 - The fixed `identifier`: it must never change.
 
-**The errors Search Console shows on these pages are from older crawls.** It reports missing `aggregateRating`, `review` and `additionalType`, an invalid `identifier` type, an invalid `additionalType` value, and an "Unnamed Item". The code that caused the last three (`additionalType: "LodgingBusiness"` and an `identifier` PropertyValue list) was removed on 2026-12-11. A live Rich Results Test of /stays on 2026-12-13 found 5 valid items (Breadcrumbs, Local business, Organization ×2, Vacation rental) and only 2 optional warnings: no `review` and no `aggregateRating`.
+**The errors Search Console shows on these pages are most likely from crawls made before 2026-12-11.** It reports missing `aggregateRating`, `review` and `additionalType`, an invalid `identifier` type, an invalid `additionalType` value, and an "Unnamed Item". The code that caused the last three (`additionalType: "LodgingBusiness"` and an `identifier` PropertyValue list) was removed on 2026-12-11. A live Rich Results Test of /stays on 2026-12-13 found 5 valid items (Breadcrumbs, Local business, Organization ×2, Vacation rental) and only 2 optional warnings: no `review` and no `aggregateRating`.
 - In Search Console, open each affected page and choose "Test live URL". Then choose "Validate fix" on the report.
+- If "Test live URL" still shows the `identifier` or `additionalType` errors, the cause is not a stale crawl: report it so the schema can be checked again.
 - Ignore the `review` and `aggregateRating` warnings. They are optional, and ADR 0001 rules out marking up third-party ratings. Google also shows vacation-rental results only for its Hotel Center partners.
 
 ## 8. Actions
@@ -148,11 +149,11 @@ Status on 2026-12-13:
 - For 5 and 7, `LISTINGS-PACK.md` has the exact text to paste.
 
 1. **Critical, today:** in Search Console (`lakeviewtangalle.com`):
-   - Use URL Inspection on `/stays`, `/faq` and `/visit`, then "Request indexing" for each.
-   - Note what it reports: "URL is unknown to Google", "Discovered – currently not indexed" or "Crawled – currently not indexed". Each needs a different fix.
-   - In Sitemaps, confirm `https://lakeviewtangalle.com/sitemap.xml` shows "Success" with 26 URLs. Resubmit it if not.
+   - Use URL Inspection on `/stays`. Read the Google index tab, not the live test: does it say "URL is on Google", and what is the "Last crawl" date?
+   - Request indexing for `/stays` (if not on Google), `/blog` and the 4 new articles: `/goyambokka-beach-accommodation`, `/tangalle-villa-with-cook`, `/tangalle-beaches`, `/hiriketiya-or-tangalle`.
+   - In Sitemaps, confirm `https://lakeviewtangalle.com/sitemap.xml` shows "Success" with 30 URLs. Resubmit it if not.
 2. **Critical:** in Bing Webmaster Tools, import the site from Search Console and submit the sitemap.
-3. **Critical:** pick one phone number and make the GBP, the site and every listing match.
+3. **Done on the site:** both numbers are listed. On the GBP and every listing, use +94 71 744 8391 for calls and +94 70 116 4056 for WhatsApp.
 4. **High:** add the full street address to the GBP, and add secondary categories, attributes and a booking link.
 5. **High:** set the website field to `https://lakeviewtangalle.com` wherever a listing allows it: Facebook (both pages), Instagram bio, TripAdvisor, Airbnb profile and the Booking.com/Agoda extranets.
 6. **High:** fix the name scatter:
@@ -160,7 +161,7 @@ Status on 2026-12-13:
    - Ask Expedia Group to merge duplicate IDs.
    - Report duplicate Google Hotels entities.
 7. **Medium:** claim Bing Places and Apple Business Connect. Add the villa to OpenStreetMap as `tourism=guest_house` (or `chalet`), with the website and phone.
-8. **Medium:** decide whether to publish a "from" nightly rate. Without one, assistants cannot answer "how much".
+8. **Decided:** no published rate, because rates change by season. Assistants will say the family answers on WhatsApp.
 9. **Medium:** get real links: a TripAdvisor owner profile with the site link, Sri Lankan travel directories, and genuine answers on travel forums and Reddit.
 10. **Low:** if `lakeviewvillatangalle.com` comes up for re-registration, buy it and 301 it path-for-path (ADR 0001).
 
@@ -171,7 +172,7 @@ Status on 2026-12-13:
 ## 9. Expectations
 
 Ranking for "two bedroom villa tangalle" cannot be guaranteed. That results page is OTAs and a resort with years of authority. Expect the following timeline:
-- **Weeks 1–4:** after the Search Console steps, `/stays` should be indexed and a search for the name should show the site.
+- **Weeks 1–4:** after the Search Console steps, `/stays` and the new articles should be indexed and a search for the name should show the site.
 - **Months 1–3:** the Goyambokka and guide long-tail terms.
 - **Months 3–6+:** the two-bedroom head term. This depends on reviews and links.
 

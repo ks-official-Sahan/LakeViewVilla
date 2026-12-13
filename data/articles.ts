@@ -445,7 +445,7 @@ export const ARTICLES: Article[] = [
       {
         heading: "What staying near Goyambokka is like",
         body: [
-          "The cove is a short curve of golden sand between two rocky headlands, with a few small restaurants under the palms. Places to stay sit on the slopes behind the beach and along the lanes towards Tangalle and Mawella: resort hotels, cabanas, guesthouses and private villas. It is quieter than the lively surf bays further west, and evenings are calm.",
+          "The cove is a short curve of golden sand between two rocky headlands, with a few small restaurants under the palms. Places to stay sit on the slopes behind the beach and along the lanes around it: resort hotels, cabanas, guesthouses and private villas. It is quieter than the lively surf bays further west, and evenings are calm.",
         ],
       },
       {
@@ -513,7 +513,7 @@ export const ARTICLES: Article[] = [
       {
         heading: "What the family cooks",
         body: [
-          "Breakfast, rice and curry, and grilled fish from the Tangalle harbour. Tell the family about vegetarian, vegan or other needs when you order. If you leave before dawn for a safari or a sunrise kayak, ask for breakfast early or packed to take with you.",
+          "Breakfast, rice and curry, and grilled fish from the Tangalle harbour, served on the terrace. Tell the family what you would like and when, and about anything you do not eat.",
         ],
       },
       {
@@ -525,14 +525,14 @@ export const ARTICLES: Article[] = [
       {
         heading: "How meals work",
         body: [
-          "Meals are on request and are not included in the room rate. Ask the family ahead of time. You pay in cash when you leave.",
+          "Meals are on request and are not included in the room rate. Ask the family ahead of time, on WhatsApp or in person.",
         ],
         link: ["/faq", "More questions about the villa"],
       },
       {
         heading: "Or cook for yourself",
         body: [
-          `The upper floor has its own kitchen with a stove, a fridge, a kettle and a dining table. ${keells[0]} is ${keells[1]} km away, ${keells[2]}. Many guests mix the two: their own breakfast, and the family's rice and curry at night.`,
+          `The upper floor has its own kitchen with a stove, a fridge, a kettle and a dining table. ${keells[0]} is ${keells[1]} km away, ${keells[2]}. You can mix the two: your own breakfast, and the family's rice and curry at night.`,
         ],
         link: ["/stays", "See the villa and kitchen"],
       },
@@ -558,7 +558,7 @@ export const ARTICLES: Article[] = [
       },
       {
         q: "Are meals included in the price?",
-        a: "No. Meals are on request and not included in the room rate. You pay for them in cash when you leave.",
+        a: "No. Meals are on request and are not included in the room rate.",
       },
       {
         q: "Can I cook for myself at the villa?",
