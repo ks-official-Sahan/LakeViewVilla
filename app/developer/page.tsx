@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import SeoJsonLd from "@/components/SeoJsonLd";
 import { serializeJsonLd } from "@/lib/utils";
 import DevClient from "./client";
+import DevAnalytics from "./dev-analytics";
 import { getGitHub } from "@/lib/github";
 
 const TITLE = "Sahan Sachintha – Full-Stack Software Engineer";
@@ -35,11 +36,12 @@ export default async function DeveloperPage() {
   const person = {
     "@context": "https://schema.org",
     "@type": "Person",
-    "@id": `${base}/developer#person`,
+    // One identity across every site Sahan built, so search engines and assistants merge them.
+    "@id": "https://sahansachintha.com/#person",
     name: "Sahan Sachintha",
     jobTitle: "Full-Stack Software Engineer",
     description: DESCRIPTION,
-    url: `${base}/developer`,
+    url: "https://sahansachintha.vercel.app",
     image: "https://github.com/ks-official-sahan.png",
     knowsAbout: [
       "Next.js",
@@ -69,7 +71,7 @@ export default async function DeveloperPage() {
     "@id": `${base}/developer#profile`,
     url: `${base}/developer`,
     name: TITLE,
-    mainEntity: { "@id": `${base}/developer#person` },
+    mainEntity: { "@id": "https://sahansachintha.com/#person" },
     primaryImageOfPage: `${base}/developer/og`,
   };
 
@@ -86,6 +88,7 @@ export default async function DeveloperPage() {
         dangerouslySetInnerHTML={{ __html: serializeJsonLd([person, profile]) }}
       />
       <DevClient initial={gh} />
+      <DevAnalytics />
     </>
   );
 }

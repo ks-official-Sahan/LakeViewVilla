@@ -1,7 +1,6 @@
 "use client";
 
 import useSWR from "swr";
-import Link from "next/link";
 import { ArrowUpRight, Mail } from "lucide-react";
 import {
   IconBrandGithub,
@@ -10,17 +9,20 @@ import {
 } from "@tabler/icons-react";
 import type { GitHubData as GH } from "@/lib/github";
 
-type Status = {
-  results: { label: string; url: string; ok: boolean; latency: number }[];
-};
-
+// sahansachintha.com is down; the .vercel.app address is the live portfolio.
 const PORTFOLIO = "https://sahansachintha.vercel.app";
+const CV = `${PORTFOLIO}/cv`;
 const GITHUB = "https://github.com/ks-official-sahan";
 const EMAIL = "mailto:ks.official.sahan@gmail.com";
 const WHATSAPP =
   "https://wa.me/94768701148?text=Hello%20Sahan.%20I%20want%20to%20contact%20you.%20I%20saw%20your%20portfolio%20from%20lake%20view%20villa.";
 
-const fetcher = (u: string) => fetch(u).then((r) => r.json());
+// Throw on non-2xx so SWR keeps the last good data instead of an error body.
+const fetcher = (u: string) =>
+  fetch(u).then((r) => {
+    if (!r.ok) throw new Error(`${u} ${r.status}`);
+    return r.json();
+  });
 
 // Fixed locale and zone so every visitor sees the same date.
 const day = (iso: string) =>
@@ -50,24 +52,12 @@ export default function DeveloperClient({ initial }: { initial?: GH }) {
     dedupingInterval: 30_000,
   });
 
-  const { data: status } = useSWR<Status>("/api/dev/status", fetcher, {
-    refreshInterval: 30_000,
-    keepPreviousData: true,
-    revalidateOnFocus: false,
-    dedupingInterval: 15_000,
-  });
 
   const error = fetchError || (gh?.error && !gh?.repos);
   const user = gh?.user;
   const work = (gh?.pinned?.length ? gh.pinned : gh?.repos ?? []).slice(0, 6);
-  const events = (gh?.events ?? []).slice(0, 8);
+  const events = (gh?.events ?? []).filter((e) => e.repo?.name).slice(0, 8);
 
-  // The fastest address that answers; the .vercel.app one when none do.
-  const up = (status?.results ?? []).filter((r) => r.ok);
-  const best = up.length
-    ? up.reduce((a, b) => (a.latency < b.latency ? a : b))
-    : null;
-  const portfolio = best?.url ?? PORTFOLIO;
 
   const contacts = [
     { name: "GitHub", href: user?.html_url ?? GITHUB, Icon: IconBrandGithub },
@@ -92,22 +82,17 @@ export default function DeveloperClient({ initial }: { initial?: GH }) {
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <a
-              href={portfolio}
+              href={PORTFOLIO}
               target="_blank"
               rel="noopener noreferrer"
               className="btn btn-book"
             >
               See my portfolio
             </a>
-            <Link href="/developer/cv" className="btn">
+            <a href={CV} target="_blank" rel="noopener noreferrer" className="btn">
               Read my CV
-            </Link>
+            </a>
           </div>
-          <p className="soft mt-6 text-sm" aria-live="polite">
-            {best
-              ? `${new URL(best.url).host} is up, answering in ${Math.round(best.latency)} ms.`
-              : `Portfolio at ${new URL(PORTFOLIO).host}.`}
-          </p>
         </div>
 
         <ul className="rows col-span-12 mt-12 lg:col-span-5 lg:col-start-8 lg:mt-2">

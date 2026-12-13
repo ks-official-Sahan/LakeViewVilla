@@ -31,3 +31,11 @@ _Avoid_: Booking request, lead, contact form
 **Villa facts**:
 The things that are true of the villa and are stated to guests: name, address, rooms, distances, check-in times. Each is written once in `data/` and read everywhere else.
 _Avoid_: Content, copy, property data
+
+**Developer Profile**:
+The public page at `/developer` about the engineer who built the site, linking to the portfolio and its CV.
+_Avoid_: Developer page, developer portal, credits page
+
+**Portfolio**:
+The engineer's own site, `sahansachintha.vercel.app` while `sahansachintha.com` is down. It owns the one CV every site links to.
+_Avoid_: Personal site, main site

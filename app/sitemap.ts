@@ -29,6 +29,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
       ...(g.image && { images: [`${SITE_URL}${g.image}`] }),
     })),
     { url: `${SITE_URL}/developer`, priority: 0.3 },
-    { url: `${SITE_URL}/developer/cv`, priority: 0.2 },
   ];
 }

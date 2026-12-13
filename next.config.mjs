@@ -86,6 +86,13 @@ const nextConfig = {
     ],
   },
 
+  // The CV lives on the portfolio, one copy for every site.
+  async redirects() {
+    return [
+      { source: "/developer/cv", destination: "https://sahansachintha.vercel.app/cv", permanent: true },
+    ];
+  },
+
   async headers() {
     return [
       { source: "/(.*)", headers: securityHeaders },
