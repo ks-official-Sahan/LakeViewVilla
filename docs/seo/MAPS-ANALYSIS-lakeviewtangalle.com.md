@@ -6,12 +6,25 @@ Audit date: 2026-12-13. Recheck on 2027-01-12.
 
 ## 1. Why the site does not show for "a two bed villa in tangalle"
 
-**Google has indexed none of the site's pages.** Searching `site:lakeviewtangalle.com` on google.com returns Booking.com and Google Hotels pages, plus Google's prompt "Do you own lakeviewtangalle.com? Get indexing and ranking data". Bing also has no pages. A page that is not indexed cannot rank, and an AI engine cannot cite it.
+**Google has indexed only part of the site, and the page that answers this query is not among it.** Exact-sentence searches on google.com found these pages:
+
+| Page | In Google on 2026-12-13 |
+|---|---|
+| `/` | Yes |
+| `/guides` | Yes |
+| `/villas-in-tangalle` | Yes |
+| `/stays` (the two-bedroom page) | **Not found** |
+| `/faq` | **Not found** |
+| `/visit` | **Not found** |
+
+`site:lakeviewtangalle.com` on google.com is not a reliable test here: Google ignored the operator and showed Booking.com pages. Bing was not determined, because it also ignored the operator. Search Console's URL Inspection is the authority.
+
+Even the home page does not rank for the villa's own name yet. The OTAs fill that results page. That is the usual pattern for a domain this new with few links.
 
 The cause is the domain move on 2026-12-02 (ADR 0001):
 - The site has been on a new domain for 11 days.
 - The lapsed domain sends no redirects, so earlier rankings and links did not transfer.
-- The only strong link to the new domain is the website field on the Google Business Profile.
+- Few sites link to the new domain. The Google Business Profile website field is the only link confirmed in this audit; no backlink tool was run.
 
 The site itself is fine technically:
 - Every page returns 200 with a self-canonical and `index, follow`.
@@ -23,14 +36,14 @@ The site itself is fine technically:
 
 **Why Google's AI search showed the villa but Gemini did not:**
 - **Google AI Overviews and AI Mode** draw on Google Maps and Google Hotels data. The villa's Maps profile (5.0, 37 reviews) and its Booking.com entity are in that data, so the answer can name the villa without the website being indexed.
-- **Gemini** relies more on indexed web pages. For this query, those are OTA pages whose titles say "two bedroom" (Casa Tangalle, Aliya Watunu Hena, Anantara). The villa is also split across several names, so Gemini is less likely to tie a mention to it.
+- **Gemini (inferred, not tested):** it seems to rely more on indexed web pages. For this query, those are OTA pages whose titles say "two bedroom" (Casa Tangalle, Aliya Watunu Hena, Anantara). The villa is also split across several names, so Gemini is less likely to tie a mention to it.
 - **ChatGPT search and Copilot** use Bing's index. **Perplexity** uses its own crawler. None of them can cite the site until it is indexed.
 
 ## 2. Scores (estimates)
 
 | Area | Score | Main gap |
 |---|---|---|
-| Indexing | 0/100 | No pages in Google or Bing |
+| Indexing | ~40/100 | `/stays`, `/faq` and `/visit` not found in Google; Bing not determined |
 | Google Business Profile (public view) | ~70/100 | Phone differs from the site; address truncated; category "Villa" |
 | Name, address and phone across platforms | ~50/100 | Four or more names, five Expedia/Hotels.com IDs, two phone numbers |
 | On-site local signals | ~85/100 | No price anywhere |
@@ -111,14 +124,14 @@ The single graph (WebSite, Organization, and VacationRental with an Accommodatio
 ## 8. Actions
 
 ### Done in code (this change)
-- The /stays opening paragraph is now one self-contained answer AI engines can quote: "Lake View Villa is a private two-bedroom villa in Tangalle, Sri Lanka, on a quiet lagoon 600 m from the sea and 1.1 km from Goyambokka Beach…". Every figure is read from `data/`.
+- The /stays opening paragraph is now one self-contained answer AI engines can quote: "Lake View Villa Tangalle is a private two-bedroom villa in Tangalle, Sri Lanka, on a quiet lagoon 600 m from the sea and 1.1 km from Goyambokka Beach…". Every figure is read from `data/`.
 
 ### Owner tasks (only you can do these), in order
 
 1. **Critical, today:** in Search Console (`lakeviewtangalle.com`):
-   - Submit `https://lakeviewtangalle.com/sitemap.xml`.
-   - Use URL Inspection → "Request indexing" on `/`, `/stays`, `/faq`, `/visit` and `/villas-in-tangalle`.
-   - Note what URL Inspection reports for `/`: "URL is unknown to Google" or "Discovered – currently not indexed".
+   - Use URL Inspection on `/stays`, `/faq` and `/visit`, then "Request indexing" for each.
+   - Note what it reports: "URL is unknown to Google", "Discovered – currently not indexed" or "Crawled – currently not indexed". Each needs a different fix.
+   - In Sitemaps, confirm `https://lakeviewtangalle.com/sitemap.xml` shows "Success" with 26 URLs. Resubmit it if not.
 2. **Critical:** in Bing Webmaster Tools, import the site from Search Console and submit the sitemap.
 3. **Critical:** pick one phone number and make the GBP, the site and every listing match.
 4. **High:** add the full street address to the GBP, and add secondary categories, attributes and a booking link.
@@ -140,7 +153,7 @@ The single graph (WebSite, Organization, and VacationRental with an Accommodatio
 ## 9. Expectations
 
 Ranking for "two bedroom villa tangalle" cannot be guaranteed. That results page is OTAs and a resort with years of authority. Expect the following timeline:
-- **Weeks 1–4:** after the Search Console steps, a search for the name should show the site.
+- **Weeks 1–4:** after the Search Console steps, `/stays` should be indexed and a search for the name should show the site.
 - **Months 1–3:** the Goyambokka and guide long-tail terms.
 - **Months 3–6+:** the two-bedroom head term. This depends on reviews and links.
 

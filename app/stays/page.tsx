@@ -86,7 +86,7 @@ export default async function Page() {
       <PageHead here="Stays" title="A two-bedroom villa on Tangalle lagoon">
         {/* One self-contained answer to "two-bedroom villa in Tangalle", for search snippets and AI assistants. */}
         <p className="lede soft">
-          Lake View Villa is a private two-bedroom villa in Tangalle, Sri Lanka, on a quiet lagoon{" "}
+          Lake View Villa Tangalle is a private two-bedroom villa in Tangalle, Sri Lanka, on a quiet lagoon{" "}
           {PROPERTY.location.nearest_beach_m} m from the sea and{" "}
           {GUIDES.find((g) => g.slug === "goyambokka-beach")?.distanceKm} km from Goyambokka Beach.
           One booking takes the whole upper floor: two air-conditioned king bedrooms, each with its
