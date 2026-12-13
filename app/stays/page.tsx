@@ -3,6 +3,7 @@ import { pageMeta } from "@/lib/metadata";
 import { getListingData } from "@/lib/google-reviews";
 import SeoJsonLd from "@/components/SeoJsonLd";
 import { PROPERTY } from "@/data/content";
+import { GUIDES } from "@/data/guides";
 import { EnquiryBar } from "@/components/site/enquiry-bar";
 import { Photo } from "@/components/site/photo";
 import { PageHead } from "@/components/site/page-head";
@@ -83,9 +84,15 @@ export default async function Page() {
       />
 
       <PageHead here="Stays" title="A two-bedroom villa on Tangalle lagoon">
+        {/* One self-contained answer to "two-bedroom villa in Tangalle", for search snippets and AI assistants. */}
         <p className="lede soft">
-          The whole upper floor: two bedrooms, two bathrooms, a kitchen and a balcony over the
-          water, for up to four. One booking takes all of it.
+          Lake View Villa is a private two-bedroom villa in Tangalle, Sri Lanka, on a quiet lagoon{" "}
+          {PROPERTY.location.nearest_beach_m} m from the sea and{" "}
+          {GUIDES.find((g) => g.slug === "goyambokka-beach")?.distanceKm} km from Goyambokka Beach.
+          One booking takes the whole upper floor: two air-conditioned king bedrooms, each with its
+          own bathroom, a kitchen and a balcony over the water. It sleeps{" "}
+          {PROPERTY.occupancy.max_guests}. The family lives downstairs and cooks breakfast and
+          dinner on request.
         </p>
       </PageHead>
 
