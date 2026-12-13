@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { PHONE, PHONE_TEXT, enquiryLink } from "@/lib/enquiry";
+import { CALL_PHONE, CALL_PHONE_TEXT, PHONE, PHONE_TEXT, enquiryLink } from "@/lib/enquiry";
 import { PROPERTY } from "@/data/content";
 import { LISTING_RATINGS } from "@/data/ratings";
 import { LISTINGS } from "@/data/listings";
@@ -80,6 +80,11 @@ export function Footer() {
               <li>
                 <a className={`${LINK} numeral`} href={`tel:${PHONE}`}>
                   {PHONE_TEXT}
+                </a>
+              </li>
+              <li>
+                <a className={`${LINK} numeral`} href={`tel:${CALL_PHONE}`}>
+                  {CALL_PHONE_TEXT}
                 </a>
               </li>
               <li>

@@ -1,7 +1,7 @@
 // Markdown versions of the main pages, served to clients that send
 // "Accept: text/markdown" (see proxy.ts). Built from the same data as the
 // HTML pages so the two cannot drift apart.
-import { PHONE_TEXT, enquiryLink } from "@/lib/enquiry";
+import { CALL_PHONE_TEXT, PHONE_TEXT, enquiryLink } from "@/lib/enquiry";
 import { FAQ_ITEMS, DIRECTIONS, TOWN } from "@/data/copy";
 import { ARTICLES } from "@/data/articles";
 import { GUIDES } from "@/data/guides";
@@ -62,6 +62,7 @@ function visit() {
 - Coordinates: ${SITE_CONFIG.coordinates.lat}, ${SITE_CONFIG.coordinates.lng}
 - Google Maps: ${GOOGLE_LISTING_URL}
 - WhatsApp: ${PHONE_TEXT}
+- Phone (calls): ${CALL_PHONE_TEXT}
 - Email: ${PROPERTY.email}
 
 ## Directions

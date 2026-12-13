@@ -4,7 +4,7 @@ import type { BreadcrumbList, WithContext } from "schema-dts";
 import { SITE_CONFIG, siteConfig } from "@/data/site";
 import { PROPERTY } from "@/data/property";
 import { GOOGLE_LISTING_URL } from "@/data/ratings";
-import { PHONE } from "@/lib/enquiry";
+import { CALL_PHONE, PHONE } from "@/lib/enquiry";
 
 export const ORGANIZATION_ID = `${siteConfig.url}/#organization`;
 
@@ -92,7 +92,8 @@ export function siteGraph() {
           latitude: SITE_CONFIG.coordinates.lat,
           longitude: SITE_CONFIG.coordinates.lng,
         },
-        telephone: PHONE,
+        // Both lines, so the site matches the number on the Google Business Profile.
+        telephone: [PHONE, CALL_PHONE],
         hasMap: GOOGLE_LISTING_URL,
         priceRange: "$$",
         // No checkinTime: check-in is 24 hours by arrangement, not a fixed time.

@@ -4,7 +4,7 @@ import Link from "next/link";
 import SeoJsonLd from "@/components/SeoJsonLd";
 import { DIRECTIONS, PROPERTY, TOWN } from "@/data/content";
 import { GOOGLE_LISTING_URL } from "@/data/ratings";
-import { PHONE, PHONE_TEXT, enquiryLink } from "@/lib/enquiry";
+import { CALL_PHONE, CALL_PHONE_TEXT, PHONE, PHONE_TEXT, enquiryLink } from "@/lib/enquiry";
 import { Photo } from "@/components/site/photo";
 import { PageHead } from "@/components/site/page-head";
 import { Nearby } from "@/components/site/nearby";
@@ -79,6 +79,11 @@ export default function Page() {
               <li>
                 <a className="link numeral text-2xl" href={`tel:${PHONE}`}>
                   {PHONE_TEXT}
+                </a>
+              </li>
+              <li>
+                <a className="link numeral text-2xl" href={`tel:${CALL_PHONE}`}>
+                  {CALL_PHONE_TEXT}
                 </a>
               </li>
               <li>

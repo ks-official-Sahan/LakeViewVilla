@@ -19,6 +19,8 @@ export const SITE_CONFIG = {
   bookingDeepLink: "https://www.booking.com/Share-bP3aRsK",
   // Read it through lib/enquiry.ts (PHONE, PHONE_TEXT, enquiryLink), never from here.
   whatsappNumber: "+94701164056",
+  // A second line for calls only (the number on the Google Business Profile). Not on WhatsApp as far as we know.
+  callNumber: "+94717448391",
   // NEW: official address fragments used in schema
   addressStreet: "19/6 Julgahawalagoda, Kadurupokuna South",
   addressRegion: "Southern Province",

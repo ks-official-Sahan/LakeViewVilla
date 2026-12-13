@@ -13,7 +13,16 @@ const DIGITS = (process.env.NEXT_PUBLIC_WHATSAPP || SITE_CONFIG.whatsappNumber).
 export const PHONE = `+${DIGITS}`;
 
 /** For people to read: +94 70 116 4056 */
-export const PHONE_TEXT = DIGITS.replace(/^(\d{2})(\d{2})(\d{3})(\d{4})$/, "+$1 $2 $3 $4").replace(/^(?!\+)/, "+");
+export const PHONE_TEXT = readable(DIGITS);
+
+/** The second number, for calls only: every WhatsApp link stays on PHONE. */
+const CALL_DIGITS = SITE_CONFIG.callNumber.replace(/\D/g, "");
+export const CALL_PHONE = `+${CALL_DIGITS}`;
+export const CALL_PHONE_TEXT = readable(CALL_DIGITS);
+
+function readable(digits: string) {
+  return digits.replace(/^(\d{2})(\d{2})(\d{3})(\d{4})$/, "+$1 $2 $3 $4").replace(/^(?!\+)/, "+");
+}
 
 export type Enquiry =
   | { about: "availability" }

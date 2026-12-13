@@ -1,7 +1,7 @@
 import { describe, it } from "node:test";
 import assert from "node:assert";
 import { SITE_CONFIG } from "../data/site.ts";
-import { PHONE, PHONE_TEXT, enquiryLink, enquiryMessage } from "./enquiry.ts";
+import { CALL_PHONE, CALL_PHONE_TEXT, PHONE, PHONE_TEXT, enquiryLink, enquiryMessage } from "./enquiry.ts";
 
 const digits = SITE_CONFIG.whatsappNumber.replace(/\D/g, "");
 
@@ -11,6 +11,11 @@ describe("Enquiry", () => {
     assert.strictEqual(PHONE_TEXT, "+94 70 116 4056");
     assert.ok(enquiryLink().endsWith(`wa.me/${digits}`));
     assert.ok(enquiryLink({ about: "question" }).startsWith(`https://wa.me/${digits}?text=`));
+  });
+
+  it("formats the second, calls-only number the same way", () => {
+    assert.strictEqual(CALL_PHONE, "+94717448391");
+    assert.strictEqual(CALL_PHONE_TEXT, "+94 71 744 8391");
   });
 
   it("asks about dates once both are chosen", () => {
