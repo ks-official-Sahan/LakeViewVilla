@@ -1,7 +1,9 @@
-// Public GitHub profile, repositories and events for /developer.
-// Cached so the page HTML carries the repositories for crawlers, and the
-// unauthenticated GitHub limit (60 requests an hour) is not reached.
+// GitHub profile, repositories, events and contribution calendar for /developer.
+// Read from the portfolio's signed feed (lib/github-feed.ts) when its key is set,
+// else from GitHub's public API. Cached so the page HTML carries the repositories
+// for crawlers, and the unauthenticated GitHub limit (60 requests an hour) is not reached.
 import { cacheLife } from "next/cache";
+import { fetchFeed } from "./github-feed";
 
 const USERNAME = "ks-official-Sahan";
 
@@ -41,6 +43,8 @@ export type GitHubData = {
     repo: { name: string; url: string };
     created_at: string;
   }[];
+  /** Last year, one array of days per week. Only from the portfolio feed. */
+  contributions?: { total: number; weeks: { date: string; count: number }[][] };
 };
 
 async function gh(path: string) {
@@ -59,6 +63,9 @@ export async function getGitHub(): Promise<GitHubData> {
   "use cache";
   // shortcut: a failed request is cached for an hour like a good one; split the lifetimes if that proves too long.
   cacheLife("hours");
+
+  const feed = await fetchFeed(process.env.DEVELOPER_API_KEY, process.env.DEVELOPER_API_SECRET);
+  if (feed) return feed;
 
   try {
     const [user, repos, events] = await Promise.all([
