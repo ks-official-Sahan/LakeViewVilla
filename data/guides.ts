@@ -3,7 +3,7 @@
 // A new guide also needs a three-line app/guides/<slug>/page.tsx.
 // When the guides were first published and last checked. Bump GUIDES_UPDATED when a guide changes.
 export const GUIDES_PUBLISHED = "2026-12-02";
-export const GUIDES_UPDATED = "2026-12-12";
+export const GUIDES_UPDATED = "2026-12-19";
 
 export type Guide = {
   slug: string;
@@ -270,6 +270,10 @@ export const GUIDES: Guide[] = [
       "Yala is Sri Lanka's most visited national park and is known for its leopards. The main Palatupana entrance is 92 km east of Lake View Villa Tangalle, about 2 hours by road, which makes it a long but very doable day trip.",
     sections: [
       {
+        heading: "Tangalle to Yala National Park",
+        body: "Yala's main entrance at Palatupana is 92 km east of Tangalle, about 2 hours by car along the coast road through Hambantota and Tissamaharama. The easiest way is a car and driver for the day. For a morning safari, leave at about 4 am. For an afternoon safari, leave around 11:30 am and expect to be back by about 9 pm. The park's main block usually closes for several weeks around September and October, so check it is open first.",
+      },
+      {
         heading: "What you can see in Yala National Park",
         body: "Yala has one of the highest densities of leopards in the world, though seeing one still takes luck and patience. Elephants, crocodiles, water buffalo, spotted deer, wild boar and peacocks are common, sloth bears are seen occasionally, and the lagoons hold a huge variety of birds.",
       },
@@ -357,14 +361,18 @@ export const GUIDES: Guide[] = [
   {
     slug: "blue-beach-island",
     place: "Blue Beach Island",
-    title: "Blue Beach Island near Tangalle: When to Go, How to Get There",
+    title: "Blue Beach Island, Nilwella: Tides, Swimming, Getting There",
     description:
-      "Blue Beach Island is a small island joined to the shore by a sandbar at Nilwella, 11.8 km from Lake View Villa Tangalle. When to go and how to get there.",
+      "A small island joined to the shore by a sandbar at Nilwella, near Tangalle. Free entry, parking and toilets. When to walk across and where to swim.",
     distanceKm: 11.8,
     drive: "about 21 minutes by road",
     intro:
       "Blue Beach Island is a small rocky island at Nilwella, joined to the mainland by a narrow sandbar with the sea on both sides. It is 11.8 km west of Lake View Villa Tangalle, about 21 minutes by road.",
     sections: [
+      {
+        heading: "Where is Blue Beach Island?",
+        body: "Blue Beach Island is at Nilwella on Sri Lanka's south coast, near Nilwella harbour, between Tangalle and Dikwella. It is on the coast road just before Hiriketiya Beach, 11.8 km west of Lake View Villa Tangalle. Hummanaya Blowhole and Hiriketiya are on the same road, so the three fit into one half-day.",
+      },
       {
         heading: "What Blue Beach Island is like",
         body: "A strip of sand runs from the shore out to the island, with waves coming in from both sides. One side is usually calmer and is where people swim and snorkel; the other faces the open swell. You can walk across the sandbar, climb the low rocks on the island and look back along the coast.",
@@ -375,7 +383,15 @@ export const GUIDES: Guide[] = [
       },
       {
         heading: "Swimming safely at Blue Beach Island",
-        body: "There are no lifeguards. Swim only on the sheltered side, stay close to the sand and keep clear of the rocks, where the current is stronger. Do not cross the sandbar when waves are breaking over it.",
+        body: "The swimming area is small, so stay within it. There are no lifeguards. Swim only on the sheltered side, stay close to the sand and keep clear of the rocks, where the current is stronger. Do not cross the sandbar when waves are breaking over it.",
+      },
+      {
+        heading: "Food, toilets and parking",
+        body: "There is no entry fee. There is parking and there are toilets. You can buy juices and other drinks, and some food.",
+      },
+      {
+        heading: "Camping at Blue Beach Island",
+        body: "You can camp here if you want to stay longer than a day trip.",
       },
       {
         heading: "Getting there from Lake View Villa Tangalle",
@@ -395,6 +411,14 @@ export const GUIDES: Guide[] = [
       {
         q: "When is the best time to visit Blue Beach Island?",
         a: "Visit Blue Beach Island around low tide, when the sandbar is widest, and between about November and April, when the sea is calmest.",
+      },
+      {
+        q: "Is there an entry fee for Blue Beach Island?",
+        a: "No. Entry is free, and there is parking and toilets.",
+      },
+      {
+        q: "Can you walk to Blue Beach Island?",
+        a: "Yes, across the sandbar around low tide. Don't cross when waves are breaking over it.",
       },
     ],
   },
@@ -541,6 +565,10 @@ export const GUIDES: Guide[] = [
     intro:
       "Udawalawe National Park is the best place in Sri Lanka to see wild elephants. The park entrance is 78 km north of Lake View Villa Tangalle, about 1 hour 26 minutes by road, which makes it an easier day trip than Yala.",
     sections: [
+      {
+        heading: "Tangalle to Udawalawe National Park",
+        body: "Udawalawe National Park is 78 km north of Tangalle, about 1 hour 26 minutes by car. The usual road goes through Embilipitiya, though your driver may take another route depending on the journey. The easiest way is a car and driver for the day. The driver waits while you are on safari and brings you back. For a morning safari, leave at about 4:30 am. For an afternoon safari, leave around noon. The price depends on the trip, so ask us on WhatsApp for a quote.",
+      },
       {
         heading: "What you can see in Udawalawe National Park",
         body: "Udawalawe is open grassland and scrub around a large reservoir, so animals are easy to spot. Herds of wild elephants are seen on almost every safari, at any time of year. Water buffalo, spotted deer, crocodiles, jackals and many birds of prey are also common. Leopards live here but are rarely seen.",

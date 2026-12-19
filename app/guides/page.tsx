@@ -58,7 +58,16 @@ export default function GuidesPage() {
       </PageHead>
       <section className="wrap planks pb-[clamp(4rem,9vw,8rem)]">
         <div className="col-span-12 lg:col-span-5">
-          <p className="soft">
+          <h2>The best things to do in Tangalle</h2>
+          <p className="soft mt-6">
+            Swim at Goyambokka Beach, the calmest cove near town. Kayak through the mangroves on
+            Tangalle lagoon. Watch sea turtles nest at Rekawa after dark. Head west along the coast
+            road for Hummanaya Blowhole, the sandbar walk to Blue Beach Island and the surf at
+            Hiriketiya, all in one half-day. Inland, climb Mulkirigala Rock Temple or go
+            birdwatching at Kalametiya. For a full day out, take a safari to Udawalawe for elephants
+            or Yala for leopards.
+          </p>
+          <p className="soft mt-6">
             The nearest swim is Goyambokka Beach, {km("goyambokka-beach")} km away. West along the
             coast road, Hummanaya Blowhole, Blue Beach Island and the surf bay at Hiriketiya fit
             into one half-day. East are the nesting turtles at Rekawa and the birds of Kalametiya.
