@@ -108,6 +108,10 @@ export function Footer() {
           </Link>
         </div>
       </div>
+      {/* Credit for screen readers and crawlers; out of the tab order so no invisible focus stop. */}
+      <Link href="/developer" className="sr-only" tabIndex={-1}>
+        Website by Sahan Sachintha
+      </Link>
     </footer>
   );
 }

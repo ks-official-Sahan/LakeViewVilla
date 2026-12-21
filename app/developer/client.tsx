@@ -126,7 +126,7 @@ export default function DeveloperClient({ initial }: { initial?: GH }) {
             <a
               href={PORTFOLIO}
               target="_blank"
-              rel="noopener noreferrer"
+              rel="me noopener noreferrer"
               className="btn btn-book"
             >
               See my portfolio
