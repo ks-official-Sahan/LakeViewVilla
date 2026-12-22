@@ -12,6 +12,7 @@ import type { GitHubData as GH } from "@/lib/github";
 // sahansachintha.com is down; the .vercel.app address is the live portfolio.
 const PORTFOLIO = "https://sahansachintha.vercel.app";
 const CV = `${PORTFOLIO}/cv`;
+const CASE_STUDY = `${PORTFOLIO}/works/lakeview-villa-tangalle`;
 const GITHUB = "https://github.com/ks-official-sahan";
 const EMAIL = "mailto:ks.official.sahan@gmail.com";
 const WHATSAPP =
@@ -133,6 +134,9 @@ export default function DeveloperClient({ initial }: { initial?: GH }) {
             </a>
             <a href={CV} target="_blank" rel="noopener noreferrer" className="btn">
               Read my CV
+            </a>
+            <a href={CASE_STUDY} target="_blank" rel="noopener noreferrer" className="btn">
+              Read the case study
             </a>
           </div>
         </div>

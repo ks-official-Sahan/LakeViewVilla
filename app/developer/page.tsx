@@ -6,7 +6,7 @@ import DevClient from "./client";
 import DevAnalytics from "./dev-analytics";
 import { getGitHub } from "@/lib/github";
 
-const TITLE = "Sahan Sachintha – Full-Stack Software Engineer";
+const TITLE = "Lake View Villa website developer: Sahan Sachintha";
 const DESCRIPTION =
   "Sahan Sachintha, the full-stack software engineer at Datalake Creative who built the Lake View Villa site. Web and mobile products with Next.js, React Native (Expo) and TypeScript. Selected work, GitHub activity and contact.";
 
@@ -60,9 +60,6 @@ export default async function DeveloperPage() {
       "https://github.com/ks-official-sahan",
       "https://www.linkedin.com/in/sahan-sachintha",
       "https://x.com/SahanSubasingha",
-      "https://sahansachintha.com",
-      "https://www.sahansachintha.com",
-      "https://sahansac.vercel.app",
       "https://sahansachintha.vercel.app",
     ],
   };
