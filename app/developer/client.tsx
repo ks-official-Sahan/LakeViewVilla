@@ -89,9 +89,10 @@ function Calendar({ weeks, total }: { weeks: Weeks; total: number }) {
 export default function DeveloperClient({ initial }: { initial?: GH }) {
   const { data: gh, error: fetchError } = useSWR<GH>("/api/dev/github", fetcher, {
     fallbackData: initial,
-    refreshInterval: 60_000,
+    // Loaded once per visit, on mount.
     keepPreviousData: true,
     revalidateOnFocus: false,
+    revalidateOnReconnect: false,
     dedupingInterval: 30_000,
   });
 
