@@ -18,7 +18,7 @@ export default function VisitError({
     <div className="min-h-screen flex items-center justify-center p-4">
       <div className="text-center space-y-4">
         <h2 className="text-2xl font-bold">Visit Information Unavailable</h2>
-        <p className="text-muted-foreground">We're having trouble loading the visit information. Please try again.</p>
+        <p className="text-muted-foreground">We&apos;re having trouble loading the visit information. Please try again.</p>
         <Button onClick={reset}>Try Again</Button>
       </div>
     </div>

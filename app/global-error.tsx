@@ -12,7 +12,6 @@ export default function GlobalError({ error, reset }: Props) {
 
   // Log + beacon (best-effort, non-blocking)
   useEffect(() => {
-    // eslint-disable-next-line no-console
     console.error("[global-error]", error);
     try {
       const payload = JSON.stringify({
@@ -88,6 +87,7 @@ export default function GlobalError({ error, reset }: Props) {
             >
               Try again
             </button>
+            {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- a full reload is what a broken layout needs */}
             <a
               href="/"
               className="px-5 py-2.5 rounded-lg border hover:bg-muted transition"

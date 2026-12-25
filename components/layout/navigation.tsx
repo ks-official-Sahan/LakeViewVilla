@@ -169,6 +169,7 @@ export function Navigation() {
               <Burger />
             </button>
           </form>
+          {/* eslint-disable-next-line react-hooks/refs -- close runs on a click, not while rendering */}
           <nav>{links("", close)}</nav>
           <Link href="/#dates" className="btn btn-book w-full" onClick={close} style={{ "--i": NAV.length } as CSSProperties}>
             Check dates

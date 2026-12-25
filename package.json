@@ -7,7 +7,7 @@
     "prebuild": "node scripts/resize-photos.mjs",
     "build": "next build",
     "dev": "next dev",
-    "lint": "next lint",
+    "lint": "eslint .",
     "start": "next start",
     "analyze": "cross-env ANALYZE=true next build",
     "opt:images": "node scripts/optimize-images.mjs",

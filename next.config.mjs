@@ -90,6 +90,8 @@ const nextConfig = {
   async redirects() {
     return [
       { source: "/developer/cv", destination: "https://sahansachintha.vercel.app/cv", permanent: true },
+      // The hero video this page showed no longer exists.
+      { source: "/watch/hero", destination: "/", permanent: true },
     ];
   },
 
