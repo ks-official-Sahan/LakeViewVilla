@@ -21,7 +21,6 @@ const MIN_STARS = 4;
 
 export async function getListingData(): Promise<ListingData> {
   "use cache";
-  cacheLife("days");
 
   const fallback: ListingData = {
     ratings: LISTING_RATINGS,
@@ -29,7 +28,10 @@ export async function getListingData(): Promise<ListingData> {
     googleIsLive: false,
   };
   const key = process.env.GOOGLE_PLACES_API_KEY;
-  if (!key) return fallback;
+  if (!key) {
+    cacheLife("days");
+    return fallback;
+  }
 
   try {
     const res = await fetch(
@@ -41,11 +43,12 @@ export async function getListingData(): Promise<ListingData> {
         },
       }
     );
-    if (!res.ok) return fallback;
+    if (!res.ok) throw new Error(`Places ${res.status}`);
     const place = await res.json();
     if (typeof place.rating !== "number" || typeof place.userRatingCount !== "number")
-      return fallback;
+      throw new Error("Places answered without a rating");
 
+    cacheLife("days");
     return {
       googleIsLive: true,
       ratings: LISTING_RATINGS.map((r) =>
@@ -69,8 +72,10 @@ export async function getListingData(): Promise<ListingData> {
         ...GUEST_REVIEWS.filter((r) => r.platform !== "Google"),
       ],
     };
-  } catch {
-    // shortcut: a failed request is cached for a day like a good one; add a shorter cacheLife on failure if that proves too long.
+  } catch (error) {
+    console.error("[reviews]", error instanceof Error ? error.message : error);
+    // A failure is kept for minutes, not a day, so Google is asked again soon.
+    cacheLife({ stale: 300, revalidate: 900, expire: 86400 });
     return fallback;
   }
 }
