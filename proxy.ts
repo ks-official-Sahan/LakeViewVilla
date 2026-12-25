@@ -14,6 +14,20 @@ export function proxy(req: NextRequest) {
 }
 
 export const config = {
+  // The header condition keeps this file from running (and being billed) for browsers.
   // The articles are named one by one: a matcher must be written out, it cannot read data/articles.ts.
-  matcher: ["/", "/stays", "/faq", "/visit", "/guides", "/guides/:slug", "/villas-in-tangalle", "/getting-to-tangalle", "/best-time-to-visit-tangalle", "/tangalle-itinerary-3-days", "/tangalle-with-kids", "/blog"],
+  matcher: [
+    { source: "/", has: [{ type: "header", key: "accept", value: "(.*)text/markdown(.*)" }] },
+    { source: "/stays", has: [{ type: "header", key: "accept", value: "(.*)text/markdown(.*)" }] },
+    { source: "/faq", has: [{ type: "header", key: "accept", value: "(.*)text/markdown(.*)" }] },
+    { source: "/visit", has: [{ type: "header", key: "accept", value: "(.*)text/markdown(.*)" }] },
+    { source: "/guides", has: [{ type: "header", key: "accept", value: "(.*)text/markdown(.*)" }] },
+    { source: "/guides/:slug", has: [{ type: "header", key: "accept", value: "(.*)text/markdown(.*)" }] },
+    { source: "/villas-in-tangalle", has: [{ type: "header", key: "accept", value: "(.*)text/markdown(.*)" }] },
+    { source: "/getting-to-tangalle", has: [{ type: "header", key: "accept", value: "(.*)text/markdown(.*)" }] },
+    { source: "/best-time-to-visit-tangalle", has: [{ type: "header", key: "accept", value: "(.*)text/markdown(.*)" }] },
+    { source: "/tangalle-itinerary-3-days", has: [{ type: "header", key: "accept", value: "(.*)text/markdown(.*)" }] },
+    { source: "/tangalle-with-kids", has: [{ type: "header", key: "accept", value: "(.*)text/markdown(.*)" }] },
+    { source: "/blog", has: [{ type: "header", key: "accept", value: "(.*)text/markdown(.*)" }] },
+  ],
 };
